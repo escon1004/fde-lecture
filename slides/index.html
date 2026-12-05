@@ -2104,6 +2104,24 @@ section{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',Arial,sa
 </div>
 </div>
 </section>
+<section id="lab3-secret" style="gap:32px">
+<div class="head">
+<p class="eyebrow">실습 03</p>
+<h2 class="t">Colab 보안 비밀에 API 키 등록</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:72px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:30px;animation:rise .6s .1s ease both">
+<div style="display:flex;gap:28px;align-items:flex-start"><p style="width:70px;font-family:'JetBrains Mono',monospace;font-size:44px;color:#7CC8F5;line-height:1">01</p><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:36px;font-weight:900;color:#FFFFFF">왼쪽 🔑 보안 비밀 열기</p><p style="font-size:26px;color:#A9C3DC">Colab 왼쪽 사이드바의 열쇠 아이콘</p></div></div>
+<div style="display:flex;gap:28px;align-items:flex-start"><p style="width:70px;font-family:'JetBrains Mono',monospace;font-size:44px;color:#7CC8F5;line-height:1">02</p><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:36px;font-weight:900;color:#FFFFFF">새 보안 비밀 추가</p><p style="font-size:26px;color:#A9C3DC">이름: <span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5">OPENROUTER_KEY</span> · 값: 발급받은 키 붙여넣기</p></div></div>
+<div style="display:flex;gap:28px;align-items:flex-start"><p style="width:70px;font-family:'JetBrains Mono',monospace;font-size:44px;color:#7CC8F5;line-height:1">03</p><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:36px;font-weight:900;color:#FFFFFF">노트북 액세스 켜기</p><p style="font-size:26px;color:#A9C3DC">이 노트북에서만 키 사용 허용</p></div></div>
+<div style="display:flex;gap:28px;align-items:flex-start"><p style="width:70px;font-family:'JetBrains Mono',monospace;font-size:44px;color:#7CC8F5;line-height:1">04</p><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:36px;font-weight:900;color:#FFFFFF">코드에서 불러오기</p><p style="font-size:26px;color:#A9C3DC"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5">userdata.get('OPENROUTER_KEY')</span></p></div></div>
+<p style="font-size:30px;font-weight:700;color:#FFFFFF;margin-top:8px">⇒ 키를 코드에 직접 쓰지 않음 → <span style="color:#7CC8F5">노트북을 공유해도 키는 노출되지 않음</span></p>
+</div>
+<div style="flex-shrink:0;animation:rise .6s .3s ease both">
+<img src="assets/2c17ed5ec7763075a33a9647b3023be9.png" alt="Colab 보안 비밀 패널: OPENROUTER 키 등록, 노트북 액세스 켜짐, userdata.get 코드" style="width:640px;height:auto;border-radius:12px;background:#FFFFFF;display:block">
+</div>
+</div>
+</section>
 <section id="lab3" style="gap:40px">
 <div class="head">
 <p class="eyebrow">실습 03</p>
