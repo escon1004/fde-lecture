@@ -2378,6 +2378,21 @@ agent = <b style="color:#7CC8F5;font-weight:500">create_agent</b>(
 </div>
 </div>
 </section>
+<section id="lab4-result" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 04</p>
+<h2 class="t">실행 결과: 질문에 맞게 툴을 골라 호출</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:center">
+<img src="assets/a947d9ef50b9cc3636a746b0c946cf54.png" alt="Colab 실행 결과: 부산 날씨, 계산, 제주 기온 화씨 변환 질문에 대한 툴 호출과 최종 답" style="height:680px;width:auto;border-radius:12px;background:#FFFFFF;display:block;flex-shrink:0;animation:rise .6s .1s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:36px;animation:rise .6s .3s ease both">
+<div style="display:flex;flex-direction:column;gap:8px"><p style="font-size:30px;font-weight:900;color:#FFFFFF">“부산 날씨 어때?”</p><p style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5">get_weather → 흐림, 9°C</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><p style="font-size:30px;font-weight:900;color:#FFFFFF">“(128 + 72) * 3 은 얼마야?”</p><p style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5">calculate → 600</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><p style="font-size:30px;font-weight:900;color:#FFFFFF">“제주 기온을 화씨로 바꾸면 몇 도야?”</p><p style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5">get_weather → calculate → 53.6°F</p></div>
+<p style="font-size:30px;font-weight:700;color:#FFFFFF;margin-top:8px">⇒ 어떤 툴을 · 몇 번 · 어떤 순서로 쓸지 <span style="color:#7CC8F5">Agent가 스스로 결정</span></p>
+</div>
+</div>
+</section>
 </div>
 <div id="bar"><span id="num"></span><button id="prev" aria-label="이전">◀</button><button id="next" aria-label="다음">▶</button><button id="fs" aria-label="전체화면">⛶</button></div>
 <script>
