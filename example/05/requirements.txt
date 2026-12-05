@@ -1,0 +1,6 @@
+mcp
+langchain
+langchain-openai
+langchain-mcp-adapters
+tavily-python
+python-dotenv

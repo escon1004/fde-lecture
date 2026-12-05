@@ -10,3 +10,6 @@
 - `lecture/03_lora_matrix.ipynb` — 실습 02: LoRA 행렬 이해하기
 - `lecture/02_vector_embedding_cosine_similarity.ipynb` — 실습 03: 벡터 임베딩과 코사인 유사도 (OpenRouter 키는 Colab 보안 비밀 `OPENROUTER_KEY`에 직접 등록)
 - `lecture/04_langchain_create_agent.ipynb` — LangChain `create_agent`로 툴 2개(날씨 · 계산기)를 쓰는 LLM Agent 예제 (OpenRouter 키 필요)
+
+## 예제 (example/)
+- `example/05/` — 실습 05: MCP 서버를 로컬 HTTP로 띄우고 LangChain Agent로 연결 (Tavily API 웹 검색 툴 포함, 키는 `.env`)
