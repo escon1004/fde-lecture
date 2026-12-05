@@ -1,4 +1,4 @@
-# 실습 05 · 가상환경(venv) 만들고 패키지 설치 (Windows PowerShell)
+﻿# 실습 05 · 가상환경(venv) 만들고 패키지 설치 (Windows PowerShell)
 # 실행:  .\setup.ps1
 # 스크립트 실행이 막혀 있으면 먼저:  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
