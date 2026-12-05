@@ -2593,6 +2593,50 @@ source .venv/bin/activate</pre>
 </div>
 </div>
 </section>
+<section id="lab5-result" style="gap:24px">
+<div class="head">
+<p class="eyebrow">실습 05</p>
+<h2 class="t">실행 결과: MCP 서버의 툴을 골라 호출</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:32px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">① 날씨 · 계산 툴 (실습 04와 같은 툴, 이번엔 MCP 서버에서)</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:15px;line-height:1.55;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;word-break:break-all;padding:18px 22px">(.venv) PS ...\example\05&gt; python mcp_agent.py
+MCP 서버에서 받은 툴: [&#x27;get_weather&#x27;, &#x27;calculate&#x27;, &#x27;web_search&#x27;, &#x27;web_extract&#x27;]
+
+<b style="color:#E8A87C">🙋 질문: 부산 날씨 어때?</b>
+<span style="color:#7CC8F5">🔧 툴 호출: get_weather({&#x27;city&#x27;: &#x27;부산&#x27;})</span>
+<span style="color:#A9C3DC">📦 툴 결과 [get_weather]: 부산: 흐림, 9°C</span>
+<b style="color:#FFFFFF">🤖 최종 답: 부산 날씨는 흐림이고 현재 기온은 9°C예요.</b>
+
+<b style="color:#E8A87C">🙋 질문: (128 + 72) * 3 은 얼마야?</b>
+<span style="color:#7CC8F5">🔧 툴 호출: calculate({&#x27;expression&#x27;: &#x27;(128 + 72) * 3&#x27;})</span>
+<span style="color:#A9C3DC">📦 툴 결과 [calculate]: (128 + 72) * 3 = 600</span>
+<b style="color:#FFFFFF">🤖 최종 답: (128 + 72) * 3 = 600 입니다.</b>
+
+<b style="color:#E8A87C">🙋 질문: 제주 기온을 화씨로 바꾸면 몇 도야?</b>
+<span style="color:#7CC8F5">🔧 툴 호출: get_weather({&#x27;city&#x27;: &#x27;제주&#x27;})</span>
+<span style="color:#A9C3DC">📦 툴 결과 [get_weather]: 제주: 비, 12°C</span>
+<span style="color:#7CC8F5">🔧 툴 호출: calculate({&#x27;expression&#x27;: &#x27;12 * 9 / 5 + 32&#x27;})</span>
+<span style="color:#A9C3DC">📦 툴 결과 [calculate]: 12 * 9 / 5 + 32 = 53.6</span>
+<b style="color:#FFFFFF">🤖 최종 답: 제주 현재 기온이 12°C라면, 화씨로 바꾼 값은 약 53.6°F입니다.</b></pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .3s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">② Tavily API로 만든 web_search 툴</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:15px;line-height:1.55;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;word-break:break-all;padding:18px 22px"><b style="color:#E8A87C">🙋 질문: MCP(Model Context Protocol)에 대한 최신 소식 3개만 출처와 함께 알려줘</b>
+<span style="color:#7CC8F5">🔧 툴 호출: web_search({&#x27;query&#x27;: &#x27;MCP Model Context Protocol latest news 2026&#x27;, &#x27;max_results&#x27;: 3})</span>
+<span style="color:#A9C3DC">📦 툴 결과 [web_search]: 1. mcp model context protocol latest news 2026 ...</span>
+<b style="color:#FFFFFF">🤖 최종 답:</b>
+1) MCP &quot;v2&quot; / 차세대 버전 관련 업데이트 (Cloudflare)
+   출처: https://blog.cloudflare.com/mcp-v2
+2) 2026년 스펙 · 아키텍처 방향: stateless 설계로 이동
+   출처: https://www.200oksolutions.com/blog/best-guide-to-the-model-context-protocol-mcp-in-2026
+3) MCP의 목적 · 구조(도구 연결과 컨텍스트 제어) 강조
+   출처: https://www.instagram.com/popular/mcp-model-context-protocol-latest-news-2026</pre>
+<p style="font-size:26px;font-weight:700;color:#FFFFFF;margin-top:8px">⇒ 질문에 맞게 <span style="color:#7CC8F5">web_search</span>를 골라 호출 · 출처 URL과 함께 답변</p>
+</div>
+</div>
+</section>
 </div>
 <div id="bar"><span id="num"></span><button id="prev" aria-label="이전">◀</button><button id="next" aria-label="다음">▶</button><button id="fs" aria-label="전체화면">⛶</button></div>
 <script>
