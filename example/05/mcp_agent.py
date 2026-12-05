@@ -41,7 +41,10 @@ def print_steps(question, result):
             for call in msg.tool_calls:
                 print(f"🔧 툴 호출: {call['name']}({call['args']})")
         elif msg.type == "tool":
-            print(f"📦 툴 결과 [{msg.name}]: {msg.content}")
+            content = msg.content
+            if isinstance(content, list):  # content 블록 리스트면 텍스트만
+                content = "\n".join(b.get("text", "") for b in content if isinstance(b, dict))
+            print(f"📦 툴 결과 [{msg.name}]: {content[:300]}")
     print(f"🤖 최종 답: {result['messages'][-1].content}")
 
 

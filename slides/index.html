@@ -2477,6 +2477,122 @@ agent = <b style="color:#7CC8F5;font-weight:500">create_agent</b>(
 </div>
 </div>
 </section>
+<section id="lab5" style="gap:40px">
+<div class="head">
+<p class="eyebrow">실습 05</p>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:96px">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:32px;color:#7CC8F5">다섯 번째 실습</p>
+<h2 style="font-size:84px;font-weight:900;line-height:1.2;color:#FFFFFF;word-break:keep-all">MCP 서버 만들고 Agent로 연결하기</h2>
+<p style="font-size:30px;color:#A9C3DC">로컬 HTTP MCP 서버 · Tavily API 웹 검색 툴 · create_agent</p>
+<p style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#EEF5FB">github.com/escon1004/fde-lecture → example/05</p>
+</div>
+<div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:20px;animation:rise .6s .3s ease both">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="420" height="420" shape-rendering="crispEdges" role="img" aria-label="실습 05 GitHub QR 코드" style="display:block;border-radius:12px;flex-shrink:0"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0a1a33" d="M2 2.5h7m1 0h2m3 0h2m3 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h6m2 0h1m1 0h2m2 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h2m3 0h1m2 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h3m1 0h2m1 0h1m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m2 0h3m1 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m1 0h4m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h2m2 0h2m4 0h1m-20 1h1m2 0h7m1 0h1m2 0h4m1 0h2m1 0h1m2 0h1m2 0h1m1 0h3m-32 1h1m1 0h2m3 0h2m4 0h3m1 0h2m1 0h3m4 0h3m-31 1h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h2m3 0h3m1 0h1m1 0h5m-31 1h1m1 0h2m1 0h2m3 0h1m4 0h1m2 0h1m2 0h2m1 0h2m2 0h2m-32 1h2m1 0h1m1 0h4m1 0h6m3 0h2m3 0h1m1 0h1m-27 1h1m2 0h3m2 0h1m5 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-29 1h2m1 0h1m1 0h5m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m-31 1h3m1 0h1m2 0h4m4 0h1m3 0h1m2 0h4m1 0h4m1 0h1m-33 1h3m2 0h3m4 0h1m1 0h1m1 0h1m2 0h2m1 0h8m-27 1h3m1 0h1m2 0h2m3 0h2m1 0h5m3 0h1m1 0h1m1 0h1m1 0h1m-33 1h1m1 0h2m2 0h2m2 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m-32 1h3m5 0h1m3 0h2m7 0h1m3 0h1m1 0h3m1 0h1m-32 1h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h5m7 0h1m3 0h1m-30 1h2m2 0h2m3 0h1m1 0h3m1 0h3m1 0h2m1 0h2m3 0h4m-31 1h1m1 0h1m3 0h3m1 0h1m2 0h1m1 0h2m3 0h1m2 0h5m2 0h3m-33 1h1m4 0h1m1 0h1m1 0h1m1 0h4m2 0h4m2 0h1m1 0h4m1 0h2m-32 1h2m1 0h5m5 0h3m2 0h1m1 0h1m2 0h7m-22 1h1m1 0h2m1 0h3m4 0h1m2 0h2m3 0h1m1 0h2m-32 1h7m1 0h4m2 0h3m1 0h7m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h3m1 0h1m3 0h1m1 0h1m4 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h7m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h6m1 0h2m1 0h1m1 0h4m-33 1h1m1 0h3m1 0h1m7 0h6m3 0h1m1 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m2 0h2m1 0h2m2 0h1m2 0h2m1 0h2m3 0h6m-33 1h7m1 0h3m1 0h2m3 0h2m4 0h2m1 0h4"/></svg>
+
+<p style="font-size:26px;font-family:'JetBrains Mono',monospace"><a href="https://github.com/escon1004/fde-lecture/tree/main/example/05" target="_blank" rel="noopener" style="color:#7CC8F5;text-decoration:underline">GitHub에서 열기 ↗</a></p>
+</div>
+</div>
+</section>
+<section id="lab5-server" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 05</p>
+<h2 class="t">mcp_server.py: 툴을 MCP 서버로 제공</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:40px">
+<div style="width:960px;flex-shrink:0;display:flex;flex-direction:column;gap:14px;animation:rise .6s .1s ease both">
+<pre style="margin:0;font-family:'JetBrains Mono',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.5">from mcp.server.fastmcp import <b style="color:#7CC8F5;font-weight:500">FastMCP</b>
+load_dotenv()  # .env에서 TAVILY_API_KEY 읽기
+
+mcp = <b style="color:#7CC8F5;font-weight:500">FastMCP</b>(&quot;lecture-tools&quot;, host=&quot;127.0.0.1&quot;, port=8000)
+
+<b style="color:#7CC8F5;font-weight:500">@mcp.tool()</b>
+def get_weather(city: str) -&gt; str:
+    &quot;&quot;&quot;도시 이름을 받아 현재 날씨와 섭씨 기온을 알려준다.&quot;&quot;&quot;
+    ...
+
+<b style="color:#7CC8F5;font-weight:500">@mcp.tool()</b>
+def web_search(query: str, max_results: int = 5) -&gt; str:
+    &quot;&quot;&quot;웹에서 최신 정보를 검색한다.&quot;&quot;&quot;
+    res = <b style="color:#7CC8F5;font-weight:500">_tavily_client().search</b>(query=query, max_results=max_results)
+    ...
+
+<b style="color:#7CC8F5;font-weight:500">mcp.run(transport=&quot;streamable-http&quot;)</b>   # http://localhost:8000/mcp</pre>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px;animation:rise .6s .3s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">포인트</p>
+<ul class="list" style="font-size:28px;gap:8px;word-break:keep-all"><li><b class='hl'>@tool → @mcp.tool()</b>: 같은 함수를 MCP 툴로</li><li>툴 4개: get_weather · calculate · web_search · web_extract</li><li>web_search · web_extract = <b class='hl'>Tavily API</b>를 감싼 툴</li><li>키는 코드가 아니라 <b class='hl'>.env</b>에서</li><li>streamable-http로 실행 → 다른 프로세스 · 다른 Agent가 접속</li></ul>
+</div>
+</div>
+</section>
+<section id="lab5-agent" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 05</p>
+<h2 class="t">mcp_agent.py: MCP 서버에 연결해서 Agent 실행</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:40px">
+<div style="width:960px;flex-shrink:0;display:flex;flex-direction:column;gap:14px;animation:rise .6s .1s ease both">
+<pre style="margin:0;font-family:'JetBrains Mono',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.5">from langchain_mcp_adapters.client import <b style="color:#7CC8F5;font-weight:500">MultiServerMCPClient</b>
+
+client = <b style="color:#7CC8F5;font-weight:500">MultiServerMCPClient</b>({
+    &quot;lecture-tools&quot;: {
+        &quot;url&quot;: &quot;http://localhost:8000/mcp&quot;,
+        &quot;transport&quot;: &quot;streamable_http&quot;,
+    }
+})
+tools = <b style="color:#7CC8F5;font-weight:500">await client.get_tools()</b>   # 서버에서 툴 목록 받아오기
+
+agent = create_agent(
+    model=build_model(),           # OpenRouter (ChatOpenAI)
+    <b style="color:#7CC8F5;font-weight:500">tools=tools</b>,                   # 받아온 MCP 툴을 그대로 등록
+    system_prompt=&quot;...&quot;,
+)
+result = <b style="color:#7CC8F5;font-weight:500">await agent.ainvoke</b>({&quot;messages&quot;: [...]})</pre>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px;animation:rise .6s .3s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">포인트</p>
+<ul class="list" style="font-size:28px;gap:8px;word-break:keep-all"><li>서버 주소만 알면 툴 목록을 <b class='hl'>자동으로</b> 받아옴</li><li>받아온 툴을 <b class='hl'>create_agent</b>에 그대로 등록 (실습 04와 동일)</li><li>MCP 툴은 비동기 → <b class='hl'>ainvoke</b></li><li>check_mcp.py: LLM 없이 툴만 직접 호출해서 연결 확인</li></ul>
+</div>
+</div>
+</section>
+<section id="lab5-run" style="gap:24px">
+<div class="head">
+<p class="eyebrow">실습 05</p>
+<h2 class="t">실행 방법</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:36px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">01 · 받기 + 가상환경 설치 (처음 한 번)</p>
+<pre style="margin:0;font-family:'JetBrains Mono',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.5">git clone https://github.com/escon1004/fde-lecture.git
+cd fde-lecture/example/05
+
+# Windows (PowerShell)
+<b style="color:#7CC8F5;font-weight:500">.\setup.ps1</b>
+# macOS / Linux
+<b style="color:#7CC8F5;font-weight:500">bash setup.sh</b></pre>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">02 · .env에 키 입력</p>
+<pre style="margin:0;font-family:'JetBrains Mono',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.5">TAVILY_API_KEY=tvly-...
+OPENROUTER_KEY=sk-or-...</pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .3s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">03 · 가상환경 활성화 (터미널마다)</p>
+<pre style="margin:0;font-family:'JetBrains Mono',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.5"># Windows
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate</pre>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">04 · 실행 (터미널 2개)</p>
+<pre style="margin:0;font-family:'JetBrains Mono',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.5"># 터미널 1 · MCP 서버 (켜둔 채로)
+<b style="color:#7CC8F5;font-weight:500">python mcp_server.py</b>
+
+# 터미널 2 · 연결 확인 (키 없이 툴만)
+<b style="color:#7CC8F5;font-weight:500">python check_mcp.py</b>
+
+# 터미널 2 · Agent 실행
+<b style="color:#7CC8F5;font-weight:500">python mcp_agent.py</b></pre>
+</div>
+</div>
+</section>
 </div>
 <div id="bar"><span id="num"></span><button id="prev" aria-label="이전">◀</button><button id="next" aria-label="다음">▶</button><button id="fs" aria-label="전체화면">⛶</button></div>
 <script>

@@ -19,10 +19,17 @@ async def main():
     for name, t in tools.items():
         print(f"- {name}: {t.description}")
 
-    print(await tools["get_weather"].ainvoke({"city": "제주"}))
-    print(await tools["calculate"].ainvoke({"expression": "12 * 9 / 5 + 32"}))
+    print("\n[get_weather]", text(await tools["get_weather"].ainvoke({"city": "제주"})))
+    print("[calculate]", text(await tools["calculate"].ainvoke({"expression": "12 * 9 / 5 + 32"})))
     # Tavily 웹 검색 (서버의 .env에 TAVILY_API_KEY가 있어야 함)
-    print(await tools["web_search"].ainvoke({"query": "Model Context Protocol", "max_results": 2}))
+    print("[web_search]\n" + text(await tools["web_search"].ainvoke({"query": "Model Context Protocol", "max_results": 2})))
+
+
+def text(result):
+    """MCP 툴 결과(문자열 또는 content 블록 리스트)에서 텍스트만 꺼내기"""
+    if isinstance(result, list):
+        return "\n".join(b.get("text", "") for b in result if isinstance(b, dict))
+    return str(result)
 
 
 if __name__ == "__main__":
