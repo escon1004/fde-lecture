@@ -60,6 +60,6 @@ Agent Card 확인: 브라우저에서 http://localhost:9001/.well-known/agent-ca
 ## 흐름
 
 1. `talk.py`가 두 Agent의 **Agent Card**(`/.well-known/agent-card.json`)를 읽음
-2. 주제를 Agent 1에게 `message/send`(JSON-RPC)로 전달
+2. 주제를 Agent 1에게 JSON-RPC `SendMessage`로 전달
 3. Agent 1의 답 → Agent 2에게, Agent 2의 답 → Agent 1에게 … 번갈아 전달 (`TURNS` 만큼)
 4. 같은 `context_id`로 보내면 같은 대화로 이어짐 (각 Agent가 대화 기록 유지)

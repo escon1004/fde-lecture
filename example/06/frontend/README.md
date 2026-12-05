@@ -56,14 +56,23 @@ src/
 
 ## 백엔드 연결
 
-`.env`
+- backend 실행 방법: [../backend/README.md](../backend/README.md)
+- 프론트엔드를 실제 backend 에 붙여 실행
+
+```bash
+npm run dev:api
+```
+
+- `dev:api` 는 `.env.api` 를 사용
 
 ```
 VITE_USE_MOCK=false
 VITE_API_BASE_URL=http://localhost:4000/api
 ```
 
-`src/api/http.js` 가 호출하는 API (제안 · 백엔드 구현에 맞춰 수정)
+전체 API 명세 · 요청 / 응답 예시 · 권한 · MCP tool 연결: [../API_SPEC.md](../API_SPEC.md)
+
+`src/api/http.js` 가 호출하는 API 요약
 
 | 메서드 | 경로 | 응답 |
 |---|---|---|

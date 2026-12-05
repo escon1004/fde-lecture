@@ -123,10 +123,10 @@ section{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',Arial,sa
 </div>
 <div style="flex:1;display:flex;flex-direction:column;border-top:2px solid #2A548C;animation:rise .6s .15s ease both">
 <div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">05</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">실습 (Agent + MCP 맛보기)</p></div>
-<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">01</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">FDE란 무엇인가?</p></div>
-<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">02</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">AI 시대의 FDE란</p></div>
-<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">03</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">한국형 FDE</p></div>
-<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">04</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">실습</p></div></div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C;transform:translate(0, -4px)"><p class="eyebrow" style="font-size:40px;width:80px">06</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">Agent로 기획/설계하기</p></div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C;transform:translate(0, -1px)"><p class="eyebrow" style="font-size:40px;width:80px">07</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">실습: 서비스 기획/설계하기</p></div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">08</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">RAG와 VectorDB (Qdrant)&nbsp;</p></div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">09</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">실습: 내 서비스 자동화 개발해보기&nbsp;</p></div></div>
 </section>
 <section id="s0-intro" style="gap:40px">
 <div class="head">
@@ -152,6 +152,7 @@ section{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',Arial,sa
 </div>
 </div>
 </div>
+<p id="c757af33" style="box-sizing:border-box; position:absolute; top:calc(50% + 422.32px); left:148.33px; width:720px; font-family:'JetBrains Mono', monospace; font-size:28px; line-height:1.2; transform:translateY(-50%)">서울과학기술대학교 컴퓨터공학 전공 (학사)<br>국민대학교 인공지능전공 (석사)</p>
 </section>
 <section id="lecture-format" style="gap:40px">
 <div class="head">
@@ -2999,10 +3000,10 @@ MCP 서버에서 받은 툴: [&#x27;get_weather&#x27;, &#x27;calculate&#x27;, &#
 <h2 class="t">시스템 아키텍처</h2>
 </div>
 <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;animation:rise .6s .1s ease both">
-<svg width="1640" height="675" viewBox="0 0 1700 700" role="img" aria-label="시스템 아키텍처: Docker Desktop 안의 frontend, backend, postgresql, agent, mcp 컨테이너와 호출 흐름" style="display:block;border-radius:20px"><defs>
+<svg width="1640" height="675" viewBox="0 0 1700 700" role="img" aria-label="시스템 아키텍처: Docker Desktop 안의 frontend, backend, postgresql, agent, mcp, qdrant 컨테이너와 호출 흐름" style="display:block;border-radius:20px"><defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4A5B75"/></marker>
 <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1B2A4A" flood-opacity=".08"/></filter>
-</defs><rect width="1700" height="700" rx="20" fill="#FFFFFF"/><rect x="40" y="150" width="150" height="150" rx="16" fill="#F4F6FA"/><rect x="68" y="178" width="94" height="66" rx="8" fill="none" stroke="#4A5B75" stroke-width="3"/><path d="M68 192 h94" stroke="#4A5B75" stroke-width="3"/><circle cx="78" cy="185" r="2.5" fill="#4A5B75"/><circle cx="87" cy="185" r="2.5" fill="#4A5B75"/><text x="115" y="278" font-family="Noto Sans KR" font-size="20" font-weight="900" fill="#1B2A4A" text-anchor="middle">사용자</text><rect x="250" y="40" width="1410" height="620" rx="20" fill="#F7FAFF" stroke="#2496ED" stroke-width="2.5" stroke-dasharray="10 7"/><rect x="278" y="70" width="9" height="7" rx="1.5" fill="#2496ED"/><rect x="288" y="70" width="9" height="7" rx="1.5" fill="#2496ED"/><rect x="298" y="70" width="9" height="7" rx="1.5" fill="#2496ED"/><rect x="288" y="62" width="9" height="7" rx="1.5" fill="#2496ED"/><path d="M276 79 h34 q-2 10 -16 10 q-14 0 -18 -10 z" fill="#2496ED"/><text x="322" y="84" font-family="Noto Sans KR" font-size="22" font-weight="900" fill="#2496ED">Docker Desktop</text><rect x="300" y="150" width="340" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="300" y="150" width="340" height="6" rx="3" fill="#149ECA"/><rect x="322" y="176" width="52" height="52" rx="14" fill="#149ECA" opacity=".12"/><ellipse cx="348" cy="202" rx="18" ry="7" fill="none" stroke="#149ECA" stroke-width="2.5" transform="rotate(0 348 202)"/><ellipse cx="348" cy="202" rx="18" ry="7" fill="none" stroke="#149ECA" stroke-width="2.5" transform="rotate(60 348 202)"/><ellipse cx="348" cy="202" rx="18" ry="7" fill="none" stroke="#149ECA" stroke-width="2.5" transform="rotate(120 348 202)"/><circle cx="348" cy="202" r="3.5" fill="#149ECA"/><text x="390" y="200" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">React</text><text x="390" y="226" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">프론트엔드</text><rect x="322" y="250" width="296" height="32" rx="8" fill="#F4F6FA"/><rect x="334" y="259" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M334 264 h14 M339 259 v14" stroke="#2496ED" stroke-width="1.5"/><text x="358" y="272" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-frontend</text><rect x="790" y="150" width="340" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="790" y="150" width="340" height="6" rx="3" fill="#3C873A"/><rect x="812" y="176" width="52" height="52" rx="14" fill="#3C873A" opacity=".12"/><polygon points="852.7,210.5 838.0,219.0 823.3,210.5 823.3,193.5 838.0,185.0 852.7,193.5" fill="none" stroke="#3C873A" stroke-width="3"/><text x="838" y="208" font-family="JetBrains Mono" font-size="15" font-weight="500" fill="#3C873A" text-anchor="middle">JS</text><text x="880" y="200" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">Node.js</text><text x="880" y="226" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">백엔드 · API 제공</text><rect x="812" y="250" width="296" height="32" rx="8" fill="#F4F6FA"/><rect x="824" y="259" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M824 264 h14 M829 259 v14" stroke="#2496ED" stroke-width="1.5"/><text x="848" y="272" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-backend</text><rect x="1280" y="150" width="350" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="1280" y="150" width="350" height="6" rx="3" fill="#336791"/><rect x="1302" y="176" width="52" height="52" rx="14" fill="#336791" opacity=".12"/><path d="M1313 191 v22 a15 6 0 0 0 30 0 v-22" fill="none" stroke="#336791" stroke-width="3"/><ellipse cx="1328" cy="191" rx="15" ry="6" fill="none" stroke="#336791" stroke-width="3"/><path d="M1313 202 a15 6 0 0 0 30 0" fill="none" stroke="#336791" stroke-width="2.5"/><text x="1370" y="200" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">PostgreSQL</text><text x="1370" y="226" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">DB · SQLite 혹은 Postgres</text><rect x="1302" y="250" width="306" height="32" rx="8" fill="#F4F6FA"/><rect x="1314" y="259" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M1314 264 h14 M1319 259 v14" stroke="#2496ED" stroke-width="1.5"/><text x="1338" y="272" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-postgresql</text><rect x="300" y="450" width="340" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="300" y="450" width="340" height="6" rx="3" fill="#7C5CFF"/><rect x="322" y="476" width="52" height="52" rx="14" fill="#7C5CFF" opacity=".12"/><path d="M348 487 l4.5 10.5 10.5 4.5 -10.5 4.5 -4.5 10.5 -4.5 -10.5 -10.5 -4.5 10.5 -4.5 z" fill="#7C5CFF"/><text x="390" y="500" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">Agent</text><text x="390" y="526" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">서비스 내에서 돌아가는 에이전트</text><rect x="322" y="550" width="296" height="32" rx="8" fill="#F4F6FA"/><rect x="334" y="559" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M334 564 h14 M339 559 v14" stroke="#2496ED" stroke-width="1.5"/><text x="358" y="572" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-agent</text><rect x="790" y="450" width="340" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="790" y="450" width="340" height="6" rx="3" fill="#2F6FEB"/><rect x="812" y="476" width="52" height="52" rx="14" fill="#2F6FEB" opacity=".12"/><path d="M824 496 h10 v-8 M824 508 h10 v8 M834 488 v28" fill="none" stroke="#2F6FEB" stroke-width="3" stroke-linecap="round"/><rect x="834" y="492" width="12" height="20" rx="4" fill="none" stroke="#2F6FEB" stroke-width="3"/><path d="M846 502 h10" stroke="#2F6FEB" stroke-width="3" stroke-linecap="round"/><text x="880" y="500" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">MCP 서버</text><text x="880" y="526" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">API를 MCP tool로 wrapping</text><rect x="812" y="550" width="296" height="32" rx="8" fill="#F4F6FA"/><rect x="824" y="559" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M824 564 h14 M829 559 v14" stroke="#2496ED" stroke-width="1.5"/><text x="848" y="572" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-mcp</text><path d="M192 225 H292" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><path d="M640 225 H782" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="668.0" y="194" width="86" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="711.0" y="213" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">API 호출</text><path d="M1130 225 H1272" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><path d="M470 300 V442" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="445.0" y="358" width="50" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="470.0" y="377" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">채팅</text><path d="M640 525 H782" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="645.5" y="494" width="131" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="711.0" y="513" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">MCP tool 호출</text><path d="M960 450 V308" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="917.0" y="364" width="86" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="960.0" y="383" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">API 호출</text></svg>
+</defs><rect width="1700" height="700" rx="20" fill="#FFFFFF"/><rect x="40" y="150" width="150" height="150" rx="16" fill="#F4F6FA"/><rect x="68" y="178" width="94" height="66" rx="8" fill="none" stroke="#4A5B75" stroke-width="3"/><path d="M68 192 h94" stroke="#4A5B75" stroke-width="3"/><circle cx="78" cy="185" r="2.5" fill="#4A5B75"/><circle cx="87" cy="185" r="2.5" fill="#4A5B75"/><text x="115" y="278" font-family="Noto Sans KR" font-size="20" font-weight="900" fill="#1B2A4A" text-anchor="middle">사용자</text><rect x="250" y="40" width="1410" height="620" rx="20" fill="#F7FAFF" stroke="#2496ED" stroke-width="2.5" stroke-dasharray="10 7"/><rect x="278" y="70" width="9" height="7" rx="1.5" fill="#2496ED"/><rect x="288" y="70" width="9" height="7" rx="1.5" fill="#2496ED"/><rect x="298" y="70" width="9" height="7" rx="1.5" fill="#2496ED"/><rect x="288" y="62" width="9" height="7" rx="1.5" fill="#2496ED"/><path d="M276 79 h34 q-2 10 -16 10 q-14 0 -18 -10 z" fill="#2496ED"/><text x="322" y="84" font-family="Noto Sans KR" font-size="22" font-weight="900" fill="#2496ED">Docker Desktop</text><rect x="300" y="150" width="340" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="300" y="150" width="340" height="6" rx="3" fill="#149ECA"/><rect x="322" y="176" width="52" height="52" rx="14" fill="#149ECA" opacity=".12"/><ellipse cx="348" cy="202" rx="18" ry="7" fill="none" stroke="#149ECA" stroke-width="2.5" transform="rotate(0 348 202)"/><ellipse cx="348" cy="202" rx="18" ry="7" fill="none" stroke="#149ECA" stroke-width="2.5" transform="rotate(60 348 202)"/><ellipse cx="348" cy="202" rx="18" ry="7" fill="none" stroke="#149ECA" stroke-width="2.5" transform="rotate(120 348 202)"/><circle cx="348" cy="202" r="3.5" fill="#149ECA"/><text x="390" y="200" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">React</text><text x="390" y="226" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">프론트엔드</text><rect x="322" y="250" width="296" height="32" rx="8" fill="#F4F6FA"/><rect x="334" y="259" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M334 264 h14 M339 259 v14" stroke="#2496ED" stroke-width="1.5"/><text x="358" y="272" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-frontend</text><rect x="790" y="150" width="340" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="790" y="150" width="340" height="6" rx="3" fill="#3C873A"/><rect x="812" y="176" width="52" height="52" rx="14" fill="#3C873A" opacity=".12"/><polygon points="852.7,210.5 838.0,219.0 823.3,210.5 823.3,193.5 838.0,185.0 852.7,193.5" fill="none" stroke="#3C873A" stroke-width="3"/><text x="838" y="208" font-family="JetBrains Mono" font-size="15" font-weight="500" fill="#3C873A" text-anchor="middle">JS</text><text x="880" y="200" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">Node.js</text><text x="880" y="226" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">백엔드 · API 제공</text><rect x="812" y="250" width="296" height="32" rx="8" fill="#F4F6FA"/><rect x="824" y="259" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M824 264 h14 M829 259 v14" stroke="#2496ED" stroke-width="1.5"/><text x="848" y="272" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-backend</text><rect x="1280" y="150" width="350" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="1280" y="150" width="350" height="6" rx="3" fill="#336791"/><rect x="1302" y="176" width="52" height="52" rx="14" fill="#336791" opacity=".12"/><path d="M1313 191 v22 a15 6 0 0 0 30 0 v-22" fill="none" stroke="#336791" stroke-width="3"/><ellipse cx="1328" cy="191" rx="15" ry="6" fill="none" stroke="#336791" stroke-width="3"/><path d="M1313 202 a15 6 0 0 0 30 0" fill="none" stroke="#336791" stroke-width="2.5"/><text x="1370" y="200" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">PostgreSQL</text><text x="1370" y="226" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">DB · SQLite 혹은 Postgres</text><rect x="1302" y="250" width="306" height="32" rx="8" fill="#F4F6FA"/><rect x="1314" y="259" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M1314 264 h14 M1319 259 v14" stroke="#2496ED" stroke-width="1.5"/><text x="1338" y="272" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-postgresql</text><rect x="300" y="450" width="340" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="300" y="450" width="340" height="6" rx="3" fill="#7C5CFF"/><rect x="322" y="476" width="52" height="52" rx="14" fill="#7C5CFF" opacity=".12"/><path d="M348 487 l4.5 10.5 10.5 4.5 -10.5 4.5 -4.5 10.5 -4.5 -10.5 -10.5 -4.5 10.5 -4.5 z" fill="#7C5CFF"/><text x="390" y="500" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">Agent</text><text x="390" y="526" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">서비스 내에서 돌아가는 에이전트</text><rect x="322" y="550" width="296" height="32" rx="8" fill="#F4F6FA"/><rect x="334" y="559" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M334 564 h14 M339 559 v14" stroke="#2496ED" stroke-width="1.5"/><text x="358" y="572" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-agent</text><rect x="790" y="450" width="340" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="790" y="450" width="340" height="6" rx="3" fill="#2F6FEB"/><rect x="812" y="476" width="52" height="52" rx="14" fill="#2F6FEB" opacity=".12"/><path d="M824 496 h10 v-8 M824 508 h10 v8 M834 488 v28" fill="none" stroke="#2F6FEB" stroke-width="3" stroke-linecap="round"/><rect x="834" y="492" width="12" height="20" rx="4" fill="none" stroke="#2F6FEB" stroke-width="3"/><path d="M846 502 h10" stroke="#2F6FEB" stroke-width="3" stroke-linecap="round"/><text x="880" y="500" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">MCP 서버</text><text x="880" y="526" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">API · Qdrant → MCP tool</text><rect x="812" y="550" width="296" height="32" rx="8" fill="#F4F6FA"/><rect x="824" y="559" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M824 564 h14 M829 559 v14" stroke="#2496ED" stroke-width="1.5"/><text x="848" y="572" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-mcp</text><rect x="1280" y="450" width="350" height="150" rx="16" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="2" filter="url(#sh)"/><rect x="1280" y="450" width="350" height="6" rx="3" fill="#DC244C"/><rect x="1302" y="476" width="52" height="52" rx="14" fill="#DC244C" opacity=".12"/><circle cx="1316" cy="490" r="3.2" fill="#DC244C"/><circle cx="1316" cy="502" r="3.2" fill="#DC244C"/><circle cx="1316" cy="514" r="3.2" fill="#DC244C"/><circle cx="1328" cy="490" r="3.2" fill="#DC244C"/><circle cx="1328" cy="502" r="4.5" fill="#DC244C"/><circle cx="1328" cy="514" r="3.2" fill="#DC244C"/><circle cx="1340" cy="490" r="3.2" fill="#DC244C"/><circle cx="1340" cy="502" r="3.2" fill="#DC244C"/><circle cx="1340" cy="514" r="3.2" fill="#DC244C"/><path d="M1316 490 L1340 514 M1340 490 L1316 514" stroke="#DC244C" stroke-width="1.5" opacity=".6"/><text x="1370" y="500" font-family="Noto Sans KR" font-size="24" font-weight="900" fill="#1B2A4A">Qdrant</text><text x="1370" y="526" font-family="Noto Sans KR" font-size="17" font-weight="500" fill="#6B7A90">문서 검색 · VectorDB</text><rect x="1302" y="550" width="306" height="32" rx="8" fill="#F4F6FA"/><rect x="1314" y="559" width="14" height="14" rx="3" fill="none" stroke="#2496ED" stroke-width="2"/><path d="M1314 564 h14 M1319 559 v14" stroke="#2496ED" stroke-width="1.5"/><text x="1338" y="572" font-family="JetBrains Mono" font-size="16" font-weight="500" fill="#1B2A4A">mysevice-qdrant</text><path d="M192 225 H292" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><path d="M640 225 H782" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="668.0" y="194" width="86" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="711.0" y="213" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">API 호출</text><path d="M1130 225 H1272" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><path d="M470 300 V442" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="445.0" y="358" width="50" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="470.0" y="377" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">채팅</text><path d="M640 525 H782" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="645.5" y="494" width="131" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="711.0" y="513" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">MCP tool 호출</text><path d="M960 450 V308" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="917.0" y="364" width="86" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="960.0" y="383" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">API 호출</text><path d="M1130 525 H1272" fill="none" stroke="#4A5B75" stroke-width="2.5" marker-end="url(#ah)"/><rect x="1156.5" y="494" width="89" height="28" rx="14" fill="#FFFFFF" stroke="#D5DDE8" stroke-width="1.5"/><text x="1201.0" y="513" font-family="Noto Sans KR" font-size="15" font-weight="700" fill="#4A5B75" text-anchor="middle">문서 검색</text></svg>
 </div>
 </section>
 <section id="lab6" style="gap:40px">
@@ -4409,6 +4410,20 @@ MCP 서버에서 받은 툴: [&#x27;get_weather&#x27;, &#x27;calculate&#x27;, &#
 </div>
 </div>
 </section>
+<section id="lab6-api-spec" style="gap:40px">
+<div class="head">
+<p class="eyebrow">실습 06</p>
+<h2 class="t">프론트엔드가 다 나오면 · API 명세서 요청</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:64px">
+<div style="display:flex;align-items:center;gap:36px;animation:rise .6s .1s ease both"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px"><p style="font-family:'JetBrains Mono',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:38px;font-weight:900;color:#FFFFFF;word-break:keep-all">프론트엔드 완성</p><p style="font-size:24px;color:#A9C3DC;word-break:keep-all">Frontend 세션 · 화면 10개 · 목 데이터</p></div><p style="font-size:48px;color:#7CC8F5;flex-shrink:0">→</p><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px"><p style="font-family:'JetBrains Mono',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:38px;font-weight:900;color:#FFFFFF;word-break:keep-all">필요한 API 리스트업</p><p style="font-size:24px;color:#A9C3DC;word-break:keep-all">화면에서 호출하는 API 정리</p></div><p style="font-size:48px;color:#7CC8F5;flex-shrink:0">→</p><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px"><p style="font-family:'JetBrains Mono',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:38px;font-weight:900;color:#FFFFFF;word-break:keep-all">API 명세서(요청서) 작성</p><p style="font-size:24px;color:#A9C3DC;word-break:keep-all">요청 · 응답 형식까지 문서로</p></div></div>
+<div style="display:flex;flex-direction:column;gap:14px;animation:rise .6s .3s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">Frontend 세션에 보내는 요청</p>
+<pre style="margin:0;font-family:'Noto Sans KR','JetBrains Mono',monospace;font-size:32px;line-height:1.6;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;padding:26px 32px">프론트엔드에서 필요한 API를 리스트업하고
+API 명세서(요청서)를 작성해줘</pre>
+</div>
+</div>
+</section>
 <section id="lab7-a2a" style="gap:32px">
 <div class="head">
 <p class="eyebrow">실습 07</p>
@@ -4422,7 +4437,70 @@ MCP 서버에서 받은 툴: [&#x27;get_weather&#x27;, &#x27;calculate&#x27;, &#
 <ul class="list" style="font-size:26px;gap:10px;word-break:keep-all"><li><b class='hl'>Agent Card</b>: 이름 · 설명 · skill · 접속 주소<br><span style='font-family:JetBrains Mono,monospace;font-size:22px;color:#A9C3DC;white-space:nowrap'>/.well-known/agent-card.json</span></li><li><b class='hl'>Message</b>: 주고받는 메시지 (role · parts)</li><li><b class='hl'>Task</b>: 작업 단위 · 상태(submitted → working → completed)</li><li><b class='hl'>context_id</b>: 같은 대화 묶기</li></ul>
 </div>
 </div>
-<div style="flex-shrink:0;animation:rise .6s .3s ease both"><svg width="860" height="560" viewBox="0 0 860 560" role="img" aria-label="A2A 흐름: Agent Card 읽기 후 message/send로 메시지 주고받기"><defs><marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#A9C3DC"/></marker></defs><rect x="0" y="20" width="220" height="110" rx="16" fill="#163261" stroke="#7CC8F5" stroke-width="3"/><text x="110.0" y="70" font-family="Noto Sans KR" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Agent 1</text><text x="110.0" y="104" font-family="Noto Sans KR" font-size="19" font-weight="500" fill="#7CC8F5" text-anchor="middle">요청하는 쪽</text><rect x="640" y="20" width="220" height="110" rx="16" fill="#163261" stroke="#B197FC" stroke-width="3"/><text x="750.0" y="70" font-family="Noto Sans KR" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Agent 2</text><text x="750.0" y="104" font-family="Noto Sans KR" font-size="19" font-weight="500" fill="#B197FC" text-anchor="middle">A2A 서버</text><path d="M110 130 V560" stroke="#2A548C" stroke-width="3" stroke-dasharray="6 6"/><path d="M750 130 V560" stroke="#2A548C" stroke-width="3" stroke-dasharray="6 6"/><text x="20" y="196" font-family="JetBrains Mono" font-size="20" font-weight="500" fill="#7CC8F5">①</text><path d="M116 200 H742" stroke="#A9C3DC" stroke-width="3" marker-end="url(#ah7)"/><text x="429.0" y="186" font-family="JetBrains Mono" font-size="18" font-weight="500" fill="#EEF5FB" text-anchor="middle">GET /.well-known/agent-card.json</text><text x="429.0" y="230" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#A9C3DC" text-anchor="middle">Agent Card 읽기</text><path d="M744 280 H118" stroke="#A9C3DC" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah7)"/><text x="431.0" y="266" font-family="JetBrains Mono" font-size="18" font-weight="500" fill="#EEF5FB" text-anchor="middle">Agent Card (JSON)</text><text x="431.0" y="310" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#A9C3DC" text-anchor="middle">이름 · 설명 · skill · 접속 주소</text><text x="20" y="376" font-family="JetBrains Mono" font-size="20" font-weight="500" fill="#7CC8F5">②</text><path d="M116 380 H742" stroke="#A9C3DC" stroke-width="3" marker-end="url(#ah7)"/><text x="429.0" y="366" font-family="JetBrains Mono" font-size="18" font-weight="500" fill="#EEF5FB" text-anchor="middle">POST message/send</text><text x="429.0" y="410" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#A9C3DC" text-anchor="middle">JSON-RPC · 메시지 + context_id</text><path d="M744 460 H118" stroke="#A9C3DC" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah7)"/><text x="431.0" y="446" font-family="JetBrains Mono" font-size="18" font-weight="500" fill="#EEF5FB" text-anchor="middle">Message / Task</text><text x="431.0" y="490" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#A9C3DC" text-anchor="middle">답장 · 작업 상태와 결과</text></svg></div>
+<div style="flex-shrink:0;animation:rise .6s .3s ease both"><svg width="860" height="560" viewBox="0 0 860 560" role="img" aria-label="A2A 흐름: Agent Card 읽기 후 SendMessage로 메시지 주고받기"><defs><marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#A9C3DC"/></marker></defs><rect x="0" y="20" width="220" height="110" rx="16" fill="#163261" stroke="#7CC8F5" stroke-width="3"/><text x="110.0" y="70" font-family="Noto Sans KR" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Agent 1</text><text x="110.0" y="104" font-family="Noto Sans KR" font-size="19" font-weight="500" fill="#7CC8F5" text-anchor="middle">요청하는 쪽</text><rect x="640" y="20" width="220" height="110" rx="16" fill="#163261" stroke="#B197FC" stroke-width="3"/><text x="750.0" y="70" font-family="Noto Sans KR" font-size="26" font-weight="900" fill="#FFFFFF" text-anchor="middle">Agent 2</text><text x="750.0" y="104" font-family="Noto Sans KR" font-size="19" font-weight="500" fill="#B197FC" text-anchor="middle">A2A 서버</text><path d="M110 130 V560" stroke="#2A548C" stroke-width="3" stroke-dasharray="6 6"/><path d="M750 130 V560" stroke="#2A548C" stroke-width="3" stroke-dasharray="6 6"/><text x="20" y="196" font-family="JetBrains Mono" font-size="20" font-weight="500" fill="#7CC8F5">①</text><path d="M116 200 H742" stroke="#A9C3DC" stroke-width="3" marker-end="url(#ah7)"/><text x="429.0" y="186" font-family="JetBrains Mono" font-size="18" font-weight="500" fill="#EEF5FB" text-anchor="middle">GET /.well-known/agent-card.json</text><text x="429.0" y="230" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#A9C3DC" text-anchor="middle">Agent Card 읽기</text><path d="M744 280 H118" stroke="#A9C3DC" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah7)"/><text x="431.0" y="266" font-family="JetBrains Mono" font-size="18" font-weight="500" fill="#EEF5FB" text-anchor="middle">Agent Card (JSON)</text><text x="431.0" y="310" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#A9C3DC" text-anchor="middle">이름 · 설명 · skill · 접속 주소</text><text x="20" y="376" font-family="JetBrains Mono" font-size="20" font-weight="500" fill="#7CC8F5">②</text><path d="M116 380 H742" stroke="#A9C3DC" stroke-width="3" marker-end="url(#ah7)"/><text x="429.0" y="366" font-family="JetBrains Mono" font-size="18" font-weight="500" fill="#EEF5FB" text-anchor="middle">POST · SendMessage</text><text x="429.0" y="410" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#A9C3DC" text-anchor="middle">JSON-RPC · 메시지 + context_id</text><path d="M744 460 H118" stroke="#A9C3DC" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah7)"/><text x="431.0" y="446" font-family="JetBrains Mono" font-size="18" font-weight="500" fill="#EEF5FB" text-anchor="middle">Message / Task</text><text x="431.0" y="490" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#A9C3DC" text-anchor="middle">답장 · 작업 상태와 결과</text></svg></div>
+</div>
+</section>
+<section id="lab7-send" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">A2A는 어떻게 원격지의 Agent에게 메시지를 보내나</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:56px;align-items:center">
+<div style="flex:1;min-width:0;animation:rise .6s .1s ease both">
+<div style="display:flex;flex-direction:column;gap:22px"><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">01</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:26px;font-weight:900;color:#FFFFFF;word-break:keep-all">주소 알기 · Agent Card</p><p style="font-size:22px;color:#A9C3DC;line-height:1.45;word-break:keep-all">카드의 url로 접속 위치 확인 · 예제는 http://localhost:9002/ · 원격이면 https://도메인/</p></div></div><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">02</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:26px;font-weight:900;color:#FFFFFF;word-break:keep-all">HTTP POST로 보내기</p><p style="font-size:22px;color:#A9C3DC;line-height:1.45;word-break:keep-all">본문 = JSON-RPC · method: <b style='color:#7CC8F5'>SendMessage</b> (v0.3: message/send)</p></div></div><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">03</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:26px;font-weight:900;color:#FFFFFF;word-break:keep-all">네트워크만 닿으면 어디든</p><p style="font-size:22px;color:#A9C3DC;line-height:1.45;word-break:keep-all">보통의 HTTP 요청 → 다른 서버 · 다른 회사 · 다른 언어로 만든 Agent에도 전송</p></div></div><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">04</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:26px;font-weight:900;color:#FFFFFF;word-break:keep-all">인증이 필요하면</p><p style="font-size:22px;color:#A9C3DC;line-height:1.45;word-break:keep-all">Agent Card의 security 정보대로 헤더(토큰 등)를 붙여서 요청</p></div></div></div>
+</div>
+<div style="width:880px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .3s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">보내는 요청 (간단히 표현)</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:19px;line-height:1.6"><b style="color:#7CC8F5;font-weight:500">POST http://localhost:9002/</b>
+Content-Type: application/json
+
+{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: &quot;1&quot;,
+  <b style="color:#7CC8F5;font-weight:500">&quot;method&quot;: &quot;SendMessage&quot;</b>,
+  &quot;params&quot;: {
+    &quot;message&quot;: {
+      &quot;role&quot;: &quot;ROLE_USER&quot;,
+      &quot;messageId&quot;: &quot;a1b2...&quot;,
+      <b style="color:#7CC8F5;font-weight:500">&quot;contextId&quot;: &quot;ctx-2&quot;</b>,          <span style="color:#7F9BB8"># 같은 대화 묶기</span>
+      <b style="color:#7CC8F5;font-weight:500">&quot;parts&quot;</b>: [{ &quot;text&quot;: &quot;로그인 방식은 ...?&quot; }]
+    }
+  }
+}</pre>
+</div>
+</div>
+</section>
+<section id="lab7-receive" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">Agent는 어떻게 메시지를 받았다는 걸 알고 회신하나</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:56px;align-items:center">
+<div style="flex:1;min-width:0;animation:rise .6s .1s ease both">
+<div style="display:flex;flex-direction:column;gap:22px"><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">01</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;font-weight:900;color:#FFFFFF;word-break:keep-all">서버가 항상 대기</p><p style="font-size:20px;color:#A9C3DC;line-height:1.45;word-break:keep-all">uvicorn이 포트(9002)를 열고 요청을 기다림</p></div></div><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">02</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;font-weight:900;color:#FFFFFF;word-break:keep-all">요청 도착 → method 확인</p><p style="font-size:20px;color:#A9C3DC;line-height:1.45;word-break:keep-all">JSON-RPC의 method가 SendMessage인지 확인</p></div></div><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">03</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;font-weight:900;color:#FFFFFF;word-break:keep-all">execute 호출 = 받았다는 걸 아는 순간</p><p style="font-size:20px;color:#A9C3DC;line-height:1.45;word-break:keep-all">request handler가 <b style='color:#7CC8F5'>AgentExecutor.execute(context, event_queue)</b> 호출</p></div></div><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">04</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;font-weight:900;color:#FFFFFF;word-break:keep-all">Agent 실행 → 답을 event_queue에</p><p style="font-size:20px;color:#A9C3DC;line-height:1.45;word-break:keep-all">create_agent 실행 결과를 Message로 담음</p></div></div><div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">05</span><div style="display:flex;flex-direction:column;gap:6px"><p style="font-size:24px;font-weight:900;color:#FFFFFF;word-break:keep-all">같은 HTTP 연결의 응답으로 회신</p><p style="font-size:20px;color:#A9C3DC;line-height:1.45;word-break:keep-all">JSON-RPC result에 답장 Message</p></div></div></div>
+<p style="font-size:21px;color:#A9C3DC;margin-top:26px;line-height:1.5;word-break:keep-all">오래 걸리는 작업: Task로 응답 → 상태 조회(GetTask) · 스트리밍(SendStreamingMessage) · 푸시 알림(webhook)</p>
+</div>
+<div style="width:880px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .3s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">받는 쪽 코드 (STEP 2)</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:18px;line-height:1.6">async def <b style="color:#7CC8F5;font-weight:500">execute</b>(self, context, event_queue):
+    text = <b style="color:#7CC8F5;font-weight:500">context.get_user_input()</b>      <span style="color:#7F9BB8"># 받은 메시지</span>
+    result = await self.agent.ainvoke(...)
+    answer = result[&quot;messages&quot;][-1].content
+    await <b style="color:#7CC8F5;font-weight:500">event_queue.enqueue_event</b>(     <span style="color:#7F9BB8"># 회신</span>
+        new_text_message(answer, context_id=context.context_id))</pre>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">돌려주는 응답 (간단히 표현)</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:18px;line-height:1.6">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: &quot;1&quot;,
+  <b style="color:#7CC8F5;font-weight:500">&quot;result&quot;</b>: {
+    &quot;message&quot;: {
+      <b style="color:#7CC8F5;font-weight:500">&quot;role&quot;: &quot;ROLE_AGENT&quot;</b>,
+      &quot;contextId&quot;: &quot;ctx-2&quot;,
+      <b style="color:#7CC8F5;font-weight:500">&quot;parts&quot;</b>: [{ &quot;text&quot;: &quot;이메일+비밀번호 기본 + OAuth ...&quot; }]
+    }
+  }
+}</pre>
+</div>
 </div>
 </section>
 <section id="lab7" style="gap:40px">
@@ -4443,70 +4521,219 @@ MCP 서버에서 받은 툴: [&#x27;get_weather&#x27;, &#x27;calculate&#x27;, &#
 </div>
 </div>
 </section>
-<section id="lab7-server" style="gap:28px">
+<section id="lab7-step1" style="gap:28px">
 <div class="head">
 <p class="eyebrow">실습 07</p>
-<h2 class="t">a2a_common.py: create_agent를 A2A 서버로</h2>
+<h2 class="t">STEP 1 · Agent 만들기</h2>
 </div>
-<div style="flex:1;min-height:0;display:flex;gap:40px">
-<div style="width:1000px;flex-shrink:0;display:flex;flex-direction:column;gap:14px;animation:rise .6s .1s ease both">
-<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:16px;line-height:1.5">agent = <b style="color:#7CC8F5;font-weight:500">create_agent</b>(model=build_model(), tools=[],
-                     system_prompt=&quot;너는 서비스 기획자 Agent다 ...&quot;,
-                     checkpointer=InMemorySaver())
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">a2a_common.py</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6">def <b style="color:#7CC8F5;font-weight:500">build_model</b>():
+    return ChatOpenAI(
+        model=&quot;openai/gpt-5.4-nano&quot;,
+        openai_api_key=os.environ[&quot;OPENROUTER_KEY&quot;],
+        openai_api_base=&quot;https://openrouter.ai/api/v1&quot;,
+    )
 
-class LangChain<b style="color:#7CC8F5;font-weight:500">AgentExecutor</b>(<b style="color:#7CC8F5;font-weight:500">AgentExecutor</b>):
-    async def execute(self, context, event_queue):
-        text = <b style="color:#7CC8F5;font-weight:500">context.get_user_input()</b>          # 상대 Agent가 보낸 메시지
-        result = await self.agent.ainvoke(
-            {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: text}]},
-            config={&quot;configurable&quot;: {&quot;thread_id&quot;: <b style="color:#7CC8F5;font-weight:500">context.context_id</b>}})
-        answer = result[&quot;messages&quot;][-1].content
-        await <b style="color:#7CC8F5;font-weight:500">event_queue.enqueue_event</b>(new_text_message(answer, ...))
-
-card = <b style="color:#7CC8F5;font-weight:500">AgentCard</b>(name=&quot;Planner Agent&quot;, skills=[AgentSkill(...)],
-    supported_interfaces=[AgentInterface(url=&quot;http://localhost:9001/&quot;,
-                                         protocol_binding=&quot;JSONRPC&quot;)])
-
-handler = DefaultRequestHandlerV2(agent_executor=LangChain<b style="color:#7CC8F5;font-weight:500">AgentExecutor</b>(agent),
-                                  task_store=InMemoryTaskStore(), agent_card=card)
-app = Starlette(routes=<b style="color:#7CC8F5;font-weight:500">create_agent</b>_card_routes(card)
-                       + <b style="color:#7CC8F5;font-weight:500">create_jsonrpc_routes</b>(handler, rpc_url=&quot;/&quot;))</pre>
+def build_agent(<b style="color:#7CC8F5;font-weight:500">system_prompt</b>):
+    return <b style="color:#7CC8F5;font-weight:500">create_agent</b>(
+        model=<b style="color:#7CC8F5;font-weight:500">build_model</b>(),          <span style="color:#7F9BB8"># 어떤 LLM을 쓸지</span>
+        tools=[],                     <span style="color:#7F9BB8"># 이번엔 툴 없음</span>
+        <b style="color:#7CC8F5;font-weight:500">system_prompt</b>=<b style="color:#7CC8F5;font-weight:500">system_prompt</b>,  <span style="color:#7F9BB8"># 역할 (기획자 / 개발자)</span>
+        <b style="color:#7CC8F5;font-weight:500">checkpointer=InMemorySaver()</b>, <span style="color:#7F9BB8"># 대화 기억</span>
+    )</pre>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:24px;animation:rise .6s .3s ease both">
-<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">포인트</p>
-<ul class="list" style="font-size:26px;gap:10px;word-break:keep-all"><li><b class='hl'>create_agent</b>: 실습 04와 같은 방식</li><li><b class='hl'>AgentExecutor</b>: A2A 요청 → Agent 실행 → 답장</li><li>context_id = thread_id → 대화 기록 유지</li><li><b class='hl'>Agent Card</b>: 이름 · skill · 접속 주소 공개</li><li>agent1_server.py (9001) · agent2_server.py (9002)</li></ul>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">실습 04와 같은 create_agent · 역할만 다르게</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>build_model</b>: OpenRouter LLM 연결 (.env의 키 사용)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>system_prompt</b>: Agent의 역할 · 말투 지정</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>checkpointer</b>: 주고받은 대화를 메모리에 저장 → 다음 답에 활용</p></div></div>
 </div>
 </div>
 </section>
-<section id="lab7-talk" style="gap:28px">
+<section id="lab7-step2" style="gap:28px">
 <div class="head">
 <p class="eyebrow">실습 07</p>
-<h2 class="t">talk.py: 두 Agent를 A2A로 대화시키기</h2>
+<h2 class="t">STEP 2 · A2A 요청이 오면 Agent 실행</h2>
 </div>
-<div style="flex:1;min-height:0;display:flex;gap:40px">
-<div style="width:1000px;flex-shrink:0;display:flex;flex-direction:column;gap:14px;animation:rise .6s .1s ease both">
-<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:16px;line-height:1.5">async def connect(http, url, config):
-    card = await <b style="color:#7CC8F5;font-weight:500">A2ACardResolver</b>(http, url).<b style="color:#7CC8F5;font-weight:500">get_agent_card()</b>   # Agent Card 읽기
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">a2a_common.py</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:19px;line-height:1.6">class LangChain<b style="color:#7CC8F5;font-weight:500">AgentExecutor</b>(<b style="color:#7CC8F5;font-weight:500">AgentExecutor</b>):
+
+    async def execute(self, context, event_queue):
+        <span style="color:#7F9BB8"># ① 상대 Agent가 보낸 메시지 꺼내기</span>
+        text = <b style="color:#7CC8F5;font-weight:500">context.get_user_input()</b>
+
+        <span style="color:#7F9BB8"># ② Agent 실행 (같은 대화면 같은 thread_id)</span>
+        result = await <b style="color:#7CC8F5;font-weight:500">self.agent.ainvoke</b>(
+            {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: text}]},
+            config={&quot;configurable&quot;: {&quot;thread_id&quot;: <b style="color:#7CC8F5;font-weight:500">context.context_id</b>}},
+        )
+
+        <span style="color:#7F9BB8"># ③ 마지막 메시지 = Agent의 답</span>
+        answer = result[&quot;messages&quot;][-1].content
+
+        <span style="color:#7F9BB8"># ④ 답을 A2A 메시지로 돌려주기</span>
+        await <b style="color:#7CC8F5;font-weight:500">event_queue.enqueue_event</b>(
+            <b style="color:#7CC8F5;font-weight:500">new_text_message</b>(answer, context_id=<b style="color:#7CC8F5;font-weight:500">context.context_id</b>))</pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">A2A와 LangChain Agent를 이어주는 다리</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>context</b>: 들어온 요청 (메시지 · context_id)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">context_id를 thread_id로 → 대화별 기억 분리</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>event_queue</b>: 답을 담아 보내는 통로</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">A2A 서버가 이 execute를 요청마다 호출</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab7-step3" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">STEP 3 · Agent Card 만들기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">a2a_common.py</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6"><b style="color:#7CC8F5;font-weight:500">AgentCard</b>(
+    <b style="color:#7CC8F5;font-weight:500">name=</b>&quot;Planner Agent&quot;,                       <span style="color:#7F9BB8"># 이름</span>
+    description=&quot;서비스 기획자 Agent · ...&quot;,       <span style="color:#7F9BB8"># 설명</span>
+    version=&quot;1.0.0&quot;,
+    supported_interfaces=[AgentInterface(
+        <b style="color:#7CC8F5;font-weight:500">url=</b>&quot;http://localhost:9001/&quot;,           <span style="color:#7F9BB8"># 접속 주소</span>
+        protocol_binding=&quot;JSONRPC&quot;,             <span style="color:#7F9BB8"># 통신 방식</span>
+        protocol_version=&quot;1.0&quot;)],
+    capabilities=AgentCapabilities(streaming=False),
+    default_input_modes=[&quot;text/plain&quot;],         <span style="color:#7F9BB8"># 받는 형식</span>
+    default_output_modes=[&quot;text/plain&quot;],        <span style="color:#7F9BB8"># 보내는 형식</span>
+    <b style="color:#7CC8F5;font-weight:500">skills=</b>[AgentSkill(id=&quot;plan&quot;, <b style="color:#7CC8F5;font-weight:500">name=</b>&quot;기능 기획&quot;,
+                       description=&quot;요구사항 정리 · 기능 정의&quot;)],
+)</pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">Agent의 자기소개서 · 다른 Agent가 제일 먼저 읽는 것</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">누구인지: <b class='hl'>name · description</b></p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">어디로 접속하는지: <b class='hl'>url</b> · JSONRPC</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">무엇을 할 수 있는지: <b class='hl'>skills</b></p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">주소: /.well-known/agent-card.json 에 공개</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab7-step4" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">STEP 4 · A2A 서버 띄우기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">a2a_common.py · agent1_server.py</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6">handler = <b style="color:#7CC8F5;font-weight:500">DefaultRequestHandlerV2</b>(
+    agent_executor=LangChainAgentExecutor(agent),  <span style="color:#7F9BB8"># STEP 2</span>
+    task_store=InMemoryTaskStore(),                <span style="color:#7F9BB8"># Task 상태 저장</span>
+    agent_card=card,                               <span style="color:#7F9BB8"># STEP 3</span>
+)
+
+app = Starlette(routes=
+    <b style="color:#7CC8F5;font-weight:500">create_agent_card_routes</b>(card)                 <span style="color:#7F9BB8"># GET  /.well-known/agent-card.json</span>
+    + <b style="color:#7CC8F5;font-weight:500">create_jsonrpc_routes</b>(handler, rpc_url=&quot;/&quot;)  <span style="color:#7F9BB8"># POST /  (SendMessage)</span>
+)
+
+<b style="color:#7CC8F5;font-weight:500">uvicorn.run</b>(app, host=&quot;127.0.0.1&quot;, port=9001)</pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">STEP 1~3을 묶어서 웹 서버로 실행</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>handler</b>: A2A 요청을 받아 Executor에 넘김</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">주소 1: Agent Card 공개</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">주소 2: 메시지 받기 (JSON-RPC)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">Agent 1 = 9001 · Agent 2 = 9002</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab7-step5" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">STEP 5 · Agent 1 · Agent 2 파일</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">agent1_server.py · agent2_server.py</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:18px;line-height:1.6"><span style="color:#7F9BB8"># agent1_server.py</span>
+agent = <b style="color:#7CC8F5;font-weight:500">build_agent</b>(&quot;너는 서비스 기획자 Agent다. ... 질문하거나 결정한다.&quot;)
+card  = <b style="color:#7CC8F5;font-weight:500">build_card</b>(name=&quot;Planner Agent&quot;, skill=AgentSkill(id=&quot;plan&quot;, ...), port=<b style="color:#7CC8F5;font-weight:500">9001</b>)
+uvicorn.run(<b style="color:#7CC8F5;font-weight:500">build_app</b>(agent, card), port=<b style="color:#7CC8F5;font-weight:500">9001</b>)
+
+<span style="color:#7F9BB8"># agent2_server.py</span>
+agent = <b style="color:#7CC8F5;font-weight:500">build_agent</b>(&quot;너는 백엔드 개발자 Agent다. ... API · DB 관점에서 답한다.&quot;)
+card  = <b style="color:#7CC8F5;font-weight:500">build_card</b>(name=&quot;Developer Agent&quot;, skill=AgentSkill(id=&quot;develop&quot;, ...), port=<b style="color:#7CC8F5;font-weight:500">9002</b>)
+uvicorn.run(<b style="color:#7CC8F5;font-weight:500">build_app</b>(agent, card), port=<b style="color:#7CC8F5;font-weight:500">9002</b>)</pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">공통 코드는 같고 역할 · 카드 · 포트만 다름</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>build_agent</b>: 역할(system_prompt)만 바꿔서 Agent 생성</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>build_card</b>: 이름 · skill · 포트</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>build_app</b>: 서버 앱 → uvicorn으로 실행</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">터미널 2개에서 각각 실행</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab7-step6" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">STEP 6 · 상대 Agent에 접속하기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">talk.py</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6">async def connect(http, url, config):
+    <span style="color:#7F9BB8"># ① Agent Card 읽기  (GET /.well-known/agent-card.json)</span>
+    card = await <b style="color:#7CC8F5;font-weight:500">A2ACardResolver</b>(http, url).<b style="color:#7CC8F5;font-weight:500">get_agent_card()</b>
+    print(f&quot;Agent Card: {card.name} · {card.skills[0].name}&quot;)
+
+    <span style="color:#7F9BB8"># ② 카드에 적힌 주소 · 방식으로 클라이언트 만들기</span>
     return await <b style="color:#7CC8F5;font-weight:500">create_client</b>(card, client_config=config)
 
-async def ask(client, text, <b style="color:#7CC8F5;font-weight:500">context_id</b>):
-    msg = new_text_message(text, <b style="color:#7CC8F5;font-weight:500">context_id</b>=<b style="color:#7CC8F5;font-weight:500">context_id</b>, role=Role.ROLE_USER)
+planner   = await connect(http, &quot;http://localhost:9001&quot;, config)
+developer = await connect(http, &quot;http://localhost:9002&quot;, config)</pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">주소만 알면 카드를 읽고 바로 연결</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>A2ACardResolver</b>: Agent Card 가져오기</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">카드에 접속 주소 · 통신 방식이 들어 있음</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>create_client</b>: 카드 정보로 A2A 클라이언트 생성</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab7-step7" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">STEP 7 · 메시지 보내고 답 받기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">talk.py</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:19px;line-height:1.6">async def ask(client, text, <b style="color:#7CC8F5;font-weight:500">context_id</b>):
+    <span style="color:#7F9BB8"># ① 보낼 메시지 만들기 (같은 <b style="color:#7CC8F5;font-weight:500">context_id</b> = 같은 대화)</span>
+    msg = <b style="color:#7CC8F5;font-weight:500">new_text_message</b>(text, <b style="color:#7CC8F5;font-weight:500">context_id</b>=<b style="color:#7CC8F5;font-weight:500">context_id</b>, role=Role.ROLE_USER)
+
+    <span style="color:#7F9BB8"># ② A2A SendMessage 요청 → 응답에서 글자만 꺼내기</span>
     answer = &quot;&quot;
     async for resp in <b style="color:#7CC8F5;font-weight:500">client.send_message</b>(<b style="color:#7CC8F5;font-weight:500">SendMessageRequest</b>(message=msg)):
-        answer += get_stream_response_text(resp)
-    return answer
-
-planner   = await connect(http, &quot;http://localhost:9001&quot;, config)
-developer = await connect(http, &quot;http://localhost:9002&quot;, config)
-
-text = await ask(planner, TOPIC, ctx1)              # 주제 → 기획자
-for _ in range(TURNS):
-    text = await ask(developer, text, ctx2)         # 기획자 답 → 개발자
-    text = await ask(planner, text, ctx1)           # 개발자 답 → 기획자</pre>
+        answer += <b style="color:#7CC8F5;font-weight:500">get_stream_response_text</b>(resp)
+    return answer</pre>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:24px;animation:rise .6s .3s ease both">
-<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">포인트</p>
-<ul class="list" style="font-size:26px;gap:10px;word-break:keep-all"><li>접속 주소만 알면 <b class='hl'>Agent Card</b>로 정보 확인</li><li><b class='hl'>send_message</b> = A2A message/send</li><li>Agent별 context_id 고정 → 대화가 이어짐</li><li>한 Agent의 답을 다른 Agent에게 그대로 전달</li></ul>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">A2A로 메시지 한 번 주고받기</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>new_text_message</b>: 텍스트 메시지 생성</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>send_message</b>: 상대 Agent 서버의 STEP 2 execute 실행</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>get_stream_response_text</b>: 응답에서 답장 글자만 추출</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab7-step8" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">STEP 8 · 두 Agent 번갈아 대화시키기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">talk.py</p>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6"><b style="color:#7CC8F5;font-weight:500">ctx1</b>, <b style="color:#7CC8F5;font-weight:500">ctx2</b> = str(uuid.uuid4()), str(uuid.uuid4())   <span style="color:#7F9BB8"># Agent별 대화 ID</span>
+
+text = await <b style="color:#7CC8F5;font-weight:500">ask(planner</b>, TOPIC, <b style="color:#7CC8F5;font-weight:500">ctx1</b>)       <span style="color:#7F9BB8"># 주제 → 기획자</span>
+print(&quot;기획자 → 개발자:&quot;, text)
+
+for _ in range(<b style="color:#7CC8F5;font-weight:500">TURNS</b>):                        <span style="color:#7F9BB8"># <b style="color:#7CC8F5;font-weight:500">TURNS</b> = 3</span>
+    text = await <b style="color:#7CC8F5;font-weight:500">ask(developer</b>, text, <b style="color:#7CC8F5;font-weight:500">ctx2</b>)   <span style="color:#7F9BB8"># 기획자 답 → 개발자</span>
+    print(&quot;개발자 → 기획자:&quot;, text)
+    text = await <b style="color:#7CC8F5;font-weight:500">ask(planner</b>, text, <b style="color:#7CC8F5;font-weight:500">ctx1</b>)     <span style="color:#7F9BB8"># 개발자 답 → 기획자</span>
+    print(&quot;기획자 → 개발자:&quot;, text)</pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">한쪽 답장을 다른 쪽 질문으로 넘기기</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">주제를 기획자에게 → 첫 답장</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">그 답장을 개발자에게 → 개발자 답장을 다시 기획자에게</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>ctx1 · ctx2</b> 고정 → 각 Agent가 대화를 이어서 기억</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">TURNS 횟수만큼 반복 후 종료</p></div></div>
 </div>
 </div>
 </section>
@@ -4548,31 +4775,444 @@ source .venv/bin/activate</pre>
 </div>
 </div>
 </section>
-<section id="lab7-result" style="gap:24px">
+<section id="lab7-chat-1" style="gap:28px">
 <div class="head">
 <p class="eyebrow">실습 07</p>
-<h2 class="t">실행 결과: 기획자 Agent ↔ 개발자 Agent</h2>
+<h2 class="t">대화 진행 1/4 · Agent Card 읽고 대화 시작</h2>
 </div>
-<div style="flex:1;min-height:0;display:flex;gap:32px">
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .1s ease both">
-<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">① Agent Card 읽기 → 대화 시작</p>
-<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:17px;line-height:1.6;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;word-break:keep-all;padding:20px 24px"><span style="color:#A9C3DC">🪪 Agent Card: Planner Agent · 서비스 기획자 Agent · skill=기능 기획</span>
-<span style="color:#A9C3DC">🪪 Agent Card: Developer Agent · 백엔드 개발자 Agent · skill=구현 설계</span>
+<div style="flex:1;min-height:0;display:flex;gap:44px;align-items:center">
+<div style="width:1080px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'Noto Sans KR','JetBrains Mono',monospace;font-size:19px;line-height:1.6;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;word-break:keep-all;padding:22px 26px"><span style="color:#A9C3DC">🪪 Agent Card: Planner Agent · 서비스 기획자 Agent · 요구사항을 정리하고 기능을 구체화 · skill=기능 기획</span>
+<span style="color:#A9C3DC">🪪 Agent Card: Developer Agent · 백엔드 개발자 Agent · 기획 내용을 API · DB 설계로 구체화 · skill=구현 설계</span>
 
 <b style="color:#E8A87C">🎯 주제: 프로젝트 관리 시스템에 &#x27;로그인&#x27; 기능을 넣으려고 해. 개발자 Agent와 이야기해서 정리해줘.</b>
 
-<span style="color:#7CC8F5">🧑‍💼 기획자 → 개발자: 몇 가지 먼저 결정해야 할게요: 로그인은 이메일+비밀번호로 시작하면 될까요, 아니면 SSO(구글/사내 연동)도 포함하나요? 그리고 인증은 JWT 기반 vs 서버 세션(쿠키) 중 어떤 걸 선호하시나요?</span>
+<span style="color:#7CC8F5">🧑‍💼 기획자 → 개발자: 좋아요. 로그인 기능을 넣기 위해 개발자 Agent와 먼저 “요구사항/흐름/보안” 3가지를 확정하겠습니다.</span>
 
-<span style="color:#D0BFFF">👩‍💻 개발자 → 기획자: 먼저 2가지만 확정하면 구현 설계(인증/인가/DB 스키마)가 바로 정해집니다. 1) 로그인 범위 … 2) 인증 방식 … (권장으로는 웹앱은 세션/쿠키, 모바일/API는 JWT가 흔합니다.)</span></pre>
+1) 로그인 방식은 이메일+비밀번호만 할까요, 아니면 OAuth(구글/카카오)도 포함할까요? 2) 세션 방식은 서버 세션 vs JWT 중 무엇으로 갈까요?</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:30px;animation:rise .6s .3s ease both">
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">대화 내용</p><ul class="list" style="font-size:24px;gap:10px;word-break:keep-all;line-height:1.45"><li>주제: 로그인 기능 정리</li><li>기획자 질문: 로그인 방식(이메일+비밀번호 / OAuth) · 세션 방식(서버 세션 / JWT)</li></ul></div>
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">A2A에서 일어난 일</p><ul class="list" style="font-size:24px;gap:10px;word-break:keep-all;line-height:1.45"><li>두 Agent의 <b class='hl'>Agent Card</b> 읽기 (GET /.well-known/agent-card.json)</li><li>주제 → 기획자에게 <b class='hl'>SendMessage</b></li><li>기획자 답장 = 다음에 개발자에게 보낼 메시지</li></ul></div>
 </div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;animation:rise .6s .3s ease both">
-<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">② 대화가 이어지며 결정 (일부 생략 …)</p>
-<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:17px;line-height:1.6;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;word-break:keep-all;padding:20px 24px"><span style="color:#D0BFFF">👩‍💻 개발자 → 기획자: 추천 조합(가장 무난한 웹앱 기준): 1) 이메일+비밀번호만(SSO 제외) 2) 서버 세션/쿠키(HttpOnly, Secure, SameSite)</span>
+</div>
+</section>
+<section id="lab7-chat-2" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">대화 진행 2/4 · 개발자 제안 → 기획자 확인 질문</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:44px;align-items:center">
+<div style="width:1080px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'Noto Sans KR','JetBrains Mono',monospace;font-size:19px;line-height:1.6;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;word-break:keep-all;padding:22px 26px"><span style="color:#D0BFFF">👩‍💻 개발자 → 기획자: 1) 로그인 방식은 이메일+비밀번호 기본 + OAuth(구글/카카오) 선택 포함을 권장합니다(확장성/UX). API 관점에선 `/auth/signup`, `/auth/login`, `/auth/oauth/*`로 분리하고, OAuth는 서버에서 최종 토큰/계정 연결만 처리하면 됩니다.</span>
 
-<span style="color:#7CC8F5">🧑‍💼 기획자 → 개발자: 그럼 MVP 기본값으로 (1) 이메일+비밀번호(SSO 제외) + (2) 서버 세션/쿠키로 확정하고 설계안을 정리하겠습니다.</span>
+2) 세션은 JWT(Access/Refresh) 권장합니다(프론트/백엔드 분리, 스케일링 유리). DB 관점에선 Refresh Token을 `refresh_tokens` 테이블로 저장(해지/회전 가능)하고, `users`/`user_oauth_links`로 계정-소셜 연결을 관리하는 구조를 제안합니다.
 
-<span style="color:#7CC8F5">🧑‍💼 기획자 → 개발자: 확인 완료하죠: 이번 MVP는 웹(브라우저) 위주로 가겠습니다. 다음으로 확정할 항목 2가지만 질문할게요: 1) 비밀번호 저장은 bcrypt/argon2 중 무엇으로 할까요? 2) 세션 만료 정책은 …</span></pre>
-<p style="font-size:26px;font-weight:700;color:#FFFFFF;margin-top:8px">⇒ 두 Agent가 A2A로 메시지를 주고받으며 기능을 구체화</p>
+<span style="color:#7CC8F5">🧑‍💼 기획자 → 개발자: 좋습니다. 그럼 기능을 “회원가입/일반로그인/소셜로그인/토큰발급·갱신/로그아웃” 단위로 쪼개서 API 스펙을 확정하겠습니다.</span>
+확인할 것 2가지만 질문할게요: (1) 프론트는 Access 토큰을 `Authorization: Bearer`로 보내나요(보통 그렇죠)? (2) Refresh 토큰은 HttpOnly 쿠키로 둘까요, 아니면 응답 바디로 내려서 프론트가 로컬스토리지에 저장하나요?</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:30px;animation:rise .6s .3s ease both">
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">대화 내용</p><ul class="list" style="font-size:24px;gap:10px;word-break:keep-all;line-height:1.45"><li>개발자: 이메일+비밀번호 + OAuth · JWT(Access/Refresh) 제안</li><li>API: /auth/signup · /auth/login · /auth/oauth/*</li><li>기획자: 토큰 전달 방식 확인 질문</li></ul></div>
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">A2A에서 일어난 일</p><ul class="list" style="font-size:24px;gap:10px;word-break:keep-all;line-height:1.45"><li>기획자 답장 → 개발자에게 그대로 전달</li><li>개발자 답장 → 다시 기획자에게</li><li>Agent별 <b class='hl'>context_id</b> 고정 → 앞의 대화를 기억한 채로 답장</li></ul></div>
+</div>
+</div>
+</section>
+<section id="lab7-chat-3" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">대화 진행 3/4 · 토큰 보관 방식 → 보안 범위</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:44px;align-items:center">
+<div style="width:1080px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'Noto Sans KR','JetBrains Mono',monospace;font-size:19px;line-height:1.6;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;word-break:keep-all;padding:22px 26px"><span style="color:#D0BFFF">👩‍💻 개발자 → 기획자: (1) 네, 보통 프론트는 `Authorization: Bearer &lt;accessToken&gt;` 헤더로 보냅니다. API는 예외적으로 쿠키 기반도 가능하지만, 기본안은 헤더로 통일하는 걸 추천합니다.</span>
+
+(2) Refresh 토큰은 HttpOnly + Secure 쿠키로 두는 쪽을 권장합니다(로컬스토리지보다 XSS에 강함). 다만 CORS/CSRF 대응(예: SameSite 설정, CSRF 토큰 또는 서버 검증)이 필요하니 운영 환경 기준으로 같이 확정할지 확인 부탁드려요.
+
+<span style="color:#7CC8F5">🧑‍💼 기획자 → 개발자: 좋아요. 그럼 CORS/CSRF 대응 범위를 먼저 확정하겠습니다.</span>
+1) 운영 전제에서 쿠키(Refresh)는 `SameSite=Lax` 또는 `Strict`로 갈까요, 그리고 CSRF는 서버에서 double-submit 토큰을 쓸지(또는 `Authorization` 기반이어서 CSRF 리스크가 낮으니 최소화할지) 결정이 필요합니다.
+2) Access 토큰은 만료 시 클라이언트가 `/auth/refresh`로 갱신하는 흐름으로 고정할까요?</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:30px;animation:rise .6s .3s ease both">
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">대화 내용</p><ul class="list" style="font-size:24px;gap:10px;word-break:keep-all;line-height:1.45"><li>Access 토큰: Authorization: Bearer 헤더</li><li>Refresh 토큰: HttpOnly + Secure 쿠키</li><li>기획자: SameSite · CSRF · /auth/refresh 흐름 질문</li></ul></div>
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">A2A에서 일어난 일</p><ul class="list" style="font-size:24px;gap:10px;word-break:keep-all;line-height:1.45"><li>같은 흐름 반복: 받은 답장을 상대 Agent에게 전달</li><li>talk.py는 내용을 바꾸지 않고 <b class='hl'>전달만</b> 함</li></ul></div>
+</div>
+</div>
+</section>
+<section id="lab7-chat-4" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 07</p>
+<h2 class="t">대화 진행 4/4 · 보안 규칙 확정 → 다음 질문에서 종료</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:44px;align-items:center">
+<div style="width:1080px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'Noto Sans KR','JetBrains Mono',monospace;font-size:19px;line-height:1.6;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre-wrap;word-break:keep-all;padding:22px 26px"><span style="color:#D0BFFF">👩‍💻 개발자 → 기획자: 1) 쿠키 Refresh는 기본으로 `SameSite=Lax` + Secure + HttpOnly를 권장하고, CSRF는 double-submit을 선택하는 게 안전합니다(쿠키가 자동으로 붙는 순간 CSRF가 생길 수 있음). Access를 `Authorization: Bearer`로 쓰더라도 refresh 요청에는 쿠키가 쓰이므로 CSRF 대응은 최소한으로라도 필요합니다.</span>
+
+2) 네, Access 만료 → `/auth/refresh`로 갱신(Refresh rotation 포함) 흐름으로 고정하는 걸 추천합니다. DB 관점에선 refresh token을 해시로 저장하고(예: `refresh_tokens`), 재사용 시(회전 토큰 재사용) 즉시 revoke 처리하는 정책을 같이 확정하면 됩니다.
+
+<span style="color:#7CC8F5">🧑‍💼 기획자 → 개발자: 좋습니다. 이제 전체 로그인 기능을 “MVP 기준 API/DB/보안 규칙”으로 정리하겠습니다.</span>
+먼저 결정 질문 2개만 할게요: (1) Access/Refresh 만료 시간은 대략 Access 15분, Refresh 7~30일 중 어디로 갈까요? (2) 로그아웃은 “내 refresh 토큰만 폐기”로 할지, 아니면 “해당 유저 전체 refresh revoke(전역 로그아웃)”도 포함할지 정해야 합니다.</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:30px;animation:rise .6s .3s ease both">
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">대화 내용</p><ul class="list" style="font-size:24px;gap:10px;word-break:keep-all;line-height:1.45"><li>SameSite=Lax + Secure + HttpOnly · CSRF는 double-submit</li><li>Access 만료 → /auth/refresh로 갱신 (Refresh rotation)</li><li>기획자: 만료 시간 · 로그아웃 범위 질문</li></ul></div>
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">A2A에서 일어난 일</p><ul class="list" style="font-size:24px;gap:10px;word-break:keep-all;line-height:1.45"><li><b class='hl'>TURNS = 3</b> 만큼 주고받고 종료</li><li>마지막 질문은 답장 없이 끝남 → TURNS를 늘리면 대화가 이어짐</li><li>LLM 답이라 실행할 때마다 내용은 달라짐</li></ul></div>
+</div>
+</div>
+</section>
+<section id="lab8-prep" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">Qdrant 준비 · 2가지 방법</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:56px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;animation:rise .6s .1s ease both">
+<p style="font-size:34px;font-weight:900;color:#FFFFFF"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:14px">01</span>Qdrant Cloud Free Tier</p>
+<ul class="list" style="font-size:23px;gap:8px;word-break:keep-all"><li>cloud.qdrant.io 가입 → <b class='hl'>Free Cluster</b> 생성</li><li>Cluster Name · Provider · Region 선택 → Create</li><li>클러스터 주소 · <b class='hl'>API Key</b> 발급 → 코랩 보안 비밀에 저장 (다음 페이지)</li></ul>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.55">qdrant_client = QdrantClient(
+    <b style="color:#7CC8F5;font-weight:500">url=</b>QDRANT_ENDPOINT,
+    <b style="color:#7CC8F5;font-weight:500">api_key=</b>QDRANT_API_KEY,
+)</pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;animation:rise .6s .3s ease both">
+<p style="font-size:34px;font-weight:900;color:#FFFFFF"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:14px">02</span>Docker Desktop · 로컬 설치</p>
+<ul class="list" style="font-size:23px;gap:8px;word-break:keep-all"><li>Docker Desktop 설치 · 실행</li><li>qdrant/qdrant 이미지 받아서 컨테이너 실행</li><li>내 PC에서 바로 사용 · API Key 없이 접속</li></ul>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.55"><span style="color:#7F9BB8"># 이미지 받기</span>
+<b style="color:#7CC8F5;font-weight:500">docker pull qdrant/qdrant</b>
+
+<span style="color:#7F9BB8"># 실행 (6333: REST API · 6334: gRPC)</span>
+<b style="color:#7CC8F5;font-weight:500">docker run -p 6333:6333 -p 6334:6334 qdrant/qdrant</b></pre>
+<pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:16px 20px;font-size:17px;line-height:1.55"><span style="color:#7F9BB8"># 대시보드</span>
+<b style="color:#7CC8F5;font-weight:500">http://localhost:6333/dashboard</b>
+
+<span style="color:#7F9BB8"># 코드에서 접속</span>
+qdrant_client = QdrantClient(<b style="color:#7CC8F5;font-weight:500">url=&quot;http://localhost:6333&quot;</b>)</pre>
+</div>
+</div>
+</section>
+<section id="lab8-cloud" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">01 · Qdrant Cloud Free Tier 클러스터 만들기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:40px;align-items:center">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;animation:rise .6s 0.1s ease both"><p style="font-size:28px;font-weight:900;color:#FFFFFF;word-break:keep-all"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:12px">①</span>Free Cluster 선택 → Create</p><img src="assets/e14097cfd631a6bb8ba51dda2563cc70.png" alt="Qdrant Cloud 클러스터 생성 화면 (Free Cluster · Dedicated Cluster)" style="max-width:100%;max-height:560px;width:auto;display:block;border-radius:12px"></div>
+<p style="font-size:48px;color:#7CC8F5;align-self:center;flex-shrink:0">→</p>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;animation:rise .6s 0.3s ease both"><p style="font-size:28px;font-weight:900;color:#FFFFFF;word-break:keep-all"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:12px">②</span>이렇게 뜸 · API Key · Endpoint 복사</p><img src="assets/8b56d4e58c9f076aa4d22c3c6aa6f135.png" alt="API Key Created 창 (API Key는 가림 처리)" style="max-width:100%;max-height:560px;width:auto;display:block;border-radius:12px"></div>
+</div>
+<p style="font-size:24px;color:#A9C3DC;animation:rise .6s .4s ease both">API Key는 이 창을 닫으면 다시 보이지 않음 → 바로 코랩 보안 비밀에 저장 · QDRANT_API_KEY · QDRANT_ENDPOINT</p>
+</section>
+<section id="lab8" style="gap:40px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">Qdrant · VectorDB 실습</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:center">
+<div style="flex:1;min-width:0;display:flex;gap:40px;align-items:center;animation:rise .6s 0.1s ease both">
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex-shrink:0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="300" height="300" shape-rendering="crispEdges" role="img" aria-label="실습 08-1 Colab QR 코드" style="display:block;border-radius:12px;flex-shrink:0"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#0a1a33" d="M2 2.5h7m3 0h1m2 0h5m5 0h1m2 0h1m3 0h7m-37 1h1m5 0h1m2 0h1m1 0h1m3 0h3m2 0h1m1 0h1m3 0h2m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m4 0h3m2 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m6 0h4m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m4 0h3m2 0h2m5 0h1m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m2 0h1m4 0h3m1 0h2m1 0h1m2 0h1m-27 1h1m1 0h5m2 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h4m2 0h5m-35 1h5m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h3m-34 1h2m1 0h2m2 0h1m2 0h1m1 0h3m2 0h1m2 0h1m1 0h2m1 0h2m1 0h3m1 0h3m-37 1h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h1m2 0h5m3 0h2m1 0h1m6 0h1m-36 1h1m1 0h5m1 0h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h5m-36 1h1m2 0h2m3 0h1m1 0h2m2 0h2m2 0h3m1 0h1m4 0h1m2 0h1m4 0h1m-36 1h1m3 0h3m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m3 0h3m1 0h2m-35 1h4m1 0h1m2 0h1m1 0h1m1 0h2m3 0h3m1 0h1m4 0h2m1 0h2m-30 1h1m1 0h6m4 0h1m2 0h2m1 0h3m2 0h1m2 0h2m1 0h1m1 0h1m-35 1h2m1 0h2m4 0h2m1 0h2m1 0h2m4 0h3m2 0h3m1 0h2m1 0h3m-36 1h7m3 0h3m4 0h2m3 0h1m3 0h2m1 0h1m2 0h5m-37 1h1m1 0h2m3 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h4m1 0h4m2 0h1m3 0h1m-35 1h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h2m4 0h6m1 0h2m1 0h3m-35 1h1m11 0h1m4 0h5m1 0h2m8 0h1m-32 1h1m1 0h1m1 0h5m4 0h3m2 0h1m3 0h4m2 0h4m1 0h2m-37 1h1m2 0h3m4 0h3m3 0h4m1 0h1m2 0h1m1 0h1m2 0h4m3 0h1m-31 1h7m1 0h1m1 0h1m4 0h5m1 0h1m1 0h2m1 0h1m1 0h3m-37 1h3m1 0h1m4 0h1m3 0h3m1 0h2m3 0h2m2 0h6m2 0h1m-35 1h1m4 0h2m1 0h4m1 0h4m1 0h1m2 0h2m1 0h1m2 0h3m3 0h4m-37 1h1m4 0h1m1 0h1m3 0h1m1 0h1m1 0h1m3 0h3m1 0h1m2 0h1m1 0h1m1 0h2m3 0h2m-37 1h1m1 0h1m1 0h3m4 0h5m1 0h1m4 0h5m1 0h5m1 0h1m-27 1h2m1 0h4m4 0h2m2 0h1m2 0h3m3 0h2m1 0h2m-37 1h7m2 0h2m4 0h2m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h5m2 0h3m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h2m2 0h1m1 0h2m1 0h6m1 0h3m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m3 0h4m2 0h1m2 0h2m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m2 0h3m1 0h2m1 0h1m7 0h2m-37 1h1m5 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h4m3 0h2m3 0h2m2 0h1m-37 1h7m1 0h1m1 0h2m1 0h1m3 0h1m6 0h3m2 0h2m1 0h1m1 0h3"/></svg>
+
+<p style="font-size:24px;font-family:'JetBrains Mono',monospace"><a href="https://colab.research.google.com/drive/1GTjKjnu4jcKAYoDId1tW36nktGhbRXuF" target="_blank" rel="noopener" style="color:#7CC8F5;text-decoration:underline">Colab에서 열기 ↗</a></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+<p style="font-family:'JetBrains Mono',monospace;font-size:28px;color:#7CC8F5">01</p>
+<p style="font-size:38px;font-weight:900;color:#FFFFFF;line-height:1.3;word-break:keep-all">Qdrant + LangChain 하이브리드 검색</p>
+<ul class="list" style="font-size:24px;gap:10px;word-break:keep-all"><li>컬렉션 만들기 (dense + sparse)</li><li>문서 저장 · add_documents</li><li>similarity_search로 검색</li></ul>
+</div>
+</div>
+<div style="flex:1;min-width:0;display:flex;gap:40px;align-items:center;animation:rise .6s 0.3s ease both">
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex-shrink:0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="300" height="300" shape-rendering="crispEdges" role="img" aria-label="실습 08-2 Colab QR 코드" style="display:block;border-radius:12px;flex-shrink:0"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#0a1a33" d="M2 2.5h7m1 0h1m2 0h1m3 0h3m1 0h4m2 0h2m1 0h1m1 0h7m-37 1h1m5 0h1m2 0h2m1 0h1m3 0h2m1 0h1m1 0h2m2 0h1m4 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m1 0h6m2 0h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m6 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h3m1 0h2m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m3 0h5m3 0h2m2 0h1m3 0h1m-29 1h1m3 0h1m1 0h5m1 0h1m1 0h3m3 0h2m3 0h1m2 0h6m2 0h1m-35 1h4m2 0h2m3 0h1m4 0h2m1 0h2m2 0h1m1 0h2m3 0h1m1 0h2m-36 1h1m2 0h2m1 0h1m1 0h2m3 0h3m1 0h3m3 0h1m1 0h1m1 0h3m2 0h3m-34 1h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h3m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m-34 1h5m1 0h1m2 0h4m1 0h2m2 0h3m1 0h1m3 0h4m2 0h3m-35 1h2m5 0h2m1 0h1m3 0h1m6 0h1m1 0h4m3 0h2m1 0h1m-34 1h2m1 0h2m4 0h5m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h5m-35 1h2m1 0h2m1 0h2m3 0h1m1 0h9m1 0h1m1 0h1m4 0h2m1 0h1m-34 1h1m1 0h5m1 0h1m2 0h3m3 0h1m1 0h6m1 0h5m1 0h3m-36 1h3m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h2m2 0h1m1 0h2m-36 1h1m3 0h5m3 0h1m1 0h1m1 0h1m6 0h2m1 0h2m2 0h3m-32 1h1m3 0h1m1 0h1m6 0h1m2 0h1m3 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m-34 1h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h4m1 0h1m4 0h3m1 0h2m-35 1h1m4 0h1m2 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h5m3 0h2m3 0h1m-37 1h2m1 0h4m1 0h1m1 0h4m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h8m-35 1h1m1 0h1m4 0h1m1 0h4m1 0h1m4 0h1m1 0h1m1 0h1m4 0h5m1 0h3m-36 1h4m1 0h1m3 0h2m2 0h3m2 0h2m1 0h3m3 0h7m-35 1h1m1 0h1m2 0h1m1 0h1m5 0h2m2 0h5m1 0h1m1 0h4m3 0h1m1 0h1m-33 1h1m2 0h2m2 0h3m2 0h2m1 0h1m2 0h2m1 0h2m2 0h2m1 0h2m2 0h1m-33 1h4m1 0h4m2 0h12m1 0h2m1 0h1m3 0h2m-35 1h3m3 0h1m2 0h1m1 0h3m3 0h1m2 0h3m1 0h1m3 0h5m1 0h1m-27 1h2m1 0h3m1 0h1m5 0h1m1 0h1m4 0h1m3 0h1m3 0h1m-37 1h7m1 0h2m3 0h3m1 0h1m3 0h5m2 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h2m2 0h1m1 0h6m3 0h1m1 0h1m3 0h3m-35 1h1m1 0h3m1 0h1m1 0h1m9 0h1m1 0h1m1 0h1m1 0h1m3 0h7m-35 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m3 0h1m1 0h3m1 0h3m1 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h4m3 0h1m-35 1h1m5 0h1m2 0h3m5 0h1m3 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m-36 1h7m1 0h2m2 0h1m2 0h1m1 0h1m2 0h2m2 0h1m2 0h1m3 0h1m2 0h3"/></svg>
+
+<p style="font-size:24px;font-family:'JetBrains Mono',monospace"><a href="https://colab.research.google.com/drive/1YJM8ky-aKfaznduRpJSRkdeef__4mHIO" target="_blank" rel="noopener" style="color:#7CC8F5;text-decoration:underline">Colab에서 열기 ↗</a></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+<p style="font-family:'JetBrains Mono',monospace;font-size:28px;color:#7CC8F5">02</p>
+<p style="font-size:38px;font-weight:900;color:#FFFFFF;line-height:1.3;word-break:keep-all">Qdrant 검색 Tool + create_agent</p>
+<ul class="list" style="font-size:24px;gap:10px;word-break:keep-all"><li>retriever를 Tool로 등록</li><li>Agent가 Qdrant를 검색해서 답변</li></ul>
+</div>
+</div>
+</div>
+</section>
+<section id="lab8-bm25" style="gap:32px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">BM25 · 키워드로 찾는 검색</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:56px;align-items:center">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .1s ease both">
+<p style="font-size:30px;color:#FFFFFF;word-break:keep-all"><b class="hl">BM25</b> = 검색어의 단어가 문서에 얼마나 잘 들어 있는지로 매기는 점수</p>
+<div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">01</span><div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:900;color:#FFFFFF">많이 나올수록 ↑</p><p style="font-size:23px;color:#A9C3DC;line-height:1.45;word-break:keep-all">문서 안에 검색어 단어가 자주 나오면 점수 ↑ · 너무 많으면 더 오르지 않음</p></div></div>
+<div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">02</span><div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:900;color:#FFFFFF">드문 단어일수록 ↑</p><p style="font-size:23px;color:#A9C3DC;line-height:1.45;word-break:keep-all">모든 문서에 나오는 흔한 단어는 낮게 · 몇 개 문서에만 나오는 단어는 높게</p></div></div>
+<div style="display:flex;gap:18px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex-shrink:0">03</span><div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:28px;font-weight:900;color:#FFFFFF">문서 길이 보정</p><p style="font-size:23px;color:#A9C3DC;line-height:1.45;word-break:keep-all">긴 문서가 단어 수만으로 유리해지지 않게 길이로 나눠서 조정</p></div></div>
+</div>
+<div style="width:820px;flex-shrink:0;display:flex;flex-direction:column;gap:18px;animation:rise .6s .3s ease both">
+<table style="border-collapse:collapse;width:100%;background:#0F2547;border:2px solid #2A548C;border-radius:14px;overflow:hidden">
+<tr><th style="padding:14px 18px;font-size:22px;color:#7CC8F5;text-align:left;font-weight:700"></th><th style="padding:14px 18px;font-size:22px;color:#7CC8F5;text-align:left;font-weight:700">Dense (임베딩)</th><th style="padding:14px 18px;font-size:22px;color:#7CC8F5;text-align:left;font-weight:700">Sparse (BM25)</th></tr>
+<tr><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all;color:#A9C3DC">찾는 것</td><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all">비슷한 <b class="hl">의미</b></td><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all">같은 <b class="hl">단어</b></td></tr>
+<tr><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all;color:#A9C3DC">벡터 모양</td><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all">1536개 숫자가 모두 채워짐</td><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all">단어 자리만 값 · 나머지 0</td></tr>
+<tr><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all;color:#A9C3DC">강한 경우</td><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all">표현이 달라도 뜻이 같을 때</td><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all">고유명사 · 제품명 · 코드</td></tr>
+<tr><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all;color:#A9C3DC">이번 실습</td><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all">text-embedding-3-small</td><td style="padding:14px 18px;font-size:22px;color:#EEF5FB;border-top:1px solid #2A548C;word-break:keep-all">FastEmbedSparse("Qdrant/bm25")</td></tr>
+</table>
+<p style="font-size:24px;color:#FFFFFF;word-break:keep-all">⇒ <b class="hl">Hybrid</b>: 두 방식으로 각각 찾고 순위를 합쳐서 결과</p>
+</div>
+</div>
+</section>
+<section id="lab8-step1" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">STEP 1 · 설치 · 키 불러오기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6">!pip install -qU <b style="color:#7CC8F5;font-weight:500">fastembed</b> <b style="color:#7CC8F5;font-weight:500">langchain-qdrant</b> langchain \
+                 langchain-openai langchain_community
+
+from google.colab import userdata
+
+os.environ[&#x27;OPENROUTER_KEY&#x27;] = <b style="color:#7CC8F5;font-weight:500">userdata.get</b>(&#x27;OPENROUTER_KEY&#x27;)
+<b style="color:#7CC8F5;font-weight:500">QDRANT_API_KEY</b>  = <b style="color:#7CC8F5;font-weight:500">userdata.get</b>(&#x27;<b style="color:#7CC8F5;font-weight:500">QDRANT_API_KEY</b>&#x27;)
+<b style="color:#7CC8F5;font-weight:500">QDRANT_ENDPOINT</b> = <b style="color:#7CC8F5;font-weight:500">userdata.get</b>(&#x27;<b style="color:#7CC8F5;font-weight:500">QDRANT_ENDPOINT</b>&#x27;)</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">필요한 라이브러리 설치 + 코랩 보안 비밀에서 키 꺼내기</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>fastembed</b>: BM25 같은 임베딩을 내 컴퓨터(코랩)에서 계산</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>langchain-qdrant</b>: LangChain ↔ Qdrant 연결</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">키 3개: OpenRouter(임베딩) · Qdrant API Key · Qdrant 주소</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">코드에 키를 직접 쓰지 않음</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-step2" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">STEP 2 · BM25 준비 · Qdrant 접속</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6"><span style="color:#7F9BB8"># BM25 (sparse) 임베딩 모델</span>
+sparse_embeddings = <b style="color:#7CC8F5;font-weight:500">FastEmbedSparse</b>(model_name=<b style="color:#7CC8F5;font-weight:500">&quot;Qdrant/bm25&quot;</b>)
+
+<span style="color:#7F9BB8"># Qdrant Cloud 접속</span>
+qdrant_client = <b style="color:#7CC8F5;font-weight:500">QdrantClient</b>(
+    url=QDRANT_ENDPOINT,
+    api_key=QDRANT_API_KEY,
+)
+print(qdrant_client.<b style="color:#7CC8F5;font-weight:500">get_collections()</b>)
+<span style="color:#7F9BB8"># collections=[]   ← 처음엔 비어 있음</span></pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">키워드 검색 도구 준비 + DB에 연결</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>FastEmbedSparse</b>: 문장 → BM25 sparse 벡터</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">처음 실행 시 모델 파일 다운로드 (HF 경고는 무시해도 됨)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>QdrantClient</b>: 주소 + 키로 Qdrant에 접속</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>get_collections</b>: 저장소(컬렉션) 목록 확인</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-step3" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">STEP 3 · 컬렉션 만들기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6">collection_name = &quot;db_vector&quot;
+
+if qdrant_client.<b style="color:#7CC8F5;font-weight:500">collection_exists</b>(collection_name) != True:
+    qdrant_client.<b style="color:#7CC8F5;font-weight:500">create_collection</b>(
+        collection_name=collection_name,
+        vectors_config={
+            <b style="color:#7CC8F5;font-weight:500">&quot;dense&quot;</b>: VectorParams(<b style="color:#7CC8F5;font-weight:500">size=1536</b>, distance=<b style="color:#7CC8F5;font-weight:500">Distance.COSINE</b>)
+        },
+        sparse_vectors_config={
+            <b style="color:#7CC8F5;font-weight:500">&quot;sparse&quot;</b>: SparseVectorParams()
+        },
+    )</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">컬렉션 = 벡터를 담는 테이블 · 칸을 2개로</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">없을 때만 생성 → 다시 실행해도 안전</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>dense</b> 칸: 1536차원 · 코사인 유사도 (실습 03)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">1536 = text-embedding-3-small의 벡터 크기</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>sparse</b> 칸: BM25 벡터 (길이 자유)</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-step4" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">STEP 4 · 임베딩 모델 · VectorStore</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:18px;line-height:1.6">embedding_model = <b style="color:#7CC8F5;font-weight:500">OpenAIEmbeddings</b>(
+    model=&#x27;openai/text-embedding-3-small&#x27;,
+    api_key=os.environ[&#x27;OPENROUTER_KEY&#x27;],
+    base_url=&quot;https://openrouter.ai/api/v1&quot;,
+)
+
+vector_store = <b style="color:#7CC8F5;font-weight:500">QdrantVectorStore</b>(
+    client=qdrant_client,
+    collection_name=collection_name,
+    <b style="color:#7CC8F5;font-weight:500">embedding=</b>embedding_model,          <span style="color:#7F9BB8"># dense 만드는 모델</span>
+    sparse_<b style="color:#7CC8F5;font-weight:500">embedding=</b>sparse_embeddings, <span style="color:#7F9BB8"># sparse(BM25) 만드는 모델</span>
+    retrieval_mode=<b style="color:#7CC8F5;font-weight:500">RetrievalMode.HYBRID</b>,
+    <b style="color:#7CC8F5;font-weight:500">vector_name=&quot;dense&quot;</b>,
+    <b style="color:#7CC8F5;font-weight:500">sparse_vector_name=&quot;sparse&quot;</b>,
+)</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">문장을 벡터로 바꿔서 저장 · 검색하는 창구</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>OpenAIEmbeddings</b>: OpenRouter로 dense 임베딩</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>HYBRID</b>: dense + sparse 둘 다 사용</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">vector_name · sparse_vector_name = STEP 3에서 만든 칸 이름</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">이후엔 문장만 넣으면 벡터 변환은 자동</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-step5" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">STEP 5 · 문서 저장</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:18px;line-height:1.6">documents = [
+    <b style="color:#7CC8F5;font-weight:500">Document</b>(
+        <b style="color:#7CC8F5;font-weight:500">page_content</b>=&quot;삼성전자는 대한민국을 대표하는 글로벌 전자 기업으로, ...&quot;,
+        <b style="color:#7CC8F5;font-weight:500">metadata</b>={&quot;source&quot;: &quot;삼성전자&quot;},
+    ),
+    <b style="color:#7CC8F5;font-weight:500">Document</b>(<b style="color:#7CC8F5;font-weight:500">page_content</b>=&quot;LG전자는 가전제품과 디스플레이 ...&quot;, <b style="color:#7CC8F5;font-weight:500">metadata</b>={&quot;source&quot;: &quot;LG전자&quot;}),
+    <b style="color:#7CC8F5;font-weight:500">Document</b>(<b style="color:#7CC8F5;font-weight:500">page_content</b>=&quot;맥도날드는 세계 최대 규모의 ...&quot;,   <b style="color:#7CC8F5;font-weight:500">metadata</b>={&quot;source&quot;: &quot;맥도날드&quot;}),
+    <span style="color:#7F9BB8"># ... 애플 · 버거킹 · 나이키 · 아디다스 (총 7개)</span>
+]
+
+vector_store.<b style="color:#7CC8F5;font-weight:500">add_documents</b>(documents)
+<span style="color:#7F9BB8"># [&#x27;b2c62f2f...&#x27;, &#x27;55bea41f...&#x27;, ...]   ← 저장된 문서 ID</span></pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">문장을 넣으면 벡터 2개로 바꿔서 저장</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>page_content</b>: 검색 대상 본문</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>metadata</b>: 출처 등 추가 정보 (검색 결과에 같이 나옴)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>add_documents</b>: dense + BM25 벡터 계산 → Qdrant 저장</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">돌려준 값 = 문서별 ID</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-step6" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">STEP 6 · 하이브리드 검색</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6"><b style="color:#7CC8F5;font-weight:500">query</b> = &quot;smartphone global&quot;
+found_docs = vector_store.<b style="color:#7CC8F5;font-weight:500">similarity_search_with_score</b>(<b style="color:#7CC8F5;font-weight:500">query</b>)
+
+<span style="color:#7F9BB8"># 결과 (문서, 점수)</span>
+<span style="color:#7F9BB8"># 삼성전자   0.5</span>
+<span style="color:#7F9BB8"># LG전자     0.333</span>
+<span style="color:#7F9BB8"># 애플       0.25</span>
+<span style="color:#7F9BB8"># 맥도날드   0.2</span></pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">검색어도 벡터 2개로 바꿔서 찾고 순위를 합침</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">기본 4개 결과 · <b class='hl'>점수 높을수록 위</b></p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">영어 검색어로 한국어 문서를 찾음 → dense(의미)가 찾아낸 것</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">점수 = 두 검색 결과의 <b class='hl'>순위를 합친 값</b> (코사인 유사도 값 아님)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">smartphone → 삼성전자 · LG전자 · 애플 순</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-agent1" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">02 · STEP 1 · 앞 실습과 같은 준비</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:18px;line-height:1.6">sparse_embeddings = <b style="color:#7CC8F5;font-weight:500">FastEmbedSparse</b>(model_name=&quot;Qdrant/bm25&quot;)
+embedding_model   = <b style="color:#7CC8F5;font-weight:500">OpenAIEmbeddings</b>(model=&#x27;openai/text-embedding-3-small&#x27;, ...)
+
+qdrant_client = <b style="color:#7CC8F5;font-weight:500">QdrantClient</b>(url=QDRANT_ENDPOINT, api_key=QDRANT_API_KEY)
+print(qdrant_client.get_collections())
+<span style="color:#7F9BB8"># collections=[CollectionDescription(name=&#x27;<b style="color:#7CC8F5;font-weight:500">db_vector</b>&#x27;)]</span>
+
+vector_store = <b style="color:#7CC8F5;font-weight:500">QdrantVectorStore</b>(
+    client=qdrant_client, collection_name=&quot;<b style="color:#7CC8F5;font-weight:500">db_vector</b>&quot;,
+    embedding=embedding_model, sparse_embedding=sparse_embeddings,
+    retrieval_mode=<b style="color:#7CC8F5;font-weight:500">RetrievalMode.HYBRID</b>,
+    vector_name=&quot;dense&quot;, sparse_vector_name=&quot;sparse&quot;,
+)</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">01 실습의 STEP 1 · 2 · 4와 같은 코드</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">키 3개 불러오기 · BM25 · 임베딩 모델 준비</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">이미 만든 컬렉션 <b class='hl'>db_vector</b> 그대로 사용</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">문서 저장(add_documents)은 다시 하지 않음 · 01 실습에서 저장한 7개 문서 검색</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-agent2" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">02 · STEP 2 · Retriever 만들기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6">retriever = vector_store.<b style="color:#7CC8F5;font-weight:500">as_retriever</b>(search_kwargs={<b style="color:#7CC8F5;font-weight:500">&quot;k&quot;: 5</b>})
+
+<b style="color:#7CC8F5;font-weight:500">retriever.invoke</b>(&quot;fastfood global&quot;)
+<span style="color:#7F9BB8"># [Document(source=&#x27;맥도날드&#x27;, ...),</span>
+<span style="color:#7F9BB8">#  Document(source=&#x27;버거킹&#x27;,   ...),</span>
+<span style="color:#7F9BB8">#  Document(source=&#x27;삼성전자&#x27;, ...),</span>
+<span style="color:#7F9BB8">#  Document(source=&#x27;LG전자&#x27;,   ...),</span>
+<span style="color:#7F9BB8">#  Document(source=&#x27;애플&#x27;,     ...)]</span></pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">Retriever = 질문을 넣으면 문서를 꺼내 주는 검색기</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>as_retriever</b>: VectorStore → 검색기</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>k=5</b>: 가장 가까운 문서 5개</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">invoke(질문) 한 줄로 하이브리드 검색</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">패스트푸드 2개가 맨 위 · 나머지는 '글로벌'이 비슷한 문서</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-agent3" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">02 · STEP 3 · 검색을 Tool로 만들기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6">from langchain_core.tools import StructuredTool
+
+qdrant_tool = <b style="color:#7CC8F5;font-weight:500">StructuredTool.from_function</b>(
+    <b style="color:#7CC8F5;font-weight:500">func=retriever.invoke</b>,                              <span style="color:#7F9BB8"># 실제로 실행할 함수</span>
+    <b style="color:#7CC8F5;font-weight:500">name=&quot;qdrant_search&quot;</b>,                               <span style="color:#7F9BB8"># Tool 이름</span>
+    <b style="color:#7CC8F5;font-weight:500">description=</b>&quot;질문에 관련된 정보를 Qdrant에서 검색합니다.&quot;,  <span style="color:#7F9BB8"># 언제 쓰는지</span>
+)</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">검색기를 Agent가 부를 수 있는 Tool로 포장</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>func</b>: Tool이 호출되면 retriever.invoke 실행</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>name · description</b>: LLM이 읽고 언제 쓸지 판단</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">실습 04의 @tool과 같은 역할</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">description을 구체적으로 쓸수록 잘 고름</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-agent4" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">02 · STEP 4 · LLM + Agent 만들기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:20px;line-height:1.6">llm = <b style="color:#7CC8F5;font-weight:500">ChatOpenAI</b>(
+    model=&quot;openai/gpt-5.4-mini&quot;,
+    api_key=os.environ[&#x27;OPENROUTER_KEY&#x27;],
+    base_url=&quot;https://openrouter.ai/api/v1&quot;,
+)
+
+agent = <b style="color:#7CC8F5;font-weight:500">create_agent</b>(
+    model=llm,
+    <b style="color:#7CC8F5;font-weight:500">tools=[qdrant_tool]</b>,
+    <b style="color:#7CC8F5;font-weight:500">system_prompt=</b>&quot;You are an assistant that uses tools to answer user queries.&quot;,
+)</pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">실습 04와 같은 create_agent · Tool만 Qdrant 검색</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>ChatOpenAI</b>: OpenRouter로 gpt-5.4-mini 사용</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>tools</b>: Qdrant 검색 Tool 등록</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>system_prompt</b>: Tool을 써서 답하라는 역할</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-agent5" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">02 · STEP 5 · 실행</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:19px;line-height:1.6">response_state = <b style="color:#7CC8F5;font-weight:500">agent.invoke</b>(
+    {&quot;messages&quot;: [(&quot;user&quot;, &quot;fastfood global과 유사한 기업을 찾아줘&quot;)]}
+)
+reply = response_state<b style="color:#7CC8F5;font-weight:500">[&quot;messages&quot;][-1].content</b>
+print(reply)
+
+<span style="color:#7F9BB8"># fastfood global과 유사한 기업으로는 아래와 같은</span>
+<span style="color:#7F9BB8"># 글로벌 패스트푸드/외식 프랜차이즈가 있습니다.</span>
+<span style="color:#7F9BB8"># - 맥도날드: 세계 최대 규모의 패스트푸드 프랜차이즈</span>
+<span style="color:#7F9BB8"># - 버거킹: 글로벌 햄버거 체인, 맥도날드와 직접 경쟁</span>
+<span style="color:#7F9BB8"># - KFC · 서브웨이 · 피자헛 · 도미노피자 ...</span></pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">질문 한 번 → Agent가 검색하고 답까지</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all"><b class='hl'>invoke</b>: 사용자 메시지로 Agent 실행</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">결과의 <b class='hl'>마지막 메시지</b> = 최종 답</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">맥도날드 · 버거킹 = Qdrant에서 찾은 문서</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">KFC · 서브웨이 등 = DB에 없는 내용 · LLM이 자체 지식으로 추가</p></div></div>
+</div>
+</div>
+</section>
+<section id="lab8-agent6" style="gap:28px">
+<div class="head">
+<p class="eyebrow">실습 08</p>
+<h2 class="t">02 · STEP 6 · 메시지 흐름 들여다보기</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:48px;align-items:center">
+<div style="width:1040px;flex-shrink:0;animation:rise .6s .1s ease both"><pre style="margin:0;font-family:'JetBrains Mono','Noto Sans KR',monospace;color:#EEF5FB;background:#0F2547;border:2px solid #2A548C;border-radius:14px;white-space:pre;overflow:hidden;padding:22px 26px;font-size:19px;line-height:1.6">for m in response_state[&quot;messages&quot;]:
+    print(m)
+
+<span style="color:#7F9BB8"># ① <b style="color:#7CC8F5;font-weight:500">HumanMessage</b> : &quot;fastfood global과 유사한 기업을 찾아줘&quot;</span>
+<span style="color:#7F9BB8"># ② <b style="color:#7CC8F5;font-weight:500">AIMessage</b>    : <b style="color:#7CC8F5;font-weight:500">tool_calls</b>=[qdrant_search(</span>
+<span style="color:#7F9BB8">#                    input=&quot;fastfood global과 유사한 기업. 패스트푸드/</span>
+<span style="color:#7F9BB8">#                           외식 프랜차이즈, 글로벌 확장 ...&quot;)]</span>
+<span style="color:#7F9BB8"># ③ <b style="color:#7CC8F5;font-weight:500">ToolMessage</b>  : [버거킹, 삼성전자, 맥도날드, 애플, 나이키]</span>
+<span style="color:#7F9BB8"># ④ <b style="color:#7CC8F5;font-weight:500">AIMessage</b>    : &quot;fastfood global과 유사한 기업으로는 ...&quot; </span></pre></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;animation:rise .6s .3s ease both">
+<p style="font-size:30px;font-weight:900;color:#FFFFFF;word-break:keep-all">Agent 안에서 일어난 4단계</p>
+<div style="display:flex;flex-direction:column;gap:16px"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">01</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">사용자 질문 (HumanMessage)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">02</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">LLM이 Tool 호출 결정 · 검색어를 직접 풀어서 작성</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">03</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">Qdrant 검색 결과 5개가 LLM에게 전달 (ToolMessage)</p></div><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:22px;color:#7CC8F5;flex-shrink:0">04</span><p style="font-size:25px;line-height:1.45;color:#EEF5FB;word-break:keep-all">검색 결과를 보고 최종 답 작성</p></div></div>
 </div>
 </div>
 </section>

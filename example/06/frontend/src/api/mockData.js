@@ -178,7 +178,9 @@ POST /api/tasks
     running: true,
     tools: [
       { name: 'search_docs', description: '기획/설계 문서 검색' },
+      { name: 'read_doc', description: '문서 전체 읽기' },
       { name: 'list_projects', description: '프로젝트 목록' },
+      { name: 'list_tasks', description: '프로젝트 Task 목록' },
       { name: 'get_new_tasks', description: '새로 올라온 Task 읽기' },
       { name: 'create_task', description: 'Task 등록' },
       { name: 'update_task', description: 'Task 상태 변경' },
