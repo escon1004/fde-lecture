@@ -1842,6 +1842,44 @@ section{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',Arial,sa
 </div>
 <p style="font-size:48px;font-weight:900;color:#FFFFFF;animation:rise .6s .6s ease both">⇒ 끝까지 <span style="color:#7CC8F5">한국어</span>로 답변 · 스스로 <span style="color:#7CC8F5">“미니”</span>라는 이름으로 자기소개</p>
 </section>
+<section id="lab1-lora" style="gap:36px">
+<div class="head">
+<p class="eyebrow">실습 01</p>
+<h2 class="t">LoRA: 원본은 그대로, 작은 행렬만 학습</h2>
+<p style="font-size:34px;font-weight:700;color:#7CC8F5">Low-Rank Adaptation · 저랭크 어댑터</p>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:72px">
+<svg width="760" height="560" viewBox="0 0 760 560" style="flex-shrink:0;animation:rise .6s .1s ease both" role="img" aria-label="입력 x가 고정된 원본 가중치 W와 학습되는 A, B 행렬을 함께 거쳐 더해지는 LoRA 구조">
+<text x="380" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="26" fill="#A9C3DC">입력 x (3072)</text>
+<path d="M380 50 V90 M380 90 H190 V120 M380 90 H570 V120" stroke="#7CC8F5" stroke-width="3" fill="none"/>
+<rect x="40" y="120" width="300" height="300" rx="14" fill="#163261" stroke="#2A548C" stroke-width="3"/>
+<text x="190" y="250" text-anchor="middle" font-family="Noto Sans KR" font-size="44" font-weight="900" fill="#FFFFFF">W</text>
+<text x="190" y="292" text-anchor="middle" font-family="JetBrains Mono" font-size="22" fill="#A9C3DC">3072 × 3072</text>
+<text x="190" y="330" text-anchor="middle" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="#A9C3DC">고정 · 4bit</text>
+<text x="190" y="366" text-anchor="middle" font-family="JetBrains Mono" font-size="20" fill="#6E89AA">약 944만 개</text>
+<rect x="420" y="120" width="300" height="70" rx="12" fill="#7CC8F5"/>
+<text x="570" y="165" text-anchor="middle" font-family="JetBrains Mono" font-size="26" font-weight="500" fill="#0A1A33">A  3072 → 32</text>
+<path d="M570 190 V230" stroke="#7CC8F5" stroke-width="3"/>
+<rect x="545" y="230" width="50" height="50" rx="8" fill="#0F2547" stroke="#7CC8F5" stroke-width="3"/>
+<text x="570" y="262" text-anchor="middle" font-family="JetBrains Mono" font-size="20" fill="#7CC8F5">r</text>
+<path d="M570 280 V320" stroke="#7CC8F5" stroke-width="3"/>
+<rect x="420" y="320" width="300" height="70" rx="12" fill="#7CC8F5"/>
+<text x="570" y="365" text-anchor="middle" font-family="JetBrains Mono" font-size="26" font-weight="500" fill="#0A1A33">B  32 → 3072</text>
+<text x="570" y="420" text-anchor="middle" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="#7CC8F5">학습 · 약 20만 개</text>
+<path d="M190 420 V470 H350 M570 432 V470 H410" stroke="#7CC8F5" stroke-width="3" fill="none"/>
+<circle cx="380" cy="470" r="30" fill="#0F2547" stroke="#7CC8F5" stroke-width="3"/>
+<text x="380" y="481" text-anchor="middle" font-family="JetBrains Mono" font-size="34" fill="#FFFFFF">+</text>
+<text x="380" y="545" text-anchor="middle" font-family="JetBrains Mono" font-size="26" fill="#A9C3DC">출력 h = Wx + BAx</text>
+</svg>
+<div style="flex:1;display:flex;flex-direction:column;gap:30px;animation:rise .6s .3s ease both">
+<div><p style="font-family:'JetBrains Mono',monospace;font-size:30px;color:#7CC8F5">r = 32</p><ul class="list" style="font-size:28px;gap:6px"><li>작은 행렬의 폭(랭크) · 클수록 표현력↑ 메모리↑</li></ul></div>
+<div><p style="font-family:'JetBrains Mono',monospace;font-size:30px;color:#7CC8F5">lora_alpha = 32</p><ul class="list" style="font-size:28px;gap:6px"><li>어댑터 출력 배율 = alpha / r = 1</li></ul></div>
+<div><p style="font-family:'JetBrains Mono',monospace;font-size:30px;color:#7CC8F5">target_modules = q · k · v · o</p><ul class="list" style="font-size:28px;gap:6px"><li>어텐션에만 부착 · MLP(gate · up · down)는 제외</li><li>28개 레이어 × 4개 모듈</li></ul></div>
+<div><p style="font-family:'JetBrains Mono',monospace;font-size:30px;color:#7CC8F5">Linear4bit</p><ul class="list" style="font-size:28px;gap:6px"><li>원본은 4bit 양자화(QLoRA) → T4 GPU(15GB)에서 학습</li></ul></div>
+<p style="font-size:36px;font-weight:900;color:#FFFFFF">학습 파라미터 약 1,835만 개 <span style="color:#7CC8F5">(전체 3B의 약 0.6%)</span></p>
+</div>
+</div>
+</section>
 </div>
 <div id="bar"><span id="num"></span><button id="prev" aria-label="이전">◀</button><button id="next" aria-label="다음">▶</button><button id="fs" aria-label="전체화면">⛶</button></div>
 <script>
