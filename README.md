@@ -8,3 +8,4 @@
 - `lecture/01. llama-3.2-3b-kullm-finetuning.ipynb` — 실습 01: LLM 파인튜닝 맛보기
 - Colab에서 열고 **파일 → Drive에 사본 저장** 후 진행
 - `lecture/03_lora_matrix.ipynb` — 실습 02: LoRA 행렬 이해하기
+- `lecture/02_vector_embedding_cosine_similarity.ipynb` — 실습 03: 벡터 임베딩과 코사인 유사도 (OpenRouter 키는 Colab 보안 비밀 `OPENROUTER_KEY`에 직접 등록)
