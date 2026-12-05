@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <defs>
+    <linearGradient id="primary" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#2F6FEB"/></linearGradient>
+    <linearGradient id="agent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#2F6FEB"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1B2A4A" flood-opacity=".08"/></filter>
+    <linearGradient id="loginbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8F1FF"/><stop offset="1" stop-color="#F3EEFF"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1000" height="620" rx="0" fill="#F4F6FA"/>
+  <rect x="0" y="0" width="1000" height="56" rx="0" fill="#FFFFFF"/>
+  <rect x="0" y="56" width="1000" height="1" rx="0" fill="#E3E8F0"/>
+  <rect x="18" y="13" width="30" height="30" rx="9" fill="url(#primary)"/>
+  <path d="M26.1 34 L33 22 L39.9 34 Z" fill="#FFFFFF"/>
+  <text x="58" y="35" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="17" font-weight="900" fill="#1B2A4A" text-anchor="start">프로젝트 관리</text>
+  <rect x="360" y="14" width="300" height="28" rx="14" fill="#F1F4F9"/>
+  <text x="382" y="33" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#8A97AB" text-anchor="start">검색</text>
+  <circle cx="960" cy="28" r="14" fill="#C9D8F5"/>
+  <text x="204" y="96" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="22" font-weight="900" fill="#1B2A4A" text-anchor="start">LLM 설정</text>
+  <rect x="944" y="57" width="56" height="563" rx="0" fill="#FFFFFF"/>
+  <rect x="944" y="57" width="1" height="563" rx="0" fill="#E3E8F0"/>
+  <circle cx="972" cy="92" r="15" fill="url(#agent)"/>
+  <path d="M972 82.25 l2.73 7.02 7.02 2.73 -7.02 2.73 -2.73 7.02 -2.73 -7.02 -7.02 -2.73 7.02 -2.73 z" fill="#FFFFFF"/>
+  <path d="M976 130 l-6 6 6 6" stroke="#8A97AB" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="972" y="166" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start" writing-mode="tb">에이전트</text>
+  <rect x="0" y="57" width="180" height="563" rx="0" fill="#FFFFFF"/>
+  <rect x="180" y="57" width="1" height="563" rx="0" fill="#E3E8F0"/>
+  <text x="22" y="86" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#8A97AB" text-anchor="start">프로젝트</text>
+  <rect x="26" y="154" width="16" height="16" rx="5" fill="none" stroke="#5B6B82" stroke-width="2"/>
+  <text x="52" y="168" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="500" fill="#5B6B82" text-anchor="start">대시보드</text>
+  <rect x="26" y="194" width="16" height="16" rx="5" fill="none" stroke="#5B6B82" stroke-width="2"/>
+  <text x="52" y="208" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="500" fill="#5B6B82" text-anchor="start">프로젝트 관리</text>
+  <rect x="26" y="234" width="16" height="16" rx="5" fill="none" stroke="#5B6B82" stroke-width="2"/>
+  <text x="52" y="248" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="500" fill="#5B6B82" text-anchor="start">간트차트</text>
+  <rect x="26" y="274" width="16" height="16" rx="5" fill="none" stroke="#5B6B82" stroke-width="2"/>
+  <text x="52" y="288" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="500" fill="#5B6B82" text-anchor="start">칸반보드</text>
+  <rect x="26" y="314" width="16" height="16" rx="5" fill="none" stroke="#5B6B82" stroke-width="2"/>
+  <text x="52" y="328" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="500" fill="#5B6B82" text-anchor="start">문서</text>
+  <rect x="26" y="354" width="16" height="16" rx="5" fill="none" stroke="#5B6B82" stroke-width="2"/>
+  <text x="52" y="368" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="500" fill="#5B6B82" text-anchor="start">에이전트</text>
+  <rect x="16" y="400" width="148" height="1" rx="0" fill="#E3E8F0"/>
+  <text x="22" y="426" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#8A97AB" text-anchor="start">관리</text>
+  <rect x="26" y="448" width="16" height="16" rx="5" fill="none" stroke="#5B6B82" stroke-width="2"/>
+  <text x="52" y="462" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="500" fill="#5B6B82" text-anchor="start">권한 관리</text>
+  <rect x="26" y="488" width="16" height="16" rx="5" fill="none" stroke="#5B6B82" stroke-width="2"/>
+  <text x="52" y="502" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="500" fill="#5B6B82" text-anchor="start">MCP 연결</text>
+  <rect x="10" y="518" width="160" height="36" rx="10" fill="#E8F1FF"/>
+  <rect x="10" y="518" width="4" height="36" rx="2" fill="#2F6FEB"/>
+  <rect x="26" y="528" width="16" height="16" rx="5" fill="none" stroke="#2F6FEB" stroke-width="2"/>
+  <text x="52" y="542" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#2F6FEB" text-anchor="start">LLM 설정</text>
+  <rect x="16" y="132" width="148" height="1" rx="0" fill="#E3E8F0"/>
+  <rect x="10" y="94" width="160" height="40" rx="10" fill="#F1F4F9"/>
+  <rect x="22" y="107" width="14" height="14" rx="4" fill="#2F6FEB"/>
+  <text x="44" y="120" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="900" fill="#1B2A4A" text-anchor="start">프로젝트 A</text>
+  <path d="M146 111 l6 6 6 -6" stroke="#8A97AB" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g transform="translate(204 112) scale(0.93) translate(-204 -112)">
+  <rect x="204" y="124" width="480" height="472" rx="16" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="224" y="156" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="900" fill="#1B2A4A" text-anchor="start">Agent가 사용할 LLM</text>
+  <text x="224" y="190" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start">Provider</text>
+  <rect x="224" y="200" width="440" height="42" rx="10" fill="#F1F4F9"/>
+  <text x="240" y="226" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start">OpenRouter</text>
+  <path d="M638 217 l6 6 6 -6" stroke="#8A97AB" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="224" y="268" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start">모델</text>
+  <rect x="224" y="278" width="440" height="42" rx="10" fill="#F1F4F9"/>
+  <text x="240" y="304" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start" xml:space="preserve">openai/gpt-5.4-nano</text>
+  <path d="M638 295 l6 6 6 -6" stroke="#8A97AB" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="224" y="346" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start">Base URL</text>
+  <rect x="224" y="356" width="440" height="42" rx="10" fill="#F1F4F9"/>
+  <text x="240" y="382" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start" xml:space="preserve">https://openrouter.ai/api/v1</text>
+  <text x="224" y="424" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start">API Key</text>
+  <rect x="224" y="434" width="440" height="42" rx="10" fill="#F1F4F9"/>
+  <circle cx="244" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="260" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="276" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="292" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="308" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="324" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="340" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="356" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="372" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="388" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="404" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="420" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="436" cy="455" r="4" fill="#8A97AB"/>
+  <circle cx="452" cy="455" r="4" fill="#8A97AB"/>
+  <text x="224" y="504" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start">Temperature</text>
+  <text x="664" y="504" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="900" fill="#1B2A4A" text-anchor="end">0.3</text>
+  <rect x="224" y="524" width="440" height="6" rx="3" fill="#EEF2F7"/>
+  <rect x="224" y="524" width="132" height="6" rx="3" fill="#2F6FEB"/>
+  <circle cx="356.0" cy="527" r="9" fill="#FFFFFF" stroke="#2F6FEB" stroke-width="3"/>
+  <rect x="544" y="540" width="120" height="44" rx="12" fill="url(#primary)"/>
+  <text x="604" y="568" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">저장</text>
+  <rect x="700" y="124" width="280" height="230" rx="16" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="720" y="156" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="900" fill="#1B2A4A" text-anchor="start">저장 위치</text>
+  <path d="M760 192 v40 a40 12 0 0 0 80 0 v-40" fill="#2F6FEB" opacity=".12" stroke="#2F6FEB" stroke-width="2"/>
+  <ellipse cx="800" cy="192" rx="40" ry="12" fill="#FFFFFF" stroke="#2F6FEB" stroke-width="2"/>
+  <text x="800" y="274" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="700" fill="#2F6FEB" text-anchor="middle" xml:space="preserve">llm_settings</text>
+  <text x="800" y="300" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#8A97AB" text-anchor="middle">DB 테이블에 저장</text>
+  <text x="800" y="324" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#8A97AB" text-anchor="middle">Agent가 이 설정으로 동작</text>
+  <rect x="700" y="370" width="280" height="226" rx="16" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="720" y="402" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="900" fill="#1B2A4A" text-anchor="start">옵션</text>
+  <text x="720" y="447" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start">Agent에서 사용</text>
+  <rect x="918" y="430" width="42" height="24" rx="12" fill="#2F6FEB"/>
+  <circle cx="948" cy="442" r="9" fill="#FFFFFF"/>
+  <text x="720" y="497" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start">Tool 호출 허용</text>
+  <rect x="918" y="480" width="42" height="24" rx="12" fill="#2F6FEB"/>
+  <circle cx="948" cy="492" r="9" fill="#FFFFFF"/>
+  <text x="720" y="547" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start">대화 기록 저장</text>
+  <rect x="918" y="530" width="42" height="24" rx="12" fill="#C9D3E1"/>
+  <circle cx="930" cy="542" r="9" fill="#FFFFFF"/>
+  </g>
+</svg>

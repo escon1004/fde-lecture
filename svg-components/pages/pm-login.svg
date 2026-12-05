@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <defs>
+    <linearGradient id="primary" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#2F6FEB"/></linearGradient>
+    <linearGradient id="agent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#2F6FEB"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1B2A4A" flood-opacity=".08"/></filter>
+    <linearGradient id="loginbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8F1FF"/><stop offset="1" stop-color="#F3EEFF"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1000" height="620" rx="0" fill="url(#loginbg)"/>
+  <circle cx="120" cy="520" r="160" fill="#2F6FEB" opacity=".06"/>
+  <circle cx="900" cy="90" r="140" fill="#7C5CFF" opacity=".07"/>
+  <rect x="330" y="80" width="340" height="460" rx="20" fill="#FFFFFF" filter="url(#shadow)"/>
+  <rect x="476" y="112" width="48" height="48" rx="14.4" fill="url(#primary)"/>
+  <path d="M488.96 145.6 L500 126.4 L511.04 145.6 Z" fill="#FFFFFF"/>
+  <text x="500" y="192" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="900" fill="#1B2A4A" text-anchor="middle">프로젝트 관리</text>
+  <text x="370" y="230" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start">아이디</text>
+  <rect x="370" y="240" width="260" height="42" rx="10" fill="#F1F4F9"/>
+  <text x="370" y="308" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start">비밀번호</text>
+  <rect x="370" y="318" width="260" height="42" rx="10" fill="#F1F4F9"/>
+  <circle cx="390" cy="339" r="4" fill="#8A97AB"/>
+  <circle cx="406" cy="339" r="4" fill="#8A97AB"/>
+  <circle cx="422" cy="339" r="4" fill="#8A97AB"/>
+  <circle cx="438" cy="339" r="4" fill="#8A97AB"/>
+  <circle cx="454" cy="339" r="4" fill="#8A97AB"/>
+  <circle cx="470" cy="339" r="4" fill="#8A97AB"/>
+  <circle cx="486" cy="339" r="4" fill="#8A97AB"/>
+  <circle cx="502" cy="339" r="4" fill="#8A97AB"/>
+  <rect x="370" y="384" width="260" height="44" rx="12" fill="url(#primary)"/>
+  <text x="500" y="412" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">로그인</text>
+  <rect x="406" y="458" width="12" height="10" rx="2" fill="#8A97AB"/>
+  <path d="M408 458 v-3 a4 4 0 0 1 8 0 v3" stroke="#8A97AB" stroke-width="2" fill="none"/>
+  <text x="426" y="468" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#8A97AB" text-anchor="start">비밀번호는 암호화되어 저장</text>
+  <rect x="440" y="500" width="120" height="8" rx="4" fill="#DCE3EE"/>
+</svg>

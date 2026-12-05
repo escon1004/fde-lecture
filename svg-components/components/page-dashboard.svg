@@ -76,12 +76,12 @@
   <circle cx="788" cy="88" r="14" fill="url(#agent)"/>
   <path d="M788 78.9 l2.548 6.552 6.552 2.548 -6.552 2.548 -2.548 6.552 -2.548 -6.552 -6.552 -2.548 6.552 -2.548 z" fill="#FFFFFF"/>
   <text x="810" y="94" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="16" font-weight="900" fill="#1B2A4A" text-anchor="start">에이전트</text>
-  <rect x="776" y="124" width="180" height="62" rx="16" fill="#F1F4F9"/>
+  <rect x="776" y="124" width="180" height="62" rx="16" fill="#FFFFFF" stroke="#E3E8F0" stroke-width="1.5"/>
   <rect x="794" y="140" width="130" height="9" rx="4.5" fill="#C9D3E1"/>
   <rect x="794" y="158" width="97.5" height="9" rx="4.5" fill="#C9D3E1"/>
   <rect x="820" y="200" width="164" height="44" rx="16" fill="url(#primary)"/>
   <rect x="838" y="216" width="114" height="9" rx="4.5" fill="#FFFFFF" opacity=".75"/>
-  <rect x="776" y="258" width="190" height="80" rx="16" fill="#F1F4F9"/>
+  <rect x="776" y="258" width="190" height="80" rx="16" fill="#FFFFFF" stroke="#E3E8F0" stroke-width="1.5"/>
   <rect x="794" y="274" width="140" height="9" rx="4.5" fill="#C9D3E1"/>
   <rect x="794" y="292" width="105" height="9" rx="4.5" fill="#C9D3E1"/>
   <rect x="794" y="310" width="70" height="9" rx="4.5" fill="#C9D3E1"/>

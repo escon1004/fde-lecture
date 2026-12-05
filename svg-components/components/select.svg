@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="66" viewBox="0 0 300 66">
+  <text x="0" y="14" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#8A97AB" text-anchor="start">Provider</text>
+  <rect x="0" y="24" width="280" height="42" rx="10" fill="#F1F4F9"/>
+  <text x="16" y="50" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start">OpenRouter</text>
+  <path d="M254 41 l6 6 6 -6" stroke="#8A97AB" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

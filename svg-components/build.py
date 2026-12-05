@@ -88,7 +88,7 @@ def list_item(x, y, color, w=300):
 def chat_bubble(x, y, who="agent", lines=2, w=280):
     h = 26 + lines * 18
     if who == "agent":
-        out = [rect(x, y, w, h, T["field"], 16)]
+        out = [rect(x, y, w, h, T["surface"], 16, f' stroke="{T["border"]}" stroke-width="1.5"')]
         out += [skel(x + 18, y + 16 + i * 18, (w - 50) * (1 - i * .25), 9, "#C9D3E1") for i in range(lines)]
     else:
         out = [rect(x, y, w, h, "url(#primary)", 16)]
@@ -205,7 +205,7 @@ def build_components():
     add("table-row", "테이블 행 (Table Row)", "체크박스 + 텍스트 자리 + 상태 배지 + 구분선",
         "`table_row(x, y, status, color, w=520)`",
         svg(520, 140, sum([table_row(0, 4 + i * 46, s, c) for i, (s, c) in enumerate([("진행", T["primary"]), ("완료", T["green"]), ("대기", T["orange"])])], [])))
-    add("chat-bubble", "채팅 말풍선 (Chat Bubble)", "에이전트 = 회색 왼쪽 · 사용자 = 파란 그라데이션 오른쪽",
+    add("chat-bubble", "채팅 말풍선 (Chat Bubble)", "에이전트 = 흰색 왼쪽 · 사용자 = 파란 그라데이션 오른쪽",
         "`chat_bubble(x, y, who='agent' | 'user', lines=2, w=280)`",
         svg(360, 200, chat_bubble(0, 0, "agent", 2) + chat_bubble(80, 76, "user", 1) + chat_bubble(0, 134, "agent", 2, 300), ["primary"]))
     add("message-input", "메시지 입력창 (Message Input)", "둥근 입력창 + 전송 버튼",
@@ -259,12 +259,14 @@ def to_png(cid, s, pad=24):
                         f"--screenshot={PNG_DIR / (cid + '.png')}", f.as_uri()], capture_output=True)
 
 # ---------------------------------------------------------------- README.md
-def build_md(C):
+def build_md(C, pages=()):
     md = ["# SVG 디자인 컴포넌트", "",
           "6장 화면 디자인 예시에서 쓴 SVG를 **재사용 가능한 컴포넌트**로 나눈 모음", "",
           "- `components/` : 컴포넌트별 SVG 파일",
           "- `png/` : PNG 변환 이미지",
-          "- `build.py` : 컴포넌트 함수 · SVG / PNG / README 생성 (`python build.py`)", "",
+          "- `build.py` : 기본 컴포넌트 함수 · SVG / PNG / README 생성 (`python build.py`)",
+          "- `pm_design.py` : 실습 06 추가 컴포넌트 + 프로젝트 관리 시스템 화면 조합",
+          "- `pages/` : 조합한 화면 SVG", "",
           "## 사용 방법", "",
           "- 컴포넌트 = **좌표(x, y)와 옵션을 받아 SVG 요소 목록을 돌려주는 함수**",
           "- 화면 = 컴포넌트 함수를 좌표만 바꿔 여러 번 호출해서 조합",
@@ -283,8 +285,19 @@ def build_md(C):
     (ROOT / "README.md").write_text("\n".join(md), encoding="utf-8")
 
 if __name__ == "__main__":
+    import pm_design
     comps = build_components()
+    extra = pm_design.new_components()
+    for cid, *_, s in extra:
+        (SVG_DIR / f"{cid}.svg").write_text(s, encoding="utf-8")
+    comps = comps[:-1] + extra + comps[-1:]          # 조합 예시는 맨 뒤
+    pages = pm_design.page_svgs()
+    (ROOT / "pages").mkdir(exist_ok=True)
+    for pid, _, s, _ in pages:
+        (ROOT / "pages" / f"{pid}.svg").write_text(s, encoding="utf-8")
     for cid, *_, s in comps:
         to_png(cid, s)
-    build_md(comps)
-    print(f"{len(comps)}개 컴포넌트 생성 완료")
+    for pid, _, s, _ in pages:
+        to_png(pid, s)
+    build_md(comps, pages)
+    print(f"컴포넌트 {len(comps)}개 · 화면 {len(pages)}개 생성 완료")

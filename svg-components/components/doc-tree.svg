@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240">
+  <path d="M6 10 h8 l3 3 h9 v11 h-20 z" fill="#F59F00" opacity=".85"/>
+  <text x="34" y="23" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="900" fill="#1B2A4A" text-anchor="start">기획</text>
+  <rect x="26" y="43" width="12" height="15" rx="2" fill="none" stroke="#8A97AB" stroke-width="1.8"/>
+  <text x="46" y="56" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#5B6B82" text-anchor="start" xml:space="preserve">요구사항.md</text>
+  <rect x="26" y="75" width="12" height="15" rx="2" fill="none" stroke="#8A97AB" stroke-width="1.8"/>
+  <text x="46" y="88" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#5B6B82" text-anchor="start" xml:space="preserve">화면정의.md</text>
+  <path d="M6 118 h8 l3 3 h9 v11 h-20 z" fill="#F59F00" opacity=".85"/>
+  <text x="34" y="131" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="900" fill="#1B2A4A" text-anchor="start">설계</text>
+  <rect x="26" y="151" width="12" height="15" rx="2" fill="none" stroke="#8A97AB" stroke-width="1.8"/>
+  <text x="46" y="164" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#5B6B82" text-anchor="start" xml:space="preserve">아키텍처.md</text>
+  <rect x="14" y="176" width="194" height="30" rx="8" fill="#E8F1FF"/>
+  <rect x="26" y="183" width="12" height="15" rx="2" fill="none" stroke="#2F6FEB" stroke-width="1.8"/>
+  <text x="46" y="196" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#2F6FEB" text-anchor="start" xml:space="preserve">API.md</text>
+</svg>

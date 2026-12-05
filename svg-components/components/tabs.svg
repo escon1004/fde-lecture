@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="38" viewBox="0 0 380 38">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1B2A4A" flood-opacity=".08"/></filter>
+  </defs>
+  <rect x="0" y="0" width="316" height="38" rx="12" fill="#E9EDF3"/>
+  <text x="35" y="24" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#8A97AB" text-anchor="middle">개요</text>
+  <rect x="66" y="4" width="92" height="30" rx="9" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="112" y="24" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#1B2A4A" text-anchor="middle">간트차트</text>
+  <text x="204" y="24" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#8A97AB" text-anchor="middle">칸반보드</text>
+  <text x="281" y="24" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#8A97AB" text-anchor="middle">문서</text>
+</svg>

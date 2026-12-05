@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="130" viewBox="0 0 420 130">
+  <defs>
+    <linearGradient id="primary" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#2F6FEB"/></linearGradient>
+  </defs>
+  <rect x="100" y="0" width="220" height="42" rx="14" fill="url(#primary)"/>
+  <text x="116" y="26" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="start">Task 등록해줘</text>
+  <rect x="0" y="62" width="300" height="64" rx="14" fill="#FFFFFF" stroke="#E3E8F0" stroke-width="1.5"/>
+  <text x="16" y="88" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start">Task를 등록했어요.</text>
+  <text x="16" y="110" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#1B2A4A" text-anchor="start">칸반보드에서 확인하세요.</text>
+</svg>

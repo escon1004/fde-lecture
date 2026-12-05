@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="140" viewBox="0 0 380 140">
+  <rect x="0" y="0" width="380" height="120" rx="12" fill="#1B2A4A"/>
+  <text x="16" y="24" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#A9C3DC" text-anchor="start">연결 설정</text>
+  <text x="16" y="60" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#C9D3E1" text-anchor="start" xml:space="preserve">{ "mcpServers": {</text>
+  <text x="16" y="82" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#63E6BE" text-anchor="start" xml:space="preserve">    "pm": { "url": "http://localhost:8000/mcp" }</text>
+  <text x="16" y="104" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#C9D3E1" text-anchor="start" xml:space="preserve">} }</text>
+</svg>

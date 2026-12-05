@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="490" viewBox="0 0 560 490">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1B2A4A" flood-opacity=".08"/></filter>
+  </defs>
+  <rect width="560" height="490" fill="#F4F6FA"/>
+  <rect x="10" y="6" width="540" height="476" rx="16" fill="#FFFFFF" filter="url(#shadow)"/>
+  <rect x="10" y="6" width="540" height="44" rx="16" fill="#F7F9FC"/>
+  <rect x="10" y="36" width="540" height="14" rx="0" fill="#F7F9FC"/>
+  <text x="30" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#8A97AB" text-anchor="start" xml:space="preserve">docs/설계/API.md</text>
+  <rect x="458" y="16" width="72" height="24" rx="8" fill="#2F6FEB" opacity=".12"/>
+  <text x="494" y="33" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="700" fill="#2F6FEB" text-anchor="middle">미리보기</text>
+  <text x="38" y="90" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="900" fill="#1B2A4A" text-anchor="start">API 설계</text>
+  <rect x="38" y="104" width="484" height="1" rx="0" fill="#E3E8F0"/>
+  <rect x="38" y="130" width="460" height="9" rx="4.5" fill="#DCE3EE"/>
+  <rect x="38" y="148" width="400" height="9" rx="4.5" fill="#DCE3EE"/>
+  <text x="38" y="182" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="17" font-weight="900" fill="#1B2A4A" text-anchor="start">## 주요 기능</text>
+  <circle cx="44" cy="206" r="3" fill="#1B2A4A"/>
+  <rect x="56" y="202" width="253" height="8" rx="4" fill="#DCE3EE"/>
+  <circle cx="44" cy="230" r="3" fill="#1B2A4A"/>
+  <rect x="56" y="226" width="207" height="8" rx="4" fill="#DCE3EE"/>
+  <circle cx="44" cy="254" r="3" fill="#1B2A4A"/>
+  <rect x="56" y="250" width="276" height="8" rx="4" fill="#DCE3EE"/>
+  <rect x="38" y="286" width="484" height="74" rx="10" fill="#1B2A4A"/>
+  <text x="54" y="312" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#7CC8F5" text-anchor="start" xml:space="preserve">POST /api/tasks</text>
+  <text x="54" y="334" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="500" fill="#C9D3E1" text-anchor="start" xml:space="preserve">{ "title": "...", "status": "todo" }</text>
+  <rect x="38" y="380" width="484" height="30" rx="6" fill="#F7F9FC"/>
+  <rect x="50" y="391" width="72.6" height="8" rx="4" fill="#C9D3E1"/>
+  <rect x="50" y="424" width="96.8" height="8" rx="4" fill="#EEF2F7"/>
+  <rect x="50" y="452" width="96.8" height="8" rx="4" fill="#EEF2F7"/>
+  <rect x="211.333" y="391" width="72.6" height="8" rx="4" fill="#C9D3E1"/>
+  <rect x="211.333" y="424" width="96.8" height="8" rx="4" fill="#EEF2F7"/>
+  <rect x="211.333" y="452" width="96.8" height="8" rx="4" fill="#EEF2F7"/>
+  <rect x="372.667" y="391" width="72.6" height="8" rx="4" fill="#C9D3E1"/>
+  <rect x="372.667" y="424" width="96.8" height="8" rx="4" fill="#EEF2F7"/>
+  <rect x="372.667" y="452" width="96.8" height="8" rx="4" fill="#EEF2F7"/>
+</svg>
