@@ -2205,6 +2205,34 @@ def length(vec1):
 </div>
 </div>
 </section>
+<section id="lab3-why-cosine" style="gap:32px">
+<div class="head">
+<p class="eyebrow">실습 03</p>
+<h2 class="t">왜 코사인 유사도로 의미를 비교하나?</h2>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:56px;align-items:center">
+<div style="animation:rise .6s .1s ease both"><svg width="620" height="520" viewBox="0 0 620 520" style="flex-shrink:0" role="img" aria-label="같은 방향의 짧은 벡터 A와 긴 벡터 B, 다른 방향의 벡터 C. A와 B는 코사인으로는 같지만 유클리디안 거리로는 멀다">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7CC8F5"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9C3DC"/></marker></defs>
+<path d="M60 470 H590 M60 470 V30" stroke="#2A548C" stroke-width="2"/>
+<line x1="60" y1="470" x2="230" y2="340" stroke="#7CC8F5" stroke-width="6" marker-end="url(#ah)"/>
+<line x1="60" y1="470" x2="520" y2="118" stroke="#7CC8F5" stroke-width="3" stroke-dasharray="2 0" marker-end="url(#ah)" opacity=".75"/>
+<line x1="60" y1="470" x2="200" y2="110" stroke="#A9C3DC" stroke-width="4" marker-end="url(#ag)"/>
+<text x="196" y="330" font-family="JetBrains Mono" font-size="30" fill="#FFFFFF">A</text>
+<text x="528" y="128" font-family="JetBrains Mono" font-size="30" fill="#FFFFFF">B</text>
+<text x="208" y="104" font-family="JetBrains Mono" font-size="30" fill="#FFFFFF">C</text>
+<line x1="250" y1="368" x2="540" y2="146" stroke="#E8A87C" stroke-width="3" stroke-dasharray="10 8"/><line x1="250" y1="368" x2="236" y2="350" stroke="#E8A87C" stroke-width="3"/><line x1="540" y1="146" x2="526" y2="128" stroke="#E8A87C" stroke-width="3"/>
+<text x="410" y="300" font-family="Noto Sans KR" font-size="22" fill="#E8A87C">A–B 거리: 멀다</text>
+<text x="86" y="512" font-family="Noto Sans KR" font-size="22" fill="#A9C3DC">A·B 같은 방향 → 코사인 1 · C는 각도 큼</text>
+</svg></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:36px;animation:rise .6s .3s ease both">
+<div style="display:flex;gap:40px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px"><div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div><p style="font-size:38px;font-weight:900;color:#FFFFFF">코사인 유사도</p><p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5">방향(각도)만 비교</p><ul class="list" style="font-size:26px;gap:10px"><li>의미는 벡터의 <b class="hl">방향</b>에 담김</li><li>길이(크기)와 무관</li><li>범위 −1 ~ 1 → 해석 쉬움</li></ul></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px"><div style="width:56px;height:6px;border-radius:3px;background:#E8A87C"></div><p style="font-size:38px;font-weight:900;color:#FFFFFF">유클리디안 거리</p><p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#E8A87C">√Σ(a − b)² · 직선 거리</p><ul class="list" style="font-size:26px;gap:10px"><li>같은 방향이어도 길이가 다르면 멀다고 판단</li><li>고차원(1,536차원)에서 거리 차이가 작아져 구분력↓</li><li>범위 제한 없음 → 기준 잡기 어려움</li></ul></div>
+</div>
+<p style="font-size:28px;color:#A9C3DC">참고: 길이를 1로 맞춘 벡터(실습 결과 ≈ 1)에서는 |a − b|² = 2(1 − cos) → <b class="hl">두 방식의 순위가 같음</b></p>
+</div>
+</div>
+</section>
 <section id="lab3-models" style="gap:36px">
 <div class="head">
 <p class="eyebrow">실습 03</p>
