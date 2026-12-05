@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1B2A4A" flood-opacity=".08"/></filter>
+  </defs>
+  <rect x="10" y="6" width="380" height="280" rx="16" fill="#FFFFFF" filter="url(#shadow)"/>
+  <rect x="30" y="26" width="120" height="12" rx="6" fill="#DCE3EE"/>
+  <rect x="30" y="154.308" width="28" height="107.692" rx="6" fill="#2F6FEB" opacity="0.35"/>
+  <rect x="92.4" y="115.846" width="28" height="146.154" rx="6" fill="#2F6FEB" opacity="0.48"/>
+  <rect x="154.8" y="177.385" width="28" height="84.6154" rx="6" fill="#2F6FEB" opacity="0.61"/>
+  <rect x="217.2" y="85.0769" width="28" height="176.923" rx="6" fill="#2F6FEB" opacity="0.74"/>
+  <rect x="279.6" y="131.231" width="28" height="130.769" rx="6" fill="#2F6FEB" opacity="0.87"/>
+  <rect x="342" y="62" width="28" height="200" rx="6" fill="#2F6FEB" opacity="1.00"/>
+</svg>

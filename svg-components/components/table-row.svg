@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="140" viewBox="0 0 520 140">
+  <rect x="0" y="4" width="22" height="22" rx="6" fill="none" stroke="#C9D3E1" stroke-width="2"/>
+  <rect x="36" y="10" width="90" height="9" rx="4.5" fill="#DCE3EE"/>
+  <rect x="150" y="10" width="80" height="9" rx="4.5" fill="#EEF2F7"/>
+  <rect x="270" y="3" width="48" height="24" rx="12" fill="#2F6FEB" opacity=".15"/>
+  <text x="294" y="20" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#2F6FEB" text-anchor="middle">진행</text>
+  <rect x="400" y="10" width="70" height="9" rx="4.5" fill="#EEF2F7"/>
+  <rect x="0" y="38" width="520" height="1" rx="0" fill="#EEF2F7"/>
+  <rect x="0" y="50" width="22" height="22" rx="6" fill="none" stroke="#C9D3E1" stroke-width="2"/>
+  <rect x="36" y="56" width="90" height="9" rx="4.5" fill="#DCE3EE"/>
+  <rect x="150" y="56" width="80" height="9" rx="4.5" fill="#EEF2F7"/>
+  <rect x="270" y="49" width="48" height="24" rx="12" fill="#12B886" opacity=".15"/>
+  <text x="294" y="66" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#12B886" text-anchor="middle">완료</text>
+  <rect x="400" y="56" width="70" height="9" rx="4.5" fill="#EEF2F7"/>
+  <rect x="0" y="84" width="520" height="1" rx="0" fill="#EEF2F7"/>
+  <rect x="0" y="96" width="22" height="22" rx="6" fill="none" stroke="#C9D3E1" stroke-width="2"/>
+  <rect x="36" y="102" width="90" height="9" rx="4.5" fill="#DCE3EE"/>
+  <rect x="150" y="102" width="80" height="9" rx="4.5" fill="#EEF2F7"/>
+  <rect x="270" y="95" width="48" height="24" rx="12" fill="#F59F00" opacity=".15"/>
+  <text x="294" y="112" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" fill="#F59F00" text-anchor="middle">대기</text>
+  <rect x="400" y="102" width="70" height="9" rx="4.5" fill="#EEF2F7"/>
+  <rect x="0" y="130" width="520" height="1" rx="0" fill="#EEF2F7"/>
+</svg>

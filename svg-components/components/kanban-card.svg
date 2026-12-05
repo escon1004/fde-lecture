@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1B2A4A" flood-opacity=".08"/></filter>
+  </defs>
+  <rect width="520" height="120" fill="#F4F6FA"/>
+  <rect x="10" y="8" width="150" height="96" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <rect x="24" y="26" width="110" height="9" rx="4.5" fill="#C9D3E1"/>
+  <rect x="24" y="44" width="80" height="7" rx="3.5" fill="#EEF2F7"/>
+  <rect x="24" y="68" width="40" height="18" rx="9" fill="#F59F00" opacity=".18"/>
+  <circle cx="140" cy="78" r="10" fill="#C9D8F5"/>
+  <rect x="180" y="8" width="150" height="96" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <rect x="194" y="26" width="110" height="9" rx="4.5" fill="#C9D3E1"/>
+  <rect x="194" y="44" width="80" height="7" rx="3.5" fill="#EEF2F7"/>
+  <rect x="194" y="68" width="40" height="18" rx="9" fill="#2F6FEB" opacity=".18"/>
+  <circle cx="310" cy="78" r="10" fill="#C9D8F5"/>
+  <rect x="350" y="8" width="150" height="96" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <rect x="364" y="26" width="110" height="9" rx="4.5" fill="#C9D3E1"/>
+  <rect x="364" y="44" width="80" height="7" rx="3.5" fill="#EEF2F7"/>
+  <rect x="364" y="68" width="40" height="18" rx="9" fill="#12B886" opacity=".18"/>
+  <circle cx="480" cy="78" r="10" fill="#C9D8F5"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="150" viewBox="0 0 780 150">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1B2A4A" flood-opacity=".08"/></filter>
+  </defs>
+  <rect width="780" height="150" fill="#F4F6FA"/>
+  <rect x="10" y="8" width="240" height="130" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="30" y="40" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1B2A4A" text-anchor="start">CPU</text>
+  <text x="230" y="72" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="20" font-weight="900" fill="#2F6FEB" text-anchor="end">42%</text>
+  <rect x="30" y="90" width="200" height="14" rx="7" fill="#EEF2F7"/>
+  <rect x="30" y="90" width="84" height="14" rx="7" fill="#2F6FEB"/>
+  <rect x="30" y="118" width="100" height="7" rx="3.5" fill="#EEF2F7"/>
+  <rect x="266" y="8" width="240" height="130" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="286" y="40" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1B2A4A" text-anchor="start">메모리</text>
+  <text x="486" y="72" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="20" font-weight="900" fill="#7C5CFF" text-anchor="end">68%</text>
+  <rect x="286" y="90" width="200" height="14" rx="7" fill="#EEF2F7"/>
+  <rect x="286" y="90" width="136" height="14" rx="7" fill="#7C5CFF"/>
+  <rect x="286" y="118" width="100" height="7" rx="3.5" fill="#EEF2F7"/>
+  <rect x="522" y="8" width="240" height="130" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="542" y="40" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1B2A4A" text-anchor="start">저장공간</text>
+  <text x="742" y="72" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="20" font-weight="900" fill="#F59F00" text-anchor="end">81%</text>
+  <rect x="542" y="90" width="200" height="14" rx="7" fill="#EEF2F7"/>
+  <rect x="542" y="90" width="162" height="14" rx="7" fill="#F59F00"/>
+  <rect x="542" y="118" width="100" height="7" rx="3.5" fill="#EEF2F7"/>
+</svg>
