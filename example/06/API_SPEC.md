@@ -350,8 +350,12 @@
     "running": true,
     "tools": [
       { "name": "search_docs", "description": "기획/설계 문서 검색" },
+      { "name": "index_docs", "description": "문서를 Qdrant 에 저장" },
       { "name": "read_doc", "description": "문서 전체 읽기" },
+      { "name": "create_doc", "description": "문서 새로 만들기" },
+      { "name": "update_doc", "description": "문서 수정" },
       { "name": "list_projects", "description": "프로젝트 목록" },
+      { "name": "create_project", "description": "프로젝트 만들기" },
       { "name": "list_tasks", "description": "프로젝트 Task 목록" },
       { "name": "get_new_tasks", "description": "새로 올라온 Task 읽기" },
       { "name": "create_task", "description": "Task 등록" },
@@ -433,14 +437,19 @@
 | MCP tool | 호출 API | 입력 |
 |---|---|---|
 | `list_projects` | GET `/projects` | - |
+| `create_project` | POST `/projects` | `name`, `description?`, `start_date?` |
 | `list_tasks` | GET `/projects/:id/tasks` | `project_id` |
 | `get_new_tasks` | GET `/tasks/new` | - |
-| `search_docs` | GET `/docs/search` | `query`, `project_id?` |
+| `search_docs` | Qdrant 하이브리드 검색 (`QDRANT_URL` 없으면 GET `/docs/search`) | `query`, `project_id?` |
+| `index_docs` | GET `/projects/:id/docs` → Qdrant 저장 | `project_id?` |
 | `read_doc` | GET `/projects/:id/docs` 에서 문서 1개 | `project_id`, `folder`, `name` |
+| `create_doc` | PUT `/projects/:id/docs` (없을 때만 · 있으면 오류) → Qdrant 설정 시 `index_docs` | `project_id`, `folder`, `name`, `content` |
+| `update_doc` | PUT `/projects/:id/docs` (있을 때만 · 전체 덮어쓰기) → Qdrant 설정 시 `index_docs` | `project_id`, `folder`, `name`, `content` |
 | `create_task` | POST `/tasks` (`createdBy` = `agent`, `isNew` = true) | `project_id`, `title`, `description?`, `duration_days?` |
 | `update_task` | PATCH `/tasks/:id` | `task_id`, `status?`, `progress?` |
 
-- 처음 5개(`search_docs` · `list_projects` · `get_new_tasks` · `create_task` · `update_task`) + 외부 Agent가 Task id · 문서 전문을 얻기 위한 `list_tasks` · `read_doc`
+- 처음 5개(`search_docs` · `list_projects` · `get_new_tasks` · `create_task` · `update_task`) + 외부 Agent가 Task id · 문서 전문을 얻기 위한 `list_tasks` · `read_doc` + Qdrant 저장용 `index_docs` + 프로젝트 · 문서 생성 / 수정용 `create_project` · `create_doc` · `update_doc` (총 11개)
+- MCP 토큰으로 만든 프로젝트는 참여자 · 접근 권한이 비어 있음 → 관리자만 보임 (권한 관리 화면에서 접근 권한 부여)
 - 외부 Agent의 `create_task` 는 승인 없이 바로 등록 (서비스 내 에이전트만 승인 카드 사용)
 
 ---

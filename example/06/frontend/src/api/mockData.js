@@ -178,8 +178,12 @@ POST /api/tasks
     running: true,
     tools: [
       { name: 'search_docs', description: '기획/설계 문서 검색' },
+      { name: 'index_docs', description: '문서를 Qdrant 에 저장' },
       { name: 'read_doc', description: '문서 전체 읽기' },
+      { name: 'create_doc', description: '문서 새로 만들기' },
+      { name: 'update_doc', description: '문서 수정' },
       { name: 'list_projects', description: '프로젝트 목록' },
+      { name: 'create_project', description: '프로젝트 만들기' },
       { name: 'list_tasks', description: '프로젝트 Task 목록' },
       { name: 'get_new_tasks', description: '새로 올라온 Task 읽기' },
       { name: 'create_task', description: 'Task 등록' },
