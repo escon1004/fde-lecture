@@ -1,0 +1,9 @@
+# FDE 특강 3강 Part 1 — FDE와 AX
+
+## 슬라이드
+- 웹에서 보기: https://escon1004.github.io/fde-lecture/slides/
+- 방향키(← →) 또는 스페이스로 넘기기 · `f` 전체화면 · URL 끝 `#번호`로 해당 장 바로 열기
+
+## 실습 (lecture/)
+- `lecture/01. llama-3.2-3b-kullm-finetuning.ipynb` — 실습 01: LLM 파인튜닝 맛보기
+- Colab에서 열고 **파일 → Drive에 사본 저장** 후 진행

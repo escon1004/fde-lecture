@@ -1,0 +1,1857 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE 특강 3강 Part 1 — FDE와 AX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:flex}
+ul.list{list-style:none} ul.list li{position:relative;padding-left:1.1em} ul.list li::before{content:"";position:absolute;left:.15em;top:.62em;width:.32em;height:.32em;border-radius:50%;background:#7CC8F5}
+table{border-collapse:collapse} .tb th,.tb td{text-align:left;padding:14px 20px;border-bottom:1px solid #2A548C}
+a{color:inherit}
+x-shape{display:inline-block;flex-shrink:0}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+x-shape[kind="arrow-down"]{clip-path:polygon(32% 0,68% 0,68% 58%,100% 58%,50% 100%,0 58%,32% 58%)}
+x-icon{display:inline-block;flex-shrink:0;background:currentColor}
+x-icon[name="Lock"]{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22/%3E%3C/svg%3E") center/contain no-repeat;}x-icon[name="Users"]{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22/%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22/%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22/%3E%3C/svg%3E") center/contain no-repeat;}x-icon[name="Wrench"]{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94l-3.76%203.76z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94l-3.76%203.76z%22/%3E%3C/svg%3E") center/contain no-repeat;}x-icon[name="Warning"]{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3%22/%3E%3Cpath%20d%3D%22M12%209v4%22/%3E%3Cpath%20d%3D%22M12%2017h.01%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3%22/%3E%3Cpath%20d%3D%22M12%209v4%22/%3E%3Cpath%20d%3D%22M12%2017h.01%22/%3E%3C/svg%3E") center/contain no-repeat;}
+#bar{position:fixed;right:16px;bottom:12px;font:14px 'JetBrains Mono',monospace;color:#A9C3DC;opacity:.6;user-select:none;z-index:9}
+#bar button{background:none;border:1px solid #2A548C;color:#A9C3DC;border-radius:6px;padding:4px 10px;margin-left:6px;cursor:pointer}
+:root{
+  --bg:#0A1A33;
+  --bg2:#0F2547;
+  --panel:#163261;
+  --line:#2A548C;
+  --sky:#7CC8F5;
+  --sky-deep:#4FA9E0;
+  --fg:#EEF5FB;
+  --soft:#A9C3DC;
+}
+body{font-family:'Noto Sans KR',Arial,sans-serif;}
+section{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',Arial,sans-serif;padding:128px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px;}
+.alt{background:var(--bg2);}
+.foot{padding:128px 128px 160px;}
+
+.head{display:flex;flex-direction:column;gap:16px;animation:rise .6s ease both;}
+.eyebrow{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:var(--sky);}
+.t{font-size:64px;font-weight:700;line-height:1.2;color:var(--fg);}
+.sub{font-size:32px;line-height:1.5;color:var(--soft);}
+.body{font-size:32px;line-height:1.55;color:var(--soft);}
+.hl{color:var(--sky);}
+.list{font-size:32px;line-height:1.55;color:var(--soft);display:flex;flex-direction:column;gap:12px;}
+.src{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--soft);opacity:.75;}
+
+.content{display:flex;flex-direction:column;gap:32px;animation:rise .6s .15s ease both;}
+.cards{display:flex;gap:32px;animation:rise .6s .2s ease both;}
+.card{flex:1;background:var(--panel);border-top:6px solid var(--sky);border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px;}
+.card .ct{font-size:40px;font-weight:700;line-height:1.3;color:var(--fg);}
+.card .cb{font-size:28px;line-height:1.5;color:var(--soft);}
+.card .ck{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:var(--sky);letter-spacing:2px;}
+
+.tb{width:100%;font-size:28px;color:var(--fg);animation:rise .6s .15s ease both;}
+.tb .hr{background:var(--panel);}
+.tb .hi{background:#123059;}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;animation:rise .6s .15s ease both;}
+.stat{background:var(--panel);border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:12px;}
+.stat .n{font-size:96px;font-weight:900;line-height:1.1;color:var(--sky);}
+.stat .l{font-size:28px;line-height:1.45;color:var(--fg);}
+.stat .s{font-size:24px;line-height:1.4;color:var(--soft);}
+
+/* 구간 표지 */
+.divider{background:var(--bg2);justify-content:center;gap:24px;}
+.divider .num{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:200px;font-weight:500;line-height:1;color:var(--sky);animation:rise .7s ease both;}
+.divider .dt{font-size:96px;font-weight:900;line-height:1.2;color:var(--fg);animation:rise .7s .15s ease both;}
+
+/* 질문 한 장 */
+.q{justify-content:center;gap:40px;}
+.q .qt{font-size:96px;font-weight:900;line-height:1.3;color:var(--fg);animation:rise .7s .1s ease both;}
+.q .qs{font-size:40px;line-height:1.5;color:var(--soft);animation:rise .7s .25s ease both;}
+.qbar{width:120px;height:8px;background:var(--sky);border-radius:4px;animation:grow .7s ease both;}
+
+/* 강조 한 장 (하늘색) */
+.accent{background:var(--sky);color:var(--bg);justify-content:center;gap:40px;}
+.accent .eyebrow{color:#0E3A66;}
+.accent .at{font-size:96px;font-weight:900;line-height:1.3;color:var(--bg);animation:rise .7s .1s ease both;}
+.accent .as{font-size:40px;line-height:1.5;color:#173A63;animation:rise .7s .25s ease both;}
+
+/* 표지 */
+.cover{justify-content:flex-end;gap:32px;}
+.cover .ct1{font-size:140px;font-weight:900;line-height:1.1;color:var(--fg);animation:rise .8s .1s ease both;}
+.cover .ct2{font-size:44px;line-height:1.4;color:var(--sky);animation:rise .8s .25s ease both;}
+.cover .glow{position:absolute;left:1180px;top:120px;width:620px;height:620px;}
+
+/* 흐름도 */
+.flow{display:flex;align-items:stretch;gap:16px;animation:rise .6s .2s ease both;}
+.fbox{flex:1;background:var(--panel);border-radius:12px;padding:28px 20px;display:flex;flex-direction:column;gap:8px;justify-content:center;}
+.fbox .fk{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:var(--sky);}
+.fbox .fv{font-size:28px;line-height:1.4;color:var(--fg);font-weight:700;}
+.farrow{width:40px;height:20px;align-self:center;}
+
+.vs{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:56px;font-weight:500;color:var(--sky);align-self:center;}
+.quote{border-left:8px solid var(--sky);padding:16px 0 16px 40px;font-size:48px;font-weight:700;line-height:1.4;color:var(--fg);animation:rise .6s .2s ease both;}
+
+@keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes grow{from{opacity:0;transform:scaleX(.2);}to{opacity:1;transform:scaleX(1);}}
+
+</style></head><body>
+<div id="stage">
+<section id="cover" class="cover">
+<svg class="glow" aria-label="" width="620" height="620" viewBox="0 0 620 620"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7CC8F5" stop-opacity=".35"/><stop offset="1" stop-color="#7CC8F5" stop-opacity="0"/></radialGradient></defs><circle cx="310" cy="310" r="310" fill="url(#g)"/><circle cx="310" cy="310" r="180" fill="none" stroke="#7CC8F5" stroke-opacity=".5" stroke-width="2"/><circle cx="310" cy="310" r="250" fill="none" stroke="#7CC8F5" stroke-opacity=".25" stroke-width="2"/><circle cx="310" cy="310" r="10" fill="#7CC8F5"/></svg>
+<p class="eyebrow">FDE 특강 · 3강 · PART 1</p>
+<h1 class="ct1">FDE와 AX</h1>
+<p class="ct2">Forward Deployed Engineer · AI Transformation</p>
+</section>
+<section id="agenda" class="alt" style="flex-direction:row;gap:120px;align-items:center">
+<div class="head" style="width:520px">
+<p class="eyebrow">AGENDA</p>
+<h2 class="t">3강 Part 1</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;border-top:2px solid #2A548C;animation:rise .6s .15s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">00</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">강사 소개</p></div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">01</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">FDE란 무엇인가?</p></div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">02</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">AI 시대의 FDE란</p></div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C"><p class="eyebrow" style="font-size:40px;width:80px">03</p><p style="font-size:48px;font-weight:700;color:#EEF5FB">한국형 FDE</p></div></div>
+</section>
+<section id="s0-intro" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · 강사 소개</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:80px;align-items:center">
+<div style="width:820px;flex-shrink:0;display:flex;flex-direction:column;gap:20px;animation:rise .6s ease both">
+<img src="assets/2a6e98e2037432762299a8b5fc1a2ad0.webp" alt="AWS TechCamp for Games, AI 로드쇼 in 판교에서 발표하는 강사" style="width:820px;height:461px;object-fit:cover;border-radius:16px;display:block">
+<p style="font-size:24px;color:#A9C3DC">AWS TechCamp for Games, AI 로드쇼 in 판교 발표</p>
+<h2 class="t" style="font-size:64px;font-weight:900;margin-top:8px">전준형</h2>
+<p style="font-size:34px;font-weight:700;color:#7CC8F5">12년 차 백엔드 개발자 + AI 엔지니어</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:48px;animation:rise .6s .2s ease both">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">2020 ~ 현재</p>
+<p style="font-size:48px;font-weight:900;color:#FFFFFF">조이시티 <span style="font-size:32px;font-weight:700;color:#A9C3DC">백엔드 + AI</span></p>
+<ul class="list" style="font-size:30px;gap:8px"><li>데이터엔지니어팀 → AI 서비스팀 → <b class="hl">FDE 팀</b></li><li>2023년부터 AI 본격 시작 · NLP · LLM · RAG</li></ul>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">2015 ~ 2019</p>
+<p style="font-size:48px;font-weight:900;color:#FFFFFF">컴투스 <span style="font-size:32px;font-weight:700;color:#A9C3DC">백엔드 개발자</span></p>
+<ul class="list" style="font-size:30px;gap:8px"><li>2018 CS 접수 챗봇 개발 (doc2vec + Dialogflow)</li><li>2017 강화학습(RL, DQN R&amp;D) 장기 AI 개발</li></ul>
+</div>
+</div>
+</div>
+</section>
+<section id="lecture-format" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · 강의 방식</p>
+<h2 class="t">강의 방식</h2>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:96px">
+<div style="flex:1;display:flex;flex-direction:column;gap:40px;animation:rise .6s .1s ease both">
+<div style="display:flex;align-items:baseline;gap:24px">
+<p style="font-family:'JetBrains Mono',monospace;font-size:140px;font-weight:500;line-height:1;color:#7CC8F5">8</p>
+<p style="font-size:52px;font-weight:900;color:#FFFFFF">시간</p>
+</div>
+<div style="display:flex;gap:8px">
+<div style="flex:1;background:#163261;border-radius:10px;padding:18px 0"><p style="font-size:28px;font-weight:700;color:#FFFFFF;text-align:center">강의 2h</p></div>
+<div style="flex:1;background:#7CC8F5;border-radius:10px;padding:18px 0"><p style="font-size:28px;font-weight:900;color:#0A1A33;text-align:center">실습 2h</p></div>
+<div style="flex:1;background:#163261;border-radius:10px;padding:18px 0"><p style="font-size:28px;font-weight:700;color:#FFFFFF;text-align:center">강의 2h</p></div>
+<div style="flex:1;background:#7CC8F5;border-radius:10px;padding:18px 0"><p style="font-size:28px;font-weight:900;color:#0A1A33;text-align:center">실습 2h</p></div>
+</div>
+<ul class="list" style="font-size:34px;gap:12px">
+<li>2시간 강의 + 2시간 실습</li>
+<li>강의는 빠르게 → <b class="hl">실습 시간 더 확보</b></li>
+<li><span style="color:#7cc8f5">중간중간 "이전 과정 프로젝트 최종발표" 등 설명</span></li>
+</ul>
+</div>
+<div style="width:680px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:14px">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5;margin-bottom:10px">실습 순서</p>
+<div style="width:320px;background:#7CC8F5;border-radius:14px;padding:24px 0;animation:rise .5s .9s ease both"><p style="font-size:40px;font-weight:900;color:#0A1A33;text-align:center">04 FDE</p></div>
+<div style="width:440px;background:#2E6BB0;border-radius:14px;padding:24px 0;animation:rise .5s .6s ease both"><p style="font-size:38px;font-weight:900;color:#FFFFFF;text-align:center">03 AX</p></div>
+<div style="width:560px;background:#1F4F8C;border-radius:14px;padding:24px 0;animation:rise .5s .3s ease both"><p style="font-size:38px;font-weight:900;color:#FFFFFF;text-align:center">02 Agent</p></div>
+<div style="width:680px;background:#163261;border:3px solid #7CC8F5;border-radius:14px;padding:24px 0;animation:rise .5s ease both"><p style="font-size:38px;font-weight:900;color:#FFFFFF;text-align:center">01 LLM</p></div>
+</div>
+</div>
+</section>
+<section id="s1" class="divider">
+<p class="num">01</p>
+<h1 class="dt">FDE란 무엇인가?</h1>
+</section>
+<section id="fde-name" class="foot">
+<div class="head">
+<p class="eyebrow">1-1 · FDE의 정의</p>
+<h2 class="t">FDE = <span class="hl">F</span>orward <span class="hl">D</span>eployed <span class="hl">E</span>ngineer</h2>
+</div>
+<div class="cards">
+<div class="card"><p class="ck">FORWARD DEPLOYED</p><h3 class="ct">전방 배치</h3><p class="cb">원래 군사 용어. 본사(후방)에서 제품을 만드는 엔지니어가 아니라, 고객 현장(전방)에 배치된 엔지니어</p></div>
+<div class="card"><p class="ck">가장 많이 인용되는 정의</p><h3 class="ct">둘 사이를 오가는 사람</h3><p class="cb">고객 팀에 들어가 함께 일하는 것과 코어 제품 엔지니어링 팀에서 일하는 것 사이를 오가는 소프트웨어 엔지니어</p></div>
+</div>
+<p class="src">출처: The Pragmatic Engineer, Gergely Orosz</p>
+</section>
+<section id="palantir-roles" class="foot">
+<div class="head">
+<p class="eyebrow">1-2 · 원형: PALANTIR</p>
+<h2 class="t">Dev · Delta · Echo</h2>
+<p class="sub">Palantir는 2016년경까지 Delta(FDE)가 일반 소프트웨어 엔지니어보다 많았다</p>
+</div>
+<div class="cards" style="align-items:stretch">
+<div class="card" style="gap:24px">
+<p class="ck">SOFTWARE ENGINEER</p>
+<h3 class="ct" style="font-size:72px;font-weight:900">Dev</h3>
+<p class="cb" style="color:#7CC8F5;font-weight:700">One capability,<br>many customers</p>
+<p class="cb">Foundry · Gotham 같은 플랫폼 자체를 만든다</p>
+<p class="cb" style="border-top:2px solid #2A548C;padding-top:20px">성공 기준 · 구성요소의 품질과 확장성</p>
+</div>
+<div class="card" style="gap:24px;background:#1D4580;border-top-color:#EEF5FB">
+<p class="ck">FDSE = FDE</p>
+<h3 class="ct" style="font-size:72px;font-weight:900">Delta</h3>
+<p class="cb" style="color:#7CC8F5;font-weight:700">One customer,<br>many capabilities</p>
+<p class="cb">한 고객에 플랫폼을 배치하고 기술적 성과를 낸다</p>
+<p class="cb" style="border-top:2px solid #3A6AA8;padding-top:20px">성공 기준 · 고객의 목표 달성</p>
+</div>
+<div class="card" style="gap:24px">
+<p class="ck">DEPLOYMENT STRATEGIST</p>
+<h3 class="ct" style="font-size:72px;font-weight:900">Echo</h3>
+<p class="cb" style="color:#7CC8F5;font-weight:700">어떤 문제를<br>풀지 고른다</p>
+<p class="cb">도메인 분석가. 고객 관계를 맡고 고객의 언어를 이해한다</p>
+<p class="cb" style="border-top:2px solid #2A548C;padding-top:20px">성공 기준 · 고객의 미션과 도입</p>
+</div>
+</div>
+<p class="src">출처: 위키독스 「주말완성 FDE」 02장, Palantir Blog</p>
+</section>
+<section id="palantir-jobs" class="alt foot">
+<div class="head">
+<p class="eyebrow">1-2 · 지금도 운영하나?</p>
+<h2 class="t">Palantir 채용 공고의 팀 이름</h2>
+</div>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+<div class="stat"><p class="n">94</p><p class="l">Dev</p><p class="s">Software Engineer, Backend / Full Stack / Front End</p></div>
+<div class="stat" style="border:4px solid #7CC8F5;background:#1D4580;box-shadow:0 0 40px rgba(124,200,245,.35)"><p class="n">53</p><p class="l">Delta</p><p class="s">Forward Deployed Software / Infrastructure / AI Engineer</p></div>
+<div class="stat"><p class="n">25</p><p class="l">Echo</p><p class="s">Deployment Strategist</p></div>
+</div>
+<ul class="list">
+<li>전체 공고 302건 중 Dev · Delta · Echo가 172건</li>
+<li><b class="hl">서울 근무 공고도 있다:</b> Delta(FDSE, 신입, 인턴), Echo(Deployment Strategist)</li>
+</ul>
+<p class="src">jobs.lever.co/palantir · 2026-12-05 확인, 공고 수는 수시로 바뀜</p>
+</section>
+<section id="delta-posting" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-2 · DELTA 채용 공고 (서울)</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/b1557a13a68b2cad9308af3491379617.png" alt="Palantir 서울 Forward Deployed Software Engineer 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#F4F4F4;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div class="head">
+<h2 class="t" style="font-size:56px">Forward Deployed Software Engineer</h2>
+</div>
+<div class="content" style="gap:12px">
+<h3 style="font-size:32px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:28px;gap:6px">
+<li>동료 엔지니어와 아키텍처 · 설계 결정</li>
+<li>대규모 데이터를 다루고, AI로 핵심 업무를 가속 · 고도화</li>
+<li>고객 요구에 맞춘 커스텀 애플리케이션 개발</li>
+<li>기술 팀부터 임원까지 고객 이해관계자와 직접 소통</li>
+<li>팀 전략을 세우고, 아이디어부터 배포까지 프로젝트 주도</li>
+</ul>
+</div>
+<div class="content" style="gap:12px">
+<h3 style="font-size:32px;font-weight:700;color:#7CC8F5">요구사항</h3>
+<ul class="list" style="font-size:28px;gap:6px">
+<li>한국어 · 영어 유창 (필수)</li>
+<li>컴퓨터공학 · 수학 · SW공학 · 물리 · 데이터과학 등 엔지니어링 배경</li>
+<li>고객사 출장 (25~50% 선호)</li>
+<li><b class="hl">기술:</b> 데이터 구조, 스토리지 시스템, 클라우드 인프라, 프론트엔드 프레임워크 (특정 언어 · 프레임워크는 명시 없음)</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">jobs.lever.co/palantir · 2026-12-05 확인</p>
+</div>
+</div>
+</section>
+<section id="echo-delta" class="alt">
+<div class="head">
+<p class="eyebrow">1-2 · ECHO</p>
+<h2 class="t">Echo: Delta의 짝</h2>
+</div>
+<div class="cards">
+<div class="card"><p class="ck">ECHO만</p><p class="cb">관계는 쌓이지만 아무것도 출시되지 않는다</p></div>
+<div class="card"><p class="ck">DELTA만</p><p class="cb">멋지지만 아무도 필요로 하지 않는 소프트웨어가 나온다</p></div>
+<div class="card" style="background:#1D4580"><p class="ck">ECHO + DELTA</p><h3 class="ct">필요한 것을 빠르게</h3></div>
+</div>
+<ul class="list">
+<li>Echo는 풀 문제를 고르고, Delta는 빠르게 프로토타입을 만든다</li>
+<li>배달 단위는 영웅 한 명이 아니라 <b class="hl">팀(pod)</b></li>
+</ul>
+</section>
+<section id="views-ai" class="foot">
+<div class="head">
+<p class="eyebrow">1-3 · FDE · AX 엔지니어 · AI 에이전트 엔지니어 채용 공고</p>
+<h2 class="t">국내 기업들은 FDE를 어떻게 정의하나?</h2>
+</div>
+<table class="tb" style="font-size:24px">
+<tr class="hr"><th style="width:26%">회사</th><th style="width:56%">공고</th><th style="width:18%">유형</th></tr>
+<tr><td>크래프톤</td><td>Sr. AI Transformation Specialist</td><td>AX (FDE형)</td></tr>
+<tr><td>크래프톤</td><td>AX Platform Engineer</td><td>AX</td></tr>
+<tr><td>SK inc.(AX)</td><td>AI Agent 엔지니어 / AI Agent 개발자</td><td>Agent</td></tr>
+<tr><td>현대오토에버</td><td>AI Engineer - AI Agent 엔지니어</td><td>Agent</td></tr>
+<tr><td>SK bioscience</td><td>AX Engineering (AI Application 개발)</td><td>AX</td></tr>
+<tr><td>한화생명</td><td>AX지원팀 AI 엔지니어(모델링)</td><td>AX</td></tr>
+<tr><td>카카오페이증권</td><td>워크플랫폼 AI 엔지니어</td><td>Agent</td></tr>
+<tr><td>한화시스템 · 한화에어로스페이스</td><td>AI Agent PM / AI Assistant 개발</td><td>Agent</td></tr>
+<tr><td>삼일PwC</td><td>AX Node Backend Engineer / 제조 AX · DX 전문가</td><td>Agent · AX</td></tr>
+<tr><td>메가존클라우드</td><td>Agentic Engineer / AI Transformation Consultant</td><td>Agent · AX</td></tr>
+<tr><td>AWS Korea</td><td>Forward Deployed Engineer</td><td>FDE</td></tr></table>
+<p class="src">2026-12-05 확인 · 마감된 공고 포함 (각 장에 표시)</p>
+</section>
+<section id="kr-krafton-ats" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 크래프톤 · AX (FDE형)</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/4a08e91f20378e2375cd5a98c7aa4cac.png" alt="크래프톤 Sr. AI Transformation Specialist 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">[AI Transformation Dept.] Sr. AI Transformation Specialist</h2>
+<p class="sub" style="font-size:28px">“현장의 가장 깊숙한 곳에 투입되어, AI로 비즈니스 병목을 파괴하는 스페셜리스트”</p>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>현업(제작 · 퍼블리싱 · 백오피스)에 직접 투입, Pain Point 발굴</li>
+<li>비개발 직군 요구사항을 AI 기반 아키텍처로 설계 · 구현</li>
+<li>AI 도입 효과(비용 · 시간) ROI 분석, 전사 스케일업 기획</li>
+<li>며칠~몇 주 안에 AI 에이전트 · 자동화 앱 프로토타이핑</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>관련 경력 7년 이상, 개발팀 · TF 리딩 경험</li>
+<li>풀스택 이해, 요구사항부터 프로토타입 런칭까지 독자 수행</li>
+<li>우대: 0→1 / CTO 경험, <b class="hl">LLM · RAG · AI Agent</b> 적용 경험</li>
+<li>특정 언어 · 프레임워크는 명시 없음</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">job-boards.greenhouse.io/krafton · 상시 (2026-12-05 확인)</p>
+</div>
+</div>
+</section>
+<section id="kr-krafton-plat" class="alt" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 크래프톤 · AX</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/ee61ad629dd5db8b58e921f967779cf8.png" alt="크래프톤 AX Platform Engineer 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">[AI Transformation Dept.] AX Platform Engineer</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>대규모 AI 트래픽용 LLM Gateway · AI Platform 설계 · 개발</li>
+<li>사내 데이터 · API · 업무 시스템과 AI Agent 연결</li>
+<li>인증 · 라우팅 · Rate Limit · 캐싱 · Observability 공통 기능</li>
+<li>Agent 개발용 SDK · Runtime · 배포 파이프라인 · Sandbox</li>
+<li>Autonomous Software Engineering 환경 설계 · 개발</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>Backend · Platform · 분산 시스템 프로덕션 경험</li>
+<li>Logs · Metrics · Traces 기반 디버깅</li>
+<li>우대: API Gateway · Service Mesh · <b class="hl">Kubernetes</b></li>
+<li>우대: <b class="hl">Claude Code · Codex, MCP · Agent SDK</b>, OpenTelemetry</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">job-boards.greenhouse.io/krafton · 상시 (2026-12-05 확인)</p>
+</div>
+</div>
+</section>
+<section id="kr-skax-eng" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · SK inc.(AX) · AGENT</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/3171e2a4e0f1af76c3feeeeae0965a37.jpg" alt="SK inc.(AX) AI Agent 엔지니어 채용 공고 화면 (원티드)" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">AI Agent 엔지니어</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>LLM Agent 기반 응용 시스템 설계 · 개발</li>
+<li>Agent 품질 · 보안 평가 체계 구축 · 운영</li>
+<li>운영 환경 로깅 · 트레이싱 · 평가 환경 구축</li>
+<li>Agent 신기술 검증, 적용 기준 수립</li>
+<li><b class="hl">고객사 과제 요건 정의부터 구축 · 시연까지 직접 참여</b></li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>API 기반 비동기 시스템 설계 · 운영 경험</li>
+<li><b class="hl">Tool calling · RAG</b> 포함 LLM 시스템 구현 경험</li>
+<li>Agent 품질 평가 · 디버깅 경험</li>
+<li>Git 협업, 컨테이너 환경 이해, 경력 3년 이상</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">wanted.co.kr · 상시채용 (2026-12-05 확인)</p>
+</div>
+</div>
+</section>
+<section id="kr-skax-dev" class="alt" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · SK inc.(AX) · AGENT</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/611eade9abd5e03e412d998143d491b6.jpg" alt="SK inc.(AX) AI Agent 개발자 채용 공고 화면 (원티드)" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">AI Agent 개발자</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>Agent 구조 설계: 역할, 작업 흐름, 도구 · 데이터 접근 범위</li>
+<li>프롬프트 · tool calling · 상태 관리 · API 연동 구현</li>
+<li><b class="hl">MCP</b>로 M365 · Google · 사내 시스템 연동</li>
+<li>RAG 파이프라인: 파싱 · 청킹 · 임베딩 · 권한 기반 검색</li>
+<li>품질 측정, 회귀 점검, 관측성 · 장애 분석</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>SW 개발 또는 데이터 엔지니어링 경력 5년 이상</li>
+<li><b class="hl">Python</b> 기반 서비스 · API · 데이터 파이프라인 구축</li>
+<li>외부 시스템 · API 연동, 설계부터 운영까지 주도</li>
+<li>LLM · RAG · Agent 동작 원리 이해</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">wanted.co.kr · 상시채용 (2026-12-05 확인)</p>
+</div>
+</div>
+</section>
+<section id="kr-hae" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 현대오토에버 · AGENT</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/a381a1ecd38849096db088f2c7d7d80a.png" alt="현대오토에버 AI Agent 엔지니어 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">[Tech] AI Engineer - AI Agent 엔지니어</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>AI Agent · Agentic AI 아키텍처 설계, Orchestration 구현</li>
+<li><b class="hl">MCP</b> 기반 채널 연동 아키텍처 설계 · 구축</li>
+<li>AI API · 마이크로서비스 개발, 성능 튜닝</li>
+<li>AI Agent 기반 자동화 · 효율화 솔루션 구축</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>Agent 아키텍처 설계 · Orchestration 역량</li>
+<li>Agentic AI 라이브러리 · 플랫폼 경험, MLOps 연동</li>
+<li>우대: <b class="hl">A2A · MCP</b> 기반 Agent 개발, 지식그래프 · 온톨로지</li>
+<li>우대: 클라우드 AI/ML 서비스 배포 · 운영</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">career.hyundai-autoever.com · 정규직 · 경력 5년+ · 마감 2026-12-28</p>
+</div>
+</div>
+</section>
+<section id="kr-skbio" class="alt" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · SK bioscience · AX</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/ba97fdb0309c8be8c290ec1f3f1d0a45.jpg" alt="SK bioscience AX Engineering 채용 공고 화면 (원티드, 마감)" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">AX Engineering (AI Application 개발)</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>전사 업무 프로세스 자동화 · 지능화 과제 발굴 · 추진</li>
+<li>현업 요구 분석, AX 기반 개선안 수립</li>
+<li>LLM App · RAG · <b class="hl">MCP · Multi-Agent</b> 워크플로 개발</li>
+<li>AI 서비스 구축 · 배포 · 운영, CI/CD 기반 아키텍처</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>SW 또는 AI 서비스 개발 경력 7년 이상</li>
+<li><b class="hl">Java · Python</b> 기반 BE · FE 애플리케이션 개발</li>
+<li>LLM · RAG · Agentic AI 이해 · 활용</li>
+<li>비개발 직군과 소통</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">wanted.co.kr · 마감된 공고 (2026-12-05 확인)</p>
+</div>
+</div>
+</section>
+<section id="kr-hwlife" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 한화생명 · AX</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/350ee77e39313e24a8e8c8e7ff0c71ba.jpg" alt="한화생명 AX지원팀 AI 엔지니어 채용 공고 화면 (원티드, 마감)" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">AX지원팀 AI 엔지니어(모델링)</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>LLM · sLLM 비교 검증, 모델 선정 (정확도 · 속도 · 비용)</li>
+<li>LLM · RAG · AI Agent 서비스와 PoC 개발</li>
+<li><b class="hl">Multi-Agent · Orchestration</b> 멀티턴 파이프라인 설계</li>
+<li>가드레일 · 개인정보 · 환각 대응</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>멀티에이전트 구축: 역할 분리 · 라우팅 · 툴 연동</li>
+<li>RAG: 청킹 · 임베딩 · Vector DB · 하이브리드 검색</li>
+<li>Structured Output · Function Calling 스키마 설계</li>
+<li><b class="hl">생성형 AI 평가지표 · 데이터셋 구축</b></li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">wanted.co.kr · 마감된 공고 · 특정 언어 명시 없음</p>
+</div>
+</div>
+</section>
+<section id="kr-kps" class="alt" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 카카오페이증권 · AGENT</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/0a717659dc036c4bc640c9062e47ef3b.jpg" alt="카카오페이증권 워크플랫폼 AI 엔지니어 채용 공고 화면 (리멤버)" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">워크플랫폼 AI 엔지니어</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>사내 AI Agent 역할 정의, <b class="hl">멀티에이전트 · 서브에이전트</b> 설계</li>
+<li>비즈니스 문제를 AI 문제로 정의</li>
+<li>AI 서비스 아키텍처 · API · 데이터 파이프라인 설계</li>
+<li>도구 · 메모리 쓰는 Agent, RAG · tool calling 개선</li>
+<li>평가셋 · 지표 설계</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li><b class="hl">Kubernetes · AWS · GCP</b>, E2E AI 아키텍처</li>
+<li><b class="hl">LangChain · LlamaIndex</b>로 Agent 구축</li>
+<li>권한 · 감사 · 보안, Human-in-the-loop 설계</li>
+<li>우대: 금융 도메인, Cursor · Claude 등 AI 코딩툴</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">career.rememberapp.co.kr · 2026-12-05 확인</p>
+</div>
+</div>
+</section>
+<section id="kr-hwsys" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 한화시스템 · AGENT</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/1cf38081c2bf483dd241df7ccc4da4b2.jpg" alt="한화시스템 AI Agent Project Manager 채용 공고 화면 (리멤버, 마감)" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">[ICT] AI Agent Project Manager</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li><b class="hl">sLLM</b> 기반 Planning · Memory · Tool Use 도메인 Agent</li>
+<li>DB · ERP · 파일시스템 연동 Tool(API) 개발</li>
+<li>Ontology · Knowledge Graph 연계 Tool 개발</li>
+<li>현업 프로세스 기반 Agent 자동화 워크플로 설계</li>
+<li>Agent 실행 범위 · 보안 · 권한 정책 설계</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li><b class="hl">PyTorch · HF Transformers, LangChain</b> · Function Calling</li>
+<li>REST API, ERP · MES · Legacy 연동</li>
+<li>SQL / NoSQL, Vector DB</li>
+<li>우대: 제조 · 중공업, <b class="hl">폐쇄망 · On-prem</b>, Kubeflow · MLflow</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">career.rememberapp.co.kr · 마감된 공고</p>
+</div>
+</div>
+</section>
+<section id="kr-hwaero" class="alt" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 한화에어로스페이스 · AGENT</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/0c22235dd74f25b83d581d98677fb43d.jpg" alt="한화에어로스페이스 AI Assistant 개발 채용 공고 화면 (리멤버, 마감)" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">제어솔루션개발 · AI Assistant 개발</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>선박 운항 · 제어 자문 AI 어시스턴트 개발</li>
+<li>엔지니어링 문서 구조화, RAG 검색 파이프라인</li>
+<li>선박 자동화 시스템 연동 <b class="hl">MCP 서버</b>, LLM tool-use</li>
+<li>Agentic 워크플로, <b class="hl">로컬 sLLM</b> 서빙 최적화</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>풀스택(대화형 UI · 백엔드), REST · WebSocket · SSE</li>
+<li><b class="hl">Python, LangChain · LlamaIndex</b>, Docling</li>
+<li>Vector DB: PGvector · LanceDB</li>
+<li>우대: MCP 서버 · Agent, <b class="hl">Ollama · LM Studio</b></li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">career.rememberapp.co.kr · 마감된 공고</p>
+</div>
+</div>
+</section>
+<section id="kr-pwc-node" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 삼일PwC · AGENT</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/34f372f2bb2dbaf2f58185e229b920e9.png" alt="삼일PwC AX Node Backend Engineer 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">AX Node Backend Engineer (AI-Native Application &amp; Platform)</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>Python(FastAPI) · TypeScript(NestJS) 백엔드 · API 개발</li>
+<li><b class="hl">Agent Runtime</b>, Tool 호출 · <b class="hl">MCP 서버</b> · 상태 관리</li>
+<li>장기 실행 워크플로, Human-in-the-loop, 오류 복구</li>
+<li>RAG · 벡터 검색, <b class="hl">LLM Eval</b> · 비용 · 가드레일 · 감사 로그</li>
+<li>ERP · 그룹웨어 연동, Docker · CI/CD 클라우드 운영</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>Python · TypeScript · Java, REST API, SQL, Git · Docker</li>
+<li><b class="hl">AI Coding Agent(Claude Code · Codex · Cursor) 실무 활용 (필수)</b></li>
+<li>AI가 만든 코드를 직접 검토 · 테스트 · 개선</li>
+<li>우대: MCP · RAG, Temporal · Celery, Kubernetes · IaC</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">pwc.com/kr · 2026-12-04 마감</p>
+</div>
+</div>
+</section>
+<section id="kr-pwc-mfg" class="alt" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 삼일PwC · AX</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/a74366012920990785491b9c9febaf1a.png" alt="삼일PwC 제조/공정 AX, DX 전문가 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">제조/공정 AX, DX 전문가</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>제조 공정 진단, DX/AX 전략 · 로드맵 수립</li>
+<li>제조 혁신 과제 발굴 (수율 향상 · 불량 저감 · 설비 효율화)</li>
+<li>스마트팩토리 요구사항 정의 · PMO (MES · 설비 데이터)</li>
+<li>제조 AI 기획 · PoC (이상 탐지 · 예지보전 · <b class="hl">AI Agent</b>)</li>
+<li>ROI · KPI 분석, 현장 적용 · 확산, 변화관리</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>제조 DX · 스마트팩토리 · AX 프로젝트 경력 3년 이상</li>
+<li>PM/PMO 경험, ROI 기반 성과 평가</li>
+<li>우대: ERP · MES · SCADA · QMS, ML/DL 제조 지능화</li>
+<li>특정 언어 · LLM 도구는 명시 없음</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">pwc.com/kr · 채용 시 마감 (2026-12-05 확인)</p>
+</div>
+</div>
+</section>
+<section id="kr-mz-agentic" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 메가존클라우드 · AGENT</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/3f38d8cec236357d6f61728f046cb422.png" alt="메가존클라우드 Agentic Engineer 신입 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">Agentic Engineer (신입)</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>노코드 · 로우코드 빌더부터 <b class="hl">ADK</b>까지 맞춤형 AI 에이전트 개발</li>
+<li><b class="hl">A2A</b> 기반 멀티 에이전트 오케스트레이션</li>
+<li>RAG 파이프라인, 사내 문서 · 클라우드 저장소 그라운딩</li>
+<li><b class="hl">MCP</b> 기반 외부 도구 · API 연동, Function Calling</li>
+<li>고객 워크숍 · 해커톤 지원, PoC 프로토타입 신속 구현</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li><b class="hl">Python</b>, REST API · Webhook 연동</li>
+<li>LLM API 기반 챗봇 · RAG · Function Calling 앱 개발</li>
+<li>AWS · Azure · GCP 중 하나 이상</li>
+<li>우대: Vertex AI Agent Builder, <b class="hl">LangChain · LlamaIndex</b></li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">career.megazone.com · 상시 모집 (2026-12-05 확인)</p>
+</div>
+</div>
+</section>
+<section id="kr-mz-atc" class="alt" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · 메가존클라우드 · AX</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/10a081ca555bf42e139ad483b84625b6.png" alt="메가존클라우드 AI Transformation Consultant 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">AI Transformation Consultant</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li><b class="hl">M365 Copilot · AI Agent</b> 기반 AI Transformation 프로젝트</li>
+<li>AI Adoption · Change Management 전략 수립 · 실행</li>
+<li>사용자 교육, AI Champion Program 운영</li>
+<li>고객사 업무 혁신 과제 발굴, AX 컨설팅</li>
+<li>AI 도입 성과 · KPI 관리, 경영진 대상 확산 전략</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>컨설팅 · 교육 · Change Management, 이해관계자 관리</li>
+<li>발표 · Workshop 운영, Executive 보고</li>
+<li>우대: AI · SaaS · Cloud 도입 · 확산 경험</li>
+<li>개발 스택 명시 없음 (Microsoft 365 · Copilot만 언급)</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">career.megazone.com · 경력 3~15년 · 채용 시 마감</p>
+</div>
+</div>
+</section>
+<section id="kr-aws-fde" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-3 · AWS KOREA (서울) · FDE</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<img src="assets/167969f27fde60ae0140d676ae08b7d8.png" alt="AWS Korea Forward Deployed Engineer 채용 공고 화면" style="width:528px;height:760px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="head">
+<h2 class="t" style="font-size:44px">Forward Deployed Engineer, AWS Forward Deployed Engineering</h2>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">주요 업무</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li><b class="hl">전략 고객사 엔지니어링 팀에 직접 상주</b>, AI 프로덕션 시스템 구축</li>
+<li>고객 업무 · 아키텍처를 기술 설계로 전환 (출장 30~50%)</li>
+<li>에이전틱 워크플로 · 검색 파이프라인 · API 오케스트레이션</li>
+<li>운영 책임: 모니터링 · <b class="hl">Eval</b> · 가드레일 · CI/CD</li>
+<li>재사용 패턴 · 가속기를 정리해 AWS 서비스로 피드백</li>
+</ul>
+</div>
+<div class="content" style="gap:10px">
+<h3 style="font-size:30px;font-weight:700;color:#7CC8F5">자격요건 · 기술</h3>
+<ul class="list" style="font-size:26px;gap:4px">
+<li>SW 개발 3년+, Agile · 스타트업 환경 2년+</li>
+<li>에이전틱 · 스펙 기반 개발, AI 에이전트 개발 경험</li>
+<li>Eval 프레임워크 · 에이전트 툴링 · RAG · 프롬프트</li>
+<li>우대: <b class="hl">React · TypeScript · Python · Go</b>, AWS 서비스</li>
+</ul>
+</div>
+<p style="font-size:24px;color:#A9C3DC;opacity:.75">amazon.jobs · 2026-10-23 게시 · 영문 공고 번역</p>
+</div>
+</div>
+</section>
+<section id="q-si" class="q" style="justify-content:flex-start">
+<div class="head">
+<p class="eyebrow">1-4</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<div class="qbar"></div>
+<h1 class="qt">FDE는 SI인가?</h1>
+<p class="qs">AI 시대의 FDE</p>
+</div>
+</section>
+<section id="si-what" class="alt" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-4 · SI = SYSTEM INTEGRATION</p>
+<h2 class="t">전통적인 SI는 무엇인가?</h2>
+</div>
+<div style="display:flex;align-items:stretch;gap:20px;animation:rise .6s .15s ease both">
+<div style="flex:1;background:#163261;border-radius:16px;padding:40px 40px 36px;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">01</p>
+<p style="font-size:44px;font-weight:900;color:#EEF5FB;line-height:1.25">요구사항 접수</p>
+<p style="font-size:28px;color:#A9C3DC;line-height:1.45">고객이 정한 제안요청서대로</p>
+</div>
+<x-shape kind="arrow-right" style="width:56px;height:32px;align-self:center;background:#7CC8F5"></x-shape>
+<div style="flex:1;background:#163261;border-radius:16px;padding:40px 40px 36px;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">02</p>
+<p style="font-size:44px;font-weight:900;color:#EEF5FB;line-height:1.25">시스템 구축</p>
+<p style="font-size:28px;color:#A9C3DC;line-height:1.45">설계 · 개발 · 통합</p>
+</div>
+<x-shape kind="arrow-right" style="width:56px;height:32px;align-self:center;background:#7CC8F5"></x-shape>
+<div style="flex:1;background:#1D4580;border:3px solid #7CC8F5;border-radius:16px;padding:40px 40px 36px;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">03</p>
+<p style="font-size:44px;font-weight:900;color:#EEF5FB;line-height:1.25">납품 후 철수</p>
+<p style="font-size:28px;color:#A9C3DC;line-height:1.45">검수가 끝나면 프로젝트 종료</p>
+</div>
+</div>
+<div style="display:flex;gap:24px;animation:rise .6s .3s ease both">
+<div style="flex:1;display:flex;align-items:center;gap:24px;border-top:2px solid #2A548C;padding-top:28px">
+<x-icon name="Wrench" style="width:48px;height:48px;color:#7CC8F5"></x-icon>
+<p style="font-size:32px;color:#EEF5FB;line-height:1.4">고객사마다 <b style="color:#7CC8F5">새로</b> 구축</p>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:24px;border-top:2px solid #2A548C;padding-top:28px">
+<x-icon name="Lock" style="width:48px;height:48px;color:#7CC8F5"></x-icon>
+<p style="font-size:32px;color:#EEF5FB;line-height:1.4">범위는 <b style="color:#7CC8F5">계약서</b>만큼</p>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:24px;border-top:2px solid #2A548C;padding-top:28px">
+<x-icon name="Users" style="width:48px;height:48px;color:#7CC8F5"></x-icon>
+<p style="font-size:32px;color:#EEF5FB;line-height:1.4">매출은 <b style="color:#7CC8F5">투입 인력 × 기간</b></p>
+</div>
+</div>
+<h3 style="margin-top:auto;font-size:72px;font-weight:900;line-height:1.2;color:#FFFFFF;animation:rise .7s .5s ease both">중심을 잃은 FDE는 SI가 되기 쉽다</h3>
+</section>
+<section id="ai-era-center" style="gap:32px">
+<div class="head">
+<p class="eyebrow">1-4 · AI 시대의 FDE</p>
+<h2 class="t" style="font-size:88px;font-weight:900">그 중심은 <span style="color:#7CC8F5">AI 전환</span></h2>
+<p style="font-size:36px;line-height:1.4;color:#A9C3DC">단순히 시스템을 구축하는 것이 아니라, <b style="color:#FFFFFF">AI Agent 중심의 업무 프로세스 개편</b></p>
+</div>
+<div style="display:flex;gap:56px;align-items:center">
+<div style="position:relative;width:1100px;height:580px;animation:rise .7s .3s ease both">
+<svg aria-label="FDE의 영역 안에 AI Agent, AX, LLM 세 원이 겹친 다이어그램" width="1100" height="580" viewBox="0 0 1100 580" style="position:absolute;left:0;top:0;width:1100px;height:580px">
+<rect x="2" y="2" width="1096" height="576" rx="44" fill="#102B52" stroke="#7CC8F5" stroke-width="3" stroke-dasharray="16 12"/>
+<circle cx="445" cy="225" r="170" fill="#7CC8F5" fill-opacity="0.26" stroke="#7CC8F5" stroke-width="3"/>
+<circle cx="655" cy="225" r="170" fill="#4FA9E0" fill-opacity="0.26" stroke="#7CC8F5" stroke-width="3"/>
+<circle cx="550" cy="400" r="170" fill="#A9DBFF" fill-opacity="0.20" stroke="#7CC8F5" stroke-width="3"/>
+</svg>
+<p style="position:absolute;left:44px;top:32px;width:300px;font-size:40px;font-weight:900;color:#7CC8F5">FDE의 영역</p>
+<p style="position:absolute;left:258px;top:160px;width:240px;text-align:center;font-size:40px;font-weight:700;color:#EEF5FB">AI Agent</p>
+<p style="position:absolute;left:602px;top:160px;width:240px;text-align:center;font-size:40px;font-weight:700;color:#EEF5FB">AX</p>
+<p style="position:absolute;left:430px;top:460px;width:240px;text-align:center;font-size:40px;font-weight:700;color:#EEF5FB">LLM</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:36px;animation:rise .7s .45s ease both">
+<div style="border-left:6px solid #7CC8F5;padding-left:28px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:36px;font-weight:900;color:#FFFFFF">LLM</p>
+<p style="font-size:26px;line-height:1.5;color:#A9C3DC">대규모 언어 모델. 방대한 텍스트로 학습해 언어를 이해하고 생성하는 AI</p>
+</div>
+<div style="border-left:6px solid #7CC8F5;padding-left:28px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:36px;font-weight:900;color:#FFFFFF">AI Agent</p>
+<p style="font-size:26px;line-height:1.5;color:#A9C3DC">목표를 받으면 LLM이 스스로 계획하고 도구를 써서 일을 수행하는 시스템</p>
+</div>
+<div style="border-left:6px solid #7CC8F5;padding-left:28px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:36px;font-weight:900;color:#FFFFFF">AX</p>
+<p style="font-size:26px;line-height:1.5;color:#A9C3DC">AI 전환(AI Transformation). AI를 중심으로 업무 방식과 프로세스를 바꾸는 것</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ai-era-stack" class="alt" style="gap:40px">
+<div class="head">
+<p class="eyebrow">1-4</p>
+<h2 class="t" style="font-size:80px;font-weight:900">AI 시대의 FDE</h2>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:72px">
+<div style="width:900px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<div style="width:420px;background:#7CC8F5;border-radius:14px;padding:30px 0;animation:rise .5s .9s ease both"><p style="font-size:44px;font-weight:900;color:#0A1A33;text-align:center">FDE</p></div>
+<div style="width:580px;background:#2E6BB0;border-radius:14px;padding:30px 0;animation:rise .5s .6s ease both"><p style="font-size:40px;font-weight:900;color:#FFFFFF;text-align:center">AX 엔지니어</p></div>
+<div style="width:740px;background:#1F4F8C;border-radius:14px;padding:30px 0;animation:rise .5s .3s ease both"><p style="font-size:40px;font-weight:900;color:#FFFFFF;text-align:center">AI Agent Engineer</p></div>
+<div style="width:900px;background:#163261;border:3px solid #7CC8F5;border-radius:14px;padding:30px 0;animation:rise .5s ease both"><p style="font-size:40px;font-weight:900;color:#FFFFFF;text-align:center">LLM Engineer</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:40px;animation:rise .6s 1.1s ease both">
+<p style="font-size:34px;line-height:1.45;color:#A9C3DC"><b style="color:#7CC8F5">FDE</b> 이전에<br><b style="color:#FFFFFF">AX 엔지니어</b>여야 하고</p>
+<p style="font-size:34px;line-height:1.45;color:#A9C3DC"><b style="color:#7CC8F5">AX 엔지니어</b> 이전에<br><b style="color:#FFFFFF">AI Agent Engineer</b>여야 하며</p>
+<p style="font-size:34px;line-height:1.45;color:#A9C3DC"><b style="color:#7CC8F5">AI Agent Engineer</b> 이전에<br><b style="color:#FFFFFF">LLM Engineer</b>여야 한다</p>
+</div>
+</div>
+</section>
+<section id="s2" class="divider">
+<p class="num">02</p>
+<h1 class="dt">AI 시대의 FDE란?</h1>
+</section>
+<section id="q-ax-fde" style="gap:40px">
+<div class="head">
+<p class="eyebrow">2-1</p>
+<h2 class="t" style="font-size:72px;font-weight:900">AX를 모르는데 FDE 업무가 가능한가?</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C">
+<div style="display:flex;align-items:center;gap:56px;padding:40px 0;border-bottom:2px solid #2A548C;animation:rise .5s .15s ease both">
+<p style="width:140px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:96px;font-weight:500;line-height:1;color:#7CC8F5">01</p>
+<p style="width:720px;font-size:48px;font-weight:900;color:#FFFFFF">AX(AI 전환)의 정의</p>
+<p style="flex:1;font-size:30px;line-height:1.5;color:#A9C3DC">AI가 판단하고 실행하도록 업무 프로세스를 다시 설계하는 것</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:40px 0;border-bottom:2px solid #2A548C;animation:rise .5s .3s ease both">
+<p style="width:140px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:96px;font-weight:500;line-height:1;color:#7CC8F5">02</p>
+<p style="width:720px;font-size:48px;font-weight:900;color:#FFFFFF">에이전틱 워크플로란?</p>
+<p style="flex:1;font-size:30px;line-height:1.5;color:#A9C3DC">AI가 목표를 보고 다음 단계를 스스로 정하며 일을 끝까지 수행하는 흐름</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:40px 0;border-bottom:2px solid #2A548C;animation:rise .5s .45s ease both">
+<p style="width:140px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:96px;font-weight:500;line-height:1;color:#7CC8F5">03</p>
+<p style="width:720px;font-size:48px;font-weight:900;color:#FFFFFF">멀티 에이전트 오케스트레이션이 필요한 이유는?</p>
+<p style="flex:1;font-size:30px;line-height:1.5;color:#A9C3DC">에이전트 하나로는 한계. 역할을 나눠 전문화 · 병렬 처리 · 재사용</p>
+</div>
+</div>
+</section>
+<section id="ax-def" class="alt" style="gap:40px">
+<div class="head">
+<p class="eyebrow">2-1 · 01 AX = AI TRANSFORMATION</p>
+<h2 class="t">AX(AI 전환)의 정의</h2>
+<p style="font-size:36px;line-height:1.45;color:#FFFFFF;font-weight:700">AI가 업무를 <span style="color:#7CC8F5">판단하고 실행</span>하도록, 업무 방식과 프로세스 자체를 다시 설계하는 것</p>
+</div>
+<div style="flex:1;display:flex;align-items:stretch;gap:32px;animation:rise .6s .2s ease both">
+<div style="flex:1;background:#132A50;border-radius:16px;padding:48px;display:flex;flex-direction:column;gap:20px">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#8FA8C4;letter-spacing:3px">DX · 디지털 전환</p>
+<p style="font-size:44px;font-weight:900;line-height:1.3;color:#A9C3DC">사람이 하던 일을<br>시스템으로 옮긴다</p>
+<ul class="list" style="font-size:28px;color:#8FA8C4">
+<li>종이 · 엑셀 → 전산 시스템</li>
+<li>판단과 실행은 여전히 사람</li>
+</ul>
+</div>
+<x-shape kind="arrow-right" style="width:72px;height:40px;align-self:center;background:#7CC8F5"></x-shape>
+<div style="flex:1;background:#1D4580;border:4px solid #7CC8F5;border-radius:16px;padding:48px;display:flex;flex-direction:column;gap:20px;box-shadow:0 0 60px rgba(124,200,245,.25)">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5;letter-spacing:3px">AX · AI 전환</p>
+<p style="font-size:44px;font-weight:900;line-height:1.3;color:#FFFFFF">AI가 일을 하도록<br>프로세스를 바꾼다</p>
+<ul class="list" style="font-size:28px;color:#D6E8F7">
+<li>LLM · AI Agent가 판단과 실행을 맡는다</li>
+<li>사람은 목표를 정하고 결과를 검토한다</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="agentic-wf" style="gap:40px">
+<div class="head">
+<p class="eyebrow">2-1 · 02 AGENTIC WORKFLOW</p>
+<h2 class="t">에이전틱 워크플로란 무엇인가?</h2>
+<p style="font-size:34px;line-height:1.45;color:#A9C3DC">정해진 순서를 따르는 대신, <b style="color:#FFFFFF">AI가 목표를 보고 다음 단계를 스스로 정하며</b> 일을 끝까지 수행하는 흐름</p>
+</div>
+<div style="display:flex;gap:40px;flex:1;animation:rise .6s .2s ease both">
+<div style="width:520px;background:#132A50;border-radius:16px;padding:44px;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:28px;color:#8FA8C4;letter-spacing:2px">기존 워크플로</p>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:stretch">
+<div style="background:#1A3560;border-radius:10px;padding:18px 24px"><p style="font-size:30px;color:#A9C3DC">1단계</p></div>
+<x-shape kind="arrow-down" style="width:24px;height:32px;align-self:center;background:#6E89AA"></x-shape>
+<div style="background:#1A3560;border-radius:10px;padding:18px 24px"><p style="font-size:30px;color:#A9C3DC">2단계</p></div>
+<x-shape kind="arrow-down" style="width:24px;height:32px;align-self:center;background:#6E89AA"></x-shape>
+<div style="background:#1A3560;border-radius:10px;padding:18px 24px"><p style="font-size:30px;color:#A9C3DC">3단계</p></div>
+</div>
+<p style="font-size:26px;line-height:1.5;color:#8FA8C4">사람이 미리 정한 순서 그대로. 예외가 생기면 멈춘다</p>
+</div>
+<div style="flex:1;background:#1D4580;border:4px solid #7CC8F5;border-radius:16px;padding:44px;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:28px;color:#7CC8F5;letter-spacing:2px">에이전틱 워크플로</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<div style="background:#163261;border-radius:12px;padding:24px"><p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5">01</p><p style="font-size:34px;font-weight:900;color:#FFFFFF">계획</p><p style="font-size:24px;color:#A9C3DC">목표를 작업으로 쪼갠다</p></div>
+<div style="background:#163261;border-radius:12px;padding:24px"><p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5">02</p><p style="font-size:34px;font-weight:900;color:#FFFFFF">도구 실행</p><p style="font-size:24px;color:#A9C3DC">검색 · API · 코드를 호출한다</p></div>
+<div style="background:#163261;border-radius:12px;padding:24px"><p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5">03</p><p style="font-size:34px;font-weight:900;color:#FFFFFF">결과 확인</p><p style="font-size:24px;color:#A9C3DC">결과를 보고 다시 판단한다</p></div>
+<div style="background:#163261;border-radius:12px;padding:24px"><p style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5">04</p><p style="font-size:34px;font-weight:900;color:#FFFFFF">반복 · 완료</p><p style="font-size:24px;color:#A9C3DC">목표에 닿을 때까지 돈다</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="multi-agent-why" class="alt" style="gap:40px">
+<div class="head">
+<p class="eyebrow">2-1 · 03 MULTI-AGENT ORCHESTRATION</p>
+<h2 class="t">멀티 에이전트 오케스트레이션이 필요한 이유는?</h2>
+</div>
+<div style="flex:1;display:flex;gap:64px;align-items:center">
+<div style="width:640px;display:flex;flex-direction:column;align-items:center;gap:0;animation:rise .6s .15s ease both">
+<div style="background:#7CC8F5;border-radius:14px;padding:26px 48px"><p style="font-size:36px;font-weight:900;color:#0A1A33">오케스트레이터 Agent</p></div>
+<svg aria-label="오케스트레이터에서 세 전문 에이전트로 이어지는 선" width="640" height="90" viewBox="0 0 640 90"><path d="M320 0 V45 M107 45 H533 M107 45 V90 M320 45 V90 M533 45 V90" stroke="#7CC8F5" stroke-width="3" fill="none"/></svg>
+<div style="display:flex;gap:20px;width:640px">
+<div style="flex:1;background:#1D4580;border-radius:12px;padding:24px 12px"><p style="font-size:28px;font-weight:700;color:#FFFFFF;text-align:center">검색<br>Agent</p></div>
+<div style="flex:1;background:#1D4580;border-radius:12px;padding:24px 12px"><p style="font-size:28px;font-weight:700;color:#FFFFFF;text-align:center">분석<br>Agent</p></div>
+<div style="flex:1;background:#1D4580;border-radius:12px;padding:24px 12px"><p style="font-size:28px;font-weight:700;color:#FFFFFF;text-align:center">작성<br>Agent</p></div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px;animation:rise .6s .3s ease both">
+<div style="border-left:6px solid #7CC8F5;padding-left:28px"><p style="font-size:34px;font-weight:900;color:#FFFFFF">에이전트 하나로는 한계</p><p style="font-size:26px;line-height:1.5;color:#A9C3DC">도구와 지시가 많아질수록 컨텍스트가 커지고 정확도가 떨어진다</p></div>
+<div style="border-left:6px solid #7CC8F5;padding-left:28px"><p style="font-size:34px;font-weight:900;color:#FFFFFF">역할을 나누면 전문화</p><p style="font-size:26px;line-height:1.5;color:#A9C3DC">각 에이전트는 작은 지시와 필요한 도구만 가진다</p></div>
+<div style="border-left:6px solid #7CC8F5;padding-left:28px"><p style="font-size:34px;font-weight:900;color:#FFFFFF">병렬 처리</p><p style="font-size:26px;line-height:1.5;color:#A9C3DC">독립적인 작업은 동시에 진행해 시간을 줄인다</p></div>
+<div style="border-left:6px solid #7CC8F5;padding-left:28px"><p style="font-size:34px;font-weight:900;color:#FFFFFF">교체 · 재사용</p><p style="font-size:26px;line-height:1.5;color:#A9C3DC">에이전트 단위로 테스트하고, 다른 업무에서 다시 쓴다</p></div>
+</div>
+</div>
+</section>
+<section id="q-agent-ax" class="alt" style="gap:40px">
+<div class="head">
+<p class="eyebrow">2-2</p>
+<h2 class="t" style="font-size:72px;font-weight:900">Agent를 모르는데 AX가 가능한가?</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C">
+<div style="display:flex;align-items:center;gap:56px;padding:44px 0;border-bottom:2px solid #2A548C;animation:rise .5s .15s ease both">
+<p style="width:140px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:96px;font-weight:500;line-height:1;color:#7CC8F5">01</p>
+<p style="width:720px;font-size:52px;font-weight:900;color:#FFFFFF">Agent Orchestration</p>
+<p style="flex:1;font-size:30px;line-height:1.5;color:#A9C3DC">여러 에이전트에게 일을 나눠 맡기고, 순서와 결과를 조율하는 것</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:44px 0;border-bottom:2px solid #2A548C;animation:rise .5s .3s ease both">
+<p style="width:140px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:96px;font-weight:500;line-height:1;color:#7CC8F5">02</p>
+<p style="width:720px;font-size:52px;font-weight:900;color:#FFFFFF">MCP <span style="font-size:28px;font-weight:400;color:#A9C3DC">Model Context Protocol</span></p>
+<p style="flex:1;font-size:30px;line-height:1.5;color:#A9C3DC">AI가 외부 도구 · 데이터 · 시스템에 연결되는 표준 방식</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:44px 0;border-bottom:2px solid #2A548C;animation:rise .5s .45s ease both">
+<p style="width:140px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:96px;font-weight:500;line-height:1;color:#7CC8F5">03</p>
+<p style="width:720px;font-size:52px;font-weight:900;color:#FFFFFF">A2A <span style="font-size:28px;font-weight:400;color:#A9C3DC">Agent2Agent</span></p>
+<p style="flex:1;font-size:30px;line-height:1.5;color:#A9C3DC">에이전트끼리 서로 일을 요청하고 결과를 주고받는 표준 방식</p>
+</div>
+</div>
+</section>
+<section id="orch-detail" style="gap:28px">
+<div class="head">
+<p class="eyebrow">2-2 · 01 AGENT ORCHESTRATION</p>
+<h2 class="t">Agent Orchestration</h2>
+<p style="font-size:32px;line-height:1.4;color:#A9C3DC">여러 에이전트에게 일을 나눠 맡기고, <b style="color:#FFFFFF">누가 · 언제 · 어떤 순서로</b> 일할지 조율하는 것</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:8px 0;border-bottom:2px solid #2A548C">
+<p style="width:340px;font-size:36px;font-weight:900;color:#FFFFFF">순차형</p>
+<div style="width:420px;display:flex;align-items:center;gap:12px">
+<div style="background:#1D4580;border-radius:8px;padding:10px 20px"><p style="font-size:24px;color:#FFFFFF">A</p></div>
+<x-shape kind="arrow-right" style="width:36px;height:20px;background:#7CC8F5"></x-shape>
+<div style="background:#1D4580;border-radius:8px;padding:10px 20px"><p style="font-size:24px;color:#FFFFFF">B</p></div>
+<x-shape kind="arrow-right" style="width:36px;height:20px;background:#7CC8F5"></x-shape>
+<div style="background:#1D4580;border-radius:8px;padding:10px 20px"><p style="font-size:24px;color:#FFFFFF">C</p></div>
+</div>
+<p style="flex:1;font-size:26px;line-height:1.45;color:#A9C3DC">앞 에이전트의 결과를 다음 에이전트가 받아 이어간다</p>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:8px 0;border-bottom:2px solid #2A548C">
+<p style="width:340px;font-size:36px;font-weight:900;color:#FFFFFF">병렬형</p>
+<svg aria-label="세 에이전트가 동시에 일하고 결과를 하나로 모으는 그림" width="420" height="96" viewBox="0 0 420 96"><rect x="0" y="4" width="60" height="24" rx="6" fill="#1D4580"/><rect x="0" y="36" width="60" height="24" rx="6" fill="#1D4580"/><rect x="0" y="68" width="60" height="24" rx="6" fill="#1D4580"/><path d="M60 16 L170 48 M60 48 L170 48 M60 80 L170 48" stroke="#7CC8F5" stroke-width="3" fill="none"/><rect x="170" y="30" width="110" height="36" rx="8" fill="#7CC8F5"/></svg>
+<p style="flex:1;font-size:26px;line-height:1.45;color:#A9C3DC">독립적인 일을 동시에 처리하고 결과를 모은다</p>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:8px 0;border-bottom:2px solid #2A548C">
+<div style="width:340px"><p style="font-size:36px;font-weight:900;color:#FFFFFF">허브형</p><p style="font-size:24px;color:#7CC8F5">Hub &amp; Spoke</p></div>
+<svg aria-label="가운데 허브 하나에 네 에이전트가 연결된 그림" width="420" height="96" viewBox="0 0 420 96"><path d="M210 48 L120 14 M210 48 L120 82 M210 48 L300 14 M210 48 L300 82" stroke="#7CC8F5" stroke-width="3"/><circle cx="210" cy="48" r="24" fill="#7CC8F5"/><circle cx="120" cy="14" r="12" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="120" cy="82" r="12" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="300" cy="14" r="12" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="300" cy="82" r="12" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/></svg>
+<p style="flex:1;font-size:26px;line-height:1.45;color:#A9C3DC">중앙 허브가 모든 요청과 결과를 중계한다. 에이전트끼리는 직접 대화하지 않는다</p>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:8px 0;border-bottom:2px solid #2A548C">
+<div style="width:340px"><p style="font-size:36px;font-weight:900;color:#FFFFFF">계층형</p><p style="font-size:24px;color:#7CC8F5">Hierarchical · 관리자형</p></div>
+<svg aria-label="관리 에이전트 아래 팀장 에이전트 둘, 그 아래 작업 에이전트 넷이 있는 트리" width="420" height="96" viewBox="0 0 420 96"><path d="M210 14 L150 48 M210 14 L270 48 M150 48 L120 82 M150 48 L180 82 M270 48 L240 82 M270 48 L300 82" stroke="#7CC8F5" stroke-width="3"/><circle cx="210" cy="14" r="12" fill="#7CC8F5"/><circle cx="150" cy="48" r="11" fill="#2E6BB0" stroke="#7CC8F5" stroke-width="2"/><circle cx="270" cy="48" r="11" fill="#2E6BB0" stroke="#7CC8F5" stroke-width="2"/><circle cx="120" cy="82" r="10" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="180" cy="82" r="10" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="240" cy="82" r="10" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="300" cy="82" r="10" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/></svg>
+<p style="flex:1;font-size:26px;line-height:1.45;color:#A9C3DC">관리 에이전트가 일을 쪼개 팀장 에이전트에게, 팀장이 다시 작업 에이전트에게 위임한다</p>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:8px 0;border-bottom:2px solid #2A548C">
+<div style="width:340px"><p style="font-size:36px;font-weight:900;color:#FFFFFF">네트워크형</p><p style="font-size:24px;color:#7CC8F5">Swarm · Handoff</p></div>
+<svg aria-label="중앙 없이 네 에이전트가 서로 모두 연결된 그림" width="420" height="96" viewBox="0 0 420 96"><path d="M150 16 L270 16 L270 80 L150 80 Z M150 16 L270 80 M270 16 L150 80" stroke="#7CC8F5" stroke-width="3" fill="none"/><circle cx="150" cy="16" r="13" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="270" cy="16" r="13" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="150" cy="80" r="13" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/><circle cx="270" cy="80" r="13" fill="#1D4580" stroke="#7CC8F5" stroke-width="2"/></svg>
+<p style="flex:1;font-size:26px;line-height:1.45;color:#A9C3DC">중앙 없이 에이전트끼리 상황에 따라 직접 일을 넘긴다</p>
+</div>
+</div>
+</section>
+<section id="mcp-detail" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-2 · 02 MCP</p>
+<h2 class="t">MCP <span style="font-size:40px;font-weight:400;color:#A9C3DC">Model Context Protocol</span></h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">Tool Calling이란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>LLM은 텍스트 생성만 가능</li>
+<li>도구 목록(이름 · 설명 · 입력값) 제공 → <b style="color:#FFFFFF">LLM이 도구 호출 요청</b></li>
+<li>실제 실행은 앱 → 결과를 LLM에 반환</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">MCP란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>AI 앱 ↔ 외부 도구 · 데이터 연결 <b style="color:#FFFFFF">공통 규격</b></li>
+<li>시스템별 <b style="color:#FFFFFF">MCP 서버</b> → AI 앱이 Tool Calling으로 사용</li>
+<li>Anthropic, 2024.11 공개</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">왜 나왔나?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>AI 앱마다 제각각인 도구 연결 방식</li>
+<li>앱 3개 × 시스템 3개 = 연동 9개</li>
+<li>MCP 서버 한 번 구축 → <b style="color:#FFFFFF">모든 AI 앱에서 재사용</b></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="a2a-detail" class="alt" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-2 · 03 A2A</p>
+<h2 class="t">A2A <span style="font-size:40px;font-weight:400;color:#A9C3DC">Agent2Agent</span></h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">A2A란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>에이전트 ↔ 에이전트 협업 <b style="color:#FFFFFF">공통 규격</b></li>
+<li>다른 회사 · 다른 프레임워크로 만든 에이전트끼리도 통신</li>
+<li>Google, 2025.04 공개</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">어떻게 동작하나?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li><b style="color:#FFFFFF">Agent Card</b>: 에이전트의 능력 · 접속 정보 공개</li>
+<li><b style="color:#FFFFFF">Task</b>: 요청 단위, 진행 상태 · 결과물 주고받기</li>
+<li>예: 마케팅 Agent → 쇼츠 제작 Agent에 작업 요청</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">MCP와 차이는?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>MCP: 에이전트 ↔ <b style="color:#FFFFFF">도구 · 데이터</b></li>
+<li>A2A: 에이전트 ↔ <b style="color:#FFFFFF">에이전트</b></li>
+<li>함께 사용: 도구는 MCP로, 에이전트끼리는 A2A로</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="q-llm-agent" style="gap:32px">
+<div class="head">
+<p class="eyebrow">2-3 · (1)</p>
+<h2 class="t" style="font-size:72px;font-weight:900">LLM을 모르는데 AI Agent Engineer가 가능한가?</h2>
+<p style="font-size:44px;font-weight:900;color:#7CC8F5;margin-top:8px">Prompt Engineering</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C">
+<div style="display:flex;align-items:center;gap:56px;padding:26px 0;border-bottom:2px solid #2A548C;animation:rise .5s .15s ease both">
+<p style="width:120px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">01</p>
+<p style="width:760px;font-size:44px;font-weight:900;color:#FFFFFF">Zero-shot · One-shot · Few-shot</p>
+<p style="flex:1;font-size:28px;line-height:1.5;color:#A9C3DC">프롬프트에 예시 0개 · 1개 · 여러 개</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:26px 0;border-bottom:2px solid #2A548C;animation:rise .5s .3s ease both">
+<p style="width:120px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">02</p>
+<p style="width:760px;font-size:44px;font-weight:900;color:#FFFFFF">In-context Learning</p>
+<p style="flex:1;font-size:28px;line-height:1.5;color:#A9C3DC">추가 학습 없이 프롬프트 안의 예시 · 정보로 작업 수행</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:26px 0;border-bottom:2px solid #2A548C;animation:rise .5s .45s ease both">
+<p style="width:120px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">03</p>
+<p style="width:760px;font-size:44px;font-weight:900;color:#FFFFFF">RAG</p>
+<p style="flex:1;font-size:28px;line-height:1.5;color:#A9C3DC">외부 문서 검색 → 프롬프트에 넣어 답변</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:26px 0;border-bottom:2px solid #2A548C;animation:rise .5s .6s ease both">
+<p style="width:120px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">04</p>
+<p style="width:760px;font-size:44px;font-weight:900;color:#FFFFFF">Short / Long-term Memory</p>
+<p style="flex:1;font-size:28px;line-height:1.5;color:#A9C3DC">대화 맥락(단기) · 저장된 기록(장기)을 프롬프트에 활용</p>
+</div>
+</div>
+</section>
+<section id="q-llm-serving" style="gap:32px">
+<div class="head">
+<p class="eyebrow">2-3 · (2)</p>
+<h2 class="t" style="font-size:72px;font-weight:900">LLM을 모르는데 AI Agent Engineer가 가능한가?</h2>
+<p style="font-size:44px;font-weight:900;color:#7CC8F5;margin-top:8px">Serving</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C">
+<div style="display:flex;align-items:center;gap:56px;padding:26px 0;border-bottom:2px solid #2A548C;animation:rise .5s .15s ease both">
+<p style="width:120px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">01</p>
+<p style="width:760px;font-size:44px;font-weight:900;color:#FFFFFF">Model Serving · vLLM</p>
+<p style="flex:1;font-size:28px;line-height:1.5;color:#A9C3DC">모델을 API로 띄워 요청 처리 · 대표 추론 엔진 vLLM</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:26px 0;border-bottom:2px solid #2A548C;animation:rise .5s .3s ease both">
+<p style="width:120px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">02</p>
+<p style="width:760px;font-size:44px;font-weight:900;color:#FFFFFF">Concurrency</p>
+<p style="flex:1;font-size:28px;line-height:1.5;color:#A9C3DC">동시 요청 처리 · 배치 · 처리량 확보</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:26px 0;border-bottom:2px solid #2A548C;animation:rise .5s .45s ease both">
+<p style="width:120px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">03</p>
+<p style="width:760px;font-size:44px;font-weight:900;color:#FFFFFF">MTP</p>
+<p style="flex:1;font-size:28px;line-height:1.5;color:#A9C3DC">Multi-Token Prediction · 한 번에 여러 토큰 예측 → 생성 속도 향상</p>
+</div>
+<div style="display:flex;align-items:center;gap:56px;padding:26px 0;border-bottom:2px solid #2A548C;animation:rise .5s .6s ease both">
+<p style="width:120px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:72px;font-weight:500;line-height:1;color:#7CC8F5">04</p>
+<p style="width:760px;font-size:44px;font-weight:900;color:#FFFFFF">지속적인 파인튜닝</p>
+<p style="flex:1;font-size:28px;line-height:1.5;color:#A9C3DC">현장 데이터로 모델 반복 재학습 · 도메인 적응</p>
+</div>
+</div>
+</section>
+<section id="shot-detail" class="alt" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-3 · (1) 01 PROMPT ENGINEERING</p>
+<h2 class="t">Zero-shot · One-shot · Few-shot</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">예시 0개</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">Zero-shot</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>예시 없이 지시만</li>
+<li>예: “다음 리뷰를 긍정 / 부정으로 분류해”</li>
+<li>단순하고 일반적인 작업</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">예시 1개</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">One-shot</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>지시 + 예시 1개</li>
+<li>원하는 <b style="color:#FFFFFF">출력 형식</b>을 보여 줄 때</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">예시 여러 개</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">Few-shot</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>지시 + 예시 여러 개</li>
+<li>형식 · 판단 기준을 <b style="color:#FFFFFF">일관되게</b> 맞출 때</li>
+<li>예시 품질이 결과를 좌우</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="icl-detail" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-3 · (1) 02 PROMPT ENGINEERING</p>
+<h2 class="t">In-context Learning</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">무엇인가?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>모델 재학습 없음</li>
+<li>프롬프트 안의 <b style="color:#FFFFFF">예시 · 정보만으로</b> 새 작업 수행</li>
+<li>Few-shot이 대표적인 방법</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">파인튜닝과 차이</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>파인튜닝: 데이터로 모델 재학습 → 비용 · 시간</li>
+<li>In-context Learning: <b style="color:#FFFFFF">프롬프트만 수정</b> → 즉시 반영</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">한계</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>컨텍스트 윈도우 크기만큼만</li>
+<li>호출이 끝나면 사라짐</li>
+<li>→ <b style="color:#FFFFFF">RAG · Memory</b>가 필요한 이유</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="rag-detail" class="alt" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-3 · (1) 03 PROMPT ENGINEERING</p>
+<h2 class="t">RAG <span style="font-size:40px;font-weight:400;color:#A9C3DC">Retrieval-Augmented Generation · 검색 증강 생성</span></h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">RAG란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>질문 → 관련 문서 검색 → <b style="color:#FFFFFF">프롬프트에 넣어</b> 답변</li>
+<li>모델이 모르는 사내 지식 · 최신 정보 활용</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">동작 순서</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>문서 쪼개기(청킹) → 임베딩 → 벡터 DB 저장</li>
+<li>질문 임베딩 → 비슷한 문서 검색</li>
+<li>검색 결과 + 질문 → LLM이 답변</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">왜 필요한가?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>학습 이후 정보 · 사내 문서는 모델이 모름</li>
+<li>근거 기반 답변 → <b style="color:#FFFFFF">환각 감소</b></li>
+<li>재학습 없이 문서만 바꿔 지식 갱신</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="memory-detail" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-3 · (1) 04 PROMPT ENGINEERING</p>
+<h2 class="t">Short / Long-term Memory</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">왜 필요한가?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>LLM은 이전 호출을 기억하지 못함</li>
+<li>기억하려면 <b style="color:#FFFFFF">매번 프롬프트에 다시</b> 넣어야</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">Short-term</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>현재 대화 · 작업 이력</li>
+<li>컨텍스트 윈도우 안에서 유지</li>
+<li>길어지면 요약 · 자르기</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">Long-term</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>대화 밖 저장소(DB · 벡터 DB)에 보관</li>
+<li>필요할 때 검색해 프롬프트에</li>
+<li>예: 사용자 선호, 과거 작업 기록</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="serve-detail" class="alt" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-3 · (2) 01 SERVING</p>
+<h2 class="t">Model Serving · vLLM</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">Model Serving이란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>학습된 모델을 <b style="color:#FFFFFF">API 서버</b>로 띄워 요청 처리</li>
+<li>응답 속도 · 비용 · 안정성 관리</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">vLLM이란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>오픈소스 LLM 추론 · 서빙 엔진</li>
+<li>PagedAttention: KV 캐시를 페이지 단위로 관리 → <b style="color:#FFFFFF">GPU 메모리 낭비 감소</b></li>
+<li>OpenAI 호환 API 제공</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">왜 알아야 하나?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>보안 · 비용 문제로 외부 API를 못 쓰는 고객</li>
+<li>사내 · 온프레미스 모델 직접 운영</li>
+<li>GPU 대비 처리량이 곧 비용</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="concurrency-detail" class="alt" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-3 · (2) 02 SERVING</p>
+<h2 class="t">Concurrency <span style="font-size:40px;font-weight:400;color:#A9C3DC">동시 요청 처리</span></h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">Concurrency란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>여러 요청을 <b style="color:#FFFFFF">동시에</b> 처리</li>
+<li>에이전트 = 작업 하나에 LLM 호출 수십 번</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">처리 방식</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>Continuous Batching: 끝난 요청 자리에 새 요청 바로 투입</li>
+<li>KV 캐시 메모리 = 동시 처리 수의 한계</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">핵심 지표</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>처리량(초당 토큰) ↔ 지연 시간(첫 토큰까지) <b style="color:#FFFFFF">트레이드오프</b></li>
+<li>동시 사용자 수 → 필요한 GPU 수 산정</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="mtp-detail" class="alt" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-3 · (2) 03 SERVING</p>
+<h2 class="t">MTP <span style="font-size:40px;font-weight:400;color:#A9C3DC">Multi-Token Prediction · 다중 토큰 예측</span></h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">MTP란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>한 번에 다음 토큰 <b style="color:#FFFFFF">여러 개</b> 예측</li>
+<li>기존: 토큰 1개씩 순차 생성</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">어떻게 쓰나?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>추측 디코딩(Speculative Decoding): 여러 토큰 초안 → 본 모델이 한 번에 검증</li>
+<li>DeepSeek-V3 등에 적용 · vLLM 지원</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">효과</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li><b style="color:#FFFFFF">생성 속도 향상</b></li>
+<li>검증 통과 토큰만 채택 → 품질 유지</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="ft-detail" class="alt" style="gap:36px">
+<div class="head">
+<p class="eyebrow">2-3 · (2) 04 SERVING</p>
+<h2 class="t">지속적인 파인튜닝</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-top:2px solid #2A548C;animation:rise .6s .2s ease both">
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">파인튜닝이란?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>사전 학습 모델을 <b style="color:#FFFFFF">도메인 데이터</b>로 추가 학습</li>
+<li>LoRA: 일부 파라미터만 학습 → 비용 절감</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">왜 지속적인가?</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>업무 · 데이터 · 정책이 계속 바뀜</li>
+<li>현장 로그 · 피드백 축적 → <b style="color:#FFFFFF">주기적 재학습</b></li>
+<li>평가셋으로 성능 저하 확인 필수</li>
+</ul>
+</div>
+<div style="display:flex;align-items:center;gap:48px;padding:28px 0;border-bottom:2px solid #2A548C">
+<div style="width:420px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">03</p><p style="font-size:44px;font-weight:900;color:#FFFFFF">프롬프트 · RAG와 차이</p></div>
+<ul class="list" style="flex:1;font-size:30px;gap:6px">
+<li>프롬프트 · RAG: 모델 그대로, 입력만 변경</li>
+<li>파인튜닝: <b style="color:#FFFFFF">모델 자체</b> 변경 → 말투 · 형식 · 도메인 판단 학습</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="demand" class="alt foot">
+<div class="head">
+<p class="eyebrow">2-4 · 숫자로 본 수요</p>
+<h2 class="t">FDE의 재부상은 AI 도입, 특히 Agent 도입과 연결된다</h2>
+</div>
+<div class="stats">
+<div class="stat"><p class="n">+1,165%</p><p class="l">FDE 공고 증가</p><p class="s">2024 → 2025</p></div>
+<div class="stat"><p class="n">42배</p><p class="l">채용 수요</p><p class="s">2023 → 2025</p></div>
+<div class="stat"><p class="n">35%</p><p class="l">AI agents 키워드</p><p class="s">LLM 31%, RAG 12%</p></div>
+<div class="stat"><p class="n">58%</p><p class="l">직원 200명 이하 기업</p><p class="s">공고 기준</p></div>
+</div>
+<div style="border-left:6px solid #7CC8F5;padding:8px 0 8px 32px;display:flex;flex-direction:column;gap:10px;animation:rise .6s .3s ease both">
+<p style="font-size:24px;color:#7CC8F5">중앙일보 팩플 · 2026.04.15</p>
+<p style="font-size:36px;font-weight:900;color:#FFFFFF">“AI 뜨자 채용률 800% 늘었다…연봉 4억 일자리 ‘FDE’ 뭐길래”</p>
+<ul class="list" style="font-size:28px;gap:4px">
+<li>인디드: 2025년 1~9월 FDE 채용공고 <b style="color:#FFFFFF">전년 동기 대비 800% 증가</b></li>
+<li>같은 기간 빅테크는 엔지니어 감원 — 정반대 흐름</li>
+</ul>
+</div>
+<p class="src">출처: Bloomberry (공고 1,000건 분석), LinkedIn 보고서 인용 보도, 중앙일보(joongang.co.kr/article/25419711)</p>
+</section>
+<section id="agent-takes">
+<div class="head">
+<p class="eyebrow">2-5 · AI가 바꾼 FDE의 일</p>
+<h2 class="t">FDE의 일도 Agent가 가져간다</h2>
+</div>
+<ul class="list">
+<li>Google은 FDE를 대규모로 뽑으면서, 동시에 FDE가 하던 일을 자동화하는 Agent도 도입하고 있다 (보도)</li>
+<li>FDE의 일 중 <b class="hl">반복되는 부분은 결국 Agent가 가져간다</b></li>
+<li>오래 남는 건 문제를 고르고, 범위를 정하고, 결과를 끝까지 책임지는 <b class="hl">판단력</b></li>
+</ul>
+</section>
+<section id="s3" class="divider">
+<p class="num">03</p>
+<h1 class="dt">한국형 FDE</h1>
+</section>
+<section id="q-automation" class="q" style="justify-content:flex-start">
+<div class="head">
+<p class="eyebrow">3-1 · FDE의 개발 프로세스</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<div class="qbar"></div>
+<h1 class="qt">여러분은 여러분의 개발 프로세스를<br>얼마나 자동화하였습니까?</h1>
+</div>
+</section>
+<section id="ppalli">
+<div class="head">
+<p class="eyebrow">3-1 · FDE의 개발 프로세스</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:64px">
+<h2 style="font-size:128px;font-weight:900;line-height:1.15;color:#FFFFFF;animation:rise .6s .1s ease both">한국은 <span style="color:#7CC8F5">“빨리빨리”</span>의 나라</h2>
+<div style="width:200px;height:6px;border-radius:3px;background:#7CC8F5;animation:grow .6s .3s ease both"></div>
+<div style="display:flex;gap:120px;animation:rise .6s .5s ease both">
+<div><p style="font-size:30px;color:#A9C3DC">속도</p><p style="font-size:52px;font-weight:900;color:#FFFFFF">굉장히 중요한 가치</p></div>
+<div style="width:2px;background:#2A548C"></div>
+<div><p style="font-size:30px;color:#A9C3DC">잘 모르면</p><p style="font-size:52px;font-weight:900;color:#FFFFFF">일단 빠르고 봐야 함</p></div>
+</div>
+</div>
+</section>
+<section id="q-pali" class="alt" style="justify-content:flex-start;gap:36px">
+<div class="head">
+<p class="eyebrow">3-1 · FDE의 개발 프로세스</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;animation:rise .6s ease both">
+<h2 style="font-size:80px;font-weight:900;line-height:1.2;color:#FFFFFF">FDE + 빨리빨리 문화 <span style="color:#7CC8F5">=</span></h2>
+<p style="font-size:32px;line-height:1.45;color:#A9C3DC">한국에 FDE라는 이름이 들어왔다. 한국 특유의 빨리빨리 문화와 만나면 무엇이 될까?</p>
+</div>
+<div style="width:160px;height:8px;background:#7CC8F5;border-radius:4px;animation:grow .6s .4s ease both"></div>
+<div style="display:flex;flex-direction:column;gap:24px;animation:rise .7s .6s ease both">
+<p style="font-size:120px;font-weight:900;line-height:1.05;color:#7CC8F5"><span style="color:#FFFFFF">F</span>ast <span style="color:#FFFFFF">D</span>elivery <span style="color:#FFFFFF">E</span>mployee</p>
+<div style="display:flex;align-items:center;gap:24px">
+<p style="font-size:26px;font-weight:700;color:#0A1A33;background:#7CC8F5;border-radius:999px;padding:8px 24px">자조적인 표현</p>
+<p style="font-size:34px;line-height:1.45;color:#EEF5FB">Forward Deployed Engineer가 아니라, 요청받은 것을 빨리 만들어 납품하는 사람</p>
+</div>
+</div>
+</div>
+</section>
+<section id="q-automation2" class="q" style="justify-content:flex-start">
+<div class="head">
+<p class="eyebrow">3-1 · FDE의 개발 프로세스</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<div class="qbar"></div>
+<h1 class="qt">여러분은 여러분의 개발 프로세스를<br>어디까지 자동화했습니까?</h1>
+</div>
+</section>
+<section id="break-spec" style="gap:48px">
+<div class="head">
+<p class="eyebrow">3-2 · FDE와 개발 자동화</p>
+<h2 class="t">기획서의 틀을 깬 FDE</h2>
+</div>
+<div style="position:relative;display:flex;gap:32px;margin-top:24px">
+<div style="position:absolute;left:18px;right:18px;top:16px;height:4px;background:#2A548C;animation:grow .8s .1s ease both;transform-origin:left"></div>
+<div style="flex:1;position:relative;display:flex;flex-direction:column;gap:20px;animation:rise .5s 0.20s ease both">
+<div style="width:36px;height:36px;border-radius:50%;background:#0A1A33;border:4px solid #7CC8F5;box-sizing:border-box"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">01 · 무엇을 요구하든</p>
+<p style="font-size:44px;font-weight:900;line-height:1.3;color:#FFFFFF">요구</p>
+</div>
+<div style="flex:1;position:relative;display:flex;flex-direction:column;gap:20px;animation:rise .5s 0.35s ease both">
+<div style="width:36px;height:36px;border-radius:50%;background:#0A1A33;border:4px solid #7CC8F5;box-sizing:border-box"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">02 · 다음 날</p>
+<p style="font-size:44px;font-weight:900;line-height:1.3;color:#FFFFFF">프로토타입<br>(혹은 Mockup) 생성</p>
+</div>
+<div style="flex:1;position:relative;display:flex;flex-direction:column;gap:20px;animation:rise .5s 0.50s ease both">
+<div style="width:36px;height:36px;border-radius:50%;background:#0A1A33;border:4px solid #7CC8F5;box-sizing:border-box"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">03 · 화면을 보고</p>
+<p style="font-size:44px;font-weight:900;line-height:1.3;color:#FFFFFF">보다 세부적으로<br>논의</p>
+</div>
+<div style="flex:1;position:relative;display:flex;flex-direction:column;gap:20px;animation:rise .5s 0.65s ease both">
+<div style="width:36px;height:36px;border-radius:50%;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:26px;color:#7CC8F5">04 · 논의하며</p>
+<p style="font-size:44px;font-weight:900;line-height:1.3;color:#FFFFFF">요구사항<br>구체화</p>
+</div>
+</div>
+<div style="flex:1;display:flex;align-items:center;border-top:2px solid #2A548C;padding-top:40px;animation:rise .6s .9s ease both">
+<p style="font-size:52px;font-weight:900;line-height:1.4;color:#FFFFFF">이게 가능하려면 <span style="color:#7CC8F5">Agent들이 자고 있을 때에도<br>24시간 돌면서 개발</span>을 해야 한다</p>
+</div>
+</section>
+<section id="no-code-view" style="gap:48px">
+<div class="head">
+<p class="eyebrow">3-2 · FDE와 개발 자동화</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px;border-left:8px solid #7CC8F5;padding-left:64px">
+<p style="font-size:44px;font-weight:700;color:#A9C3DC;animation:rise .5s .1s ease both">이게 가능하려면 FDE는</p>
+<p style="font-size:56px;font-weight:900;color:#7CC8F5;animation:rise .5s .3s ease both">개발 단계에서</p>
+<p style="font-size:96px;font-weight:900;line-height:1.25;color:#FFFFFF;animation:rise .6s .5s ease both">Agent가 작성하는 코드를<br>(개발 단계에서) 봐서는 안 된다&nbsp;</p>
+</div>
+<div style="display:flex;align-items:center;gap:24px;animation:rise .6s .8s ease both">
+<p style="font-size:40px;font-weight:700;color:#EEF5FB">어떻게 보면 <span style="color:#7CC8F5">개발자(컴퓨터공학)의 원칙</span>과 충돌하는 말</p>
+</div>
+</section>
+<section id="fin-ax" style="gap:32px">
+<div class="head">
+<p class="eyebrow">3-2 · FDE와 개발 자동화</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<div style="width:528px;height:760px;flex-shrink:0;overflow:hidden;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both"><img src="assets/7b684d9f4e285fe0c4a043ad8282354a.png" alt="더팩트 기사 화면: 신한, 1부서 1에이전트로 AX 전면화" style="width:572px;height:auto;display:block"></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+<div class="head">
+<h2 class="t">금융권(은행, 증권 등)</h2>
+<p style="font-size:44px;font-weight:900;color:#7CC8F5">AX가 빠르게 일어나는 곳</p>
+</div>
+<div style="border-left:6px solid #7CC8F5;padding:8px 0 8px 32px;display:flex;flex-direction:column;gap:10px;animation:rise .6s .2s ease both">
+<p style="font-size:30px;color:#7CC8F5">더팩트 · 2026.02.15</p>
+<p style="font-size:44px;font-weight:900;line-height:1.4;color:#FFFFFF">“신한, 1부서 1에이전트로 AX 전면화”</p>
+<p style="font-size:34px;line-height:1.5;color:#A9C3DC">신한금융, 전 그룹사 대상 ‘1부서 1에이전트’ 캠페인 추진</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:28px">
+<p style="font-size:40px;font-weight:900;line-height:1.35;color:#FFFFFF;animation:rise .5s .4s ease both;translate:0 4px">돈을 다루는 금융 Agent 자동화는 되는데&nbsp;<br><span style="color:#7cc8f5">왜 개발은 자동화하면 안 되나?</span></p>
+<p style="font-size:40px;font-weight:900;line-height:1.35;color:#FFFFFF;animation:rise .5s .55s ease both">왜 개발자의 코드는 <span style="color:#7CC8F5">신성불가침의 영역인가?</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="human-dev" style="gap:48px">
+<div class="head">
+<p class="eyebrow">3-3</p>
+<h2 class="t">인간 개발 시절, 코드는 완벽했나?</h2>
+<p style="font-size:40px;font-weight:700;color:#7CC8F5">사람이 짠 코드는 100% 신뢰할 수 있었나?</p>
+</div>
+<div style="flex:1;display:flex;gap:40px;align-items:flex-start;padding-top:24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;animation:rise .5s 0.15s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:500;line-height:1;color:#7CC8F5">01</p>
+<p style="font-size:38px;font-weight:900;color:#FFFFFF">스파게티 코드</p>
+<ul class="list" style="font-size:26px;gap:10px;line-height:1.45"><li>얽히고설킨 구조 · 의존성 파악 불가</li><li>한 곳 수정 → 엉뚱한 곳 장애</li></ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;animation:rise .5s 0.27s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:500;line-height:1;color:#7CC8F5">02</p>
+<p style="font-size:38px;font-weight:900;color:#FFFFFF">레거시 시스템</p>
+<ul class="list" style="font-size:26px;gap:10px;line-height:1.45"><li>문서 부재 · 담당자 퇴사</li><li>아무도 구조를 모르는 코드 → 손대기 두려움</li></ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;animation:rise .5s 0.39s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:500;line-height:1;color:#7CC8F5">03</p>
+<p style="font-size:38px;font-weight:900;color:#FFFFFF">기술 부채</p>
+<ul class="list" style="font-size:26px;gap:10px;line-height:1.45"><li>일정 압박 속 임시 코드 · 복붙 누적</li><li>“나중에 고치자” → 결국 방치</li></ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;animation:rise .5s 0.51s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:500;line-height:1;color:#7CC8F5">04</p>
+<p style="font-size:38px;font-weight:900;color:#FFFFFF">사람의 실수</p>
+<ul class="list" style="font-size:26px;gap:10px;line-height:1.45"><li>코드 리뷰 · 테스트를 거쳐도 버그 · 장애 반복</li><li>개발자 역량 · 컨디션에 따라 품질 편차</li></ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;animation:rise .5s 0.63s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:500;line-height:1;color:#7CC8F5">05</p>
+<p style="font-size:38px;font-weight:900;color:#FFFFFF">형상관리 실패</p>
+<ul class="list" style="font-size:26px;gap:10px;line-height:1.45"><li>Git과 실제 서버 코드가 다른 경우</li><li>서버에서 직접 수정 → 저장소 반영 누락</li></ul>
+</div>
+</div>
+<p style="font-size:48px;font-weight:900;color:#FFFFFF;animation:rise .6s .8s ease both">⇒ 인간 코드도 <span style="color:#7CC8F5">심각한 품질 문제</span>가 많았음</p>
+</section>
+<section id="cs-principle" style="gap:48px">
+<div class="head">
+<p class="eyebrow">3-4</p>
+<h2 class="t">개발자(컴퓨터공학)의 원칙</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:72px">
+<div style="border-left:8px solid #7CC8F5;padding-left:56px;animation:rise .6s .15s ease both">
+<p style="font-size:72px;font-weight:900;line-height:1.35;color:#FFFFFF">엔지니어는 자기가 설계하는 시스템의 <span style="color:#7CC8F5">모든 메커니즘</span>을 이해해야 한다</p>
+</div>
+<p style="font-size:52px;font-weight:700;line-height:1.4;color:#A9C3DC;animation:rise .6s .45s ease both">⇒ “내가 모르는 시스템이 돌아간다? <span style="color:#FFFFFF;font-weight:900">엔지니어가 맞나?</span>”</p>
+</div>
+</section>
+<section id="cognition-limit" style="gap:40px">
+<div class="head">
+<p class="eyebrow">3-5</p>
+<h2 class="t">인간 인지 능력의 한계</h2>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:72px">
+<div style="flex:1;display:flex;flex-direction:column;gap:48px">
+<p style="font-size:40px;font-weight:700;line-height:1.45;color:#A9C3DC;animation:rise .5s .1s ease both">엔지니어가 모든 메커니즘을 이해하고 설계하면</p>
+<p style="font-size:64px;font-weight:900;line-height:1.3;color:#FFFFFF;animation:rise .5s .3s ease both">에이전트의 한계 = <span style="color:#7CC8F5">엔지니어의 인지 범위</span></p>
+<div style="border-left:6px solid #7CC8F5;padding:8px 0 8px 32px;animation:rise .5s .5s ease both">
+<p style="font-size:40px;font-weight:700;line-height:1.45;color:#EEF5FB">엔지니어 인지 범위 밖의 것을 에이전트는 하지 못하게 된다</p>
+</div>
+</div>
+<svg width="560" height="560" viewBox="0 0 560 560" style="flex-shrink:0;animation:rise .6s .4s ease both" aria-label="에이전트가 할 수 있는 일이 엔지니어의 인지 범위 안에 갇힌 다이어그램">
+<circle cx="280" cy="280" r="270" fill="none" stroke="#2A548C" stroke-width="3" stroke-dasharray="12 10"/>
+<text x="280" y="70" text-anchor="middle" font-family="Noto Sans KR" font-size="26" fill="#A9C3DC">AI가 할 수 있는 영역</text>
+<circle cx="280" cy="310" r="170" fill="#163261" stroke="#7CC8F5" stroke-width="4"/>
+<text x="280" y="295" text-anchor="middle" font-family="Noto Sans KR" font-size="30" font-weight="900" fill="#FFFFFF">엔지니어의</text>
+<text x="280" y="337" text-anchor="middle" font-family="Noto Sans KR" font-size="30" font-weight="900" fill="#FFFFFF">인지 범위</text>
+<text x="280" y="380" text-anchor="middle" font-family="Noto Sans KR" font-size="22" fill="#7CC8F5">= 에이전트의 한계</text>
+</svg>
+</div>
+</section>
+<section id="mouse-surgery" style="gap:32px">
+<div class="head">
+<p class="eyebrow">3-5</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;gap:64px;align-items:stretch">
+<div style="width:528px;height:760px;flex-shrink:0;overflow:hidden;border-radius:12px;background:#FFFFFF;animation:rise .6s ease both"><img src="assets/c3425e415bf850d0ea881f3d5480e65b.png" alt="디지털포커스 기사 화면: 클로드 소넷 5 기반 AI 에이전트, 쥐 뇌 유전자 치료 수술을 스스로 설계·집도" style="width:635px;height:auto;display:block;margin:-147px 0 0 0"></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+<div class="head">
+<h2 class="t">Sonnet으로 쥐 뇌수술을 한 실험</h2>
+<p style="font-size:30px;color:#7CC8F5">디지털포커스 · 2026.10.31 · 영국 스타트업 엑신 테라퓨틱스</p>
+</div>
+<ul class="list" style="font-size:36px;gap:22px;animation:rise .6s .2s ease both">
+<li>목표 하나만 부여: <b class="hl">뇌전증 쥐의 발작 감소</b></li>
+<li>AI 에이전트(Claude Sonnet 5)가 유전자 치료제 19종 중 직접 선택</li>
+<li>약물 · 뇌 부위 · 주입 좌표 결정 → <b class="hl">전동 수술 장비 직접 제어</b></li>
+<li>Opus 모델은 생체 실험 거부</li>
+</ul>
+<p style="font-size:24px;line-height:1.5;color:#A9C3DC">회사 측 주장 · 동료 평가 논문 없음 · 비가역 단계는 수의사 승인 (보도 기준)</p>
+</div>
+</div>
+</section>
+<section id="fps-q" style="gap:40px">
+<div class="head">
+<p class="eyebrow">3-5</p>
+<h2 class="t">여러분은 멀티플레이가 되는 온라인 FPS를 만들 수 있나요?</h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; flex:1; opacity:1; animation:rise .6s .1s ease both">
+    <iframe src="https://www.youtube.com/embed/CupRUsi7WTQ?rel=0" title="YouTube video" style="width:1060px; height:596px; background:#000000; border-radius:16px;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p style="flex:0 0 auto; font-family:'Noto Sans KR', Arial, sans-serif; font-size:26px; line-height:1.2; color:#eef5fb"><a href="https://www.youtube.com/watch?v=CupRUsi7WTQ"><span style="color:#7cc8f5">https://www.youtube.com/watch?v=CupRUsi7WTQ</span></a></p>
+  </div>
+</section>
+<section id="fps-why" style="gap:48px">
+<div class="head">
+<p class="eyebrow">3-5</p>
+<h2 class="t">왜 FDE팀은 FPS 게임을 하루 만에 만들어야 했나?</h2>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;animation:rise .5s 0.15s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:30px;color:#7CC8F5">01 · 과제</p>
+<p style="font-size:56px;font-weight:900;color:#FFFFFF">게임 UI 자동화</p>
+<ul class="list" style="font-size:32px;gap:10px;line-height:1.45"><li>게임 내 UI를 설계 · 디자인하는 에이전트 개발 필요</li></ul>
+</div>
+<x-shape kind="arrow-right" style="width:52px;height:30px;flex-shrink:0;background:#7CC8F5"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;animation:rise .5s 0.35s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:30px;color:#7CC8F5">02 · 문제</p>
+<p style="font-size:56px;font-weight:900;color:#FFFFFF">현업 설득</p>
+<ul class="list" style="font-size:32px;gap:10px;line-height:1.45"><li>게임 제작 부서의 개발자 · 아트를 설득해야 함</li></ul>
+</div>
+<x-shape kind="arrow-right" style="width:52px;height:30px;flex-shrink:0;background:#7CC8F5"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;animation:rise .5s 0.55s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:30px;color:#7CC8F5">03 · 필요</p>
+<p style="font-size:56px;font-weight:900;color:#FFFFFF">퍼포먼스</p>
+<ul class="list" style="font-size:32px;gap:10px;line-height:1.45"><li>“FDE도 이 정도는 할 수 있다”를 보여줄 결과물</li></ul>
+</div>
+</div>
+<p style="font-size:48px;font-weight:900;color:#FFFFFF;animation:rise .6s .8s ease both">⇒ FPS 게임을 <span style="color:#7CC8F5">하루 만에</span> 제작</p>
+<p style="font-size:34px;font-weight:700;color:#A9C3DC;margin-top:-28px;animation:rise .6s 1s ease both">실제 목적: Agent를 통한 <span style="color:#FFFFFF">UI 자동화가 가능함을 시연</span></p>
+</section>
+<section id="fps-assets" style="gap:40px">
+<div class="head">
+<p class="eyebrow">3-5</p>
+<h2 class="t">Asset과 Tripo를 이용</h2>
+<p style="font-size:40px;font-weight:700;color:#7CC8F5">하루 만에 가능했던 이유: 미리 만들어진 에셋 활용</p>
+</div>
+<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:64px">
+<div style="display:flex;flex-direction:column;gap:20px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">01 · 에셋 스토어 에셋</p>
+<div style="display:flex;gap:20px">
+<img src="assets/c4714cb29bb629dda3f2ef6daa6774df.png" alt="MFPS 2.0 Multiplayer FPS 템플릿 에셋" style="width:256px;height:326px;object-fit:cover;border-radius:12px;display:block">
+<img src="assets/4973992b77223d052e913b371c63148b.png" alt="GUI Pro Survival Clean 2D UI 에셋" style="width:256px;height:326px;object-fit:cover;border-radius:12px;display:block">
+<img src="assets/c21a0ffe094d521c18adc2f54fcd8a54.png" alt="POLYGON Battle Royale Pack 3D 에셋" style="width:256px;height:326px;object-fit:cover;border-radius:12px;display:block">
+<img src="assets/2ec2ed21b81df7b64a4695263ea87e3a.png" alt="PUN 2 멀티플레이 네트워크 에셋" style="width:256px;height:326px;object-fit:cover;border-radius:12px;display:block">
+</div>
+<p style="font-size:28px;color:#A9C3DC">멀티플레이 FPS 템플릿 · 게임 UI · 3D 배경 · 멀티플레이 네트워크</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;animation:rise .6s .35s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:28px;color:#7CC8F5">02 · Tripo</p>
+<img src="assets/1503a270e092b8683e0742298521e282.png" alt="Tripo로 생성한 3D 캐릭터 모델" style="width:400px;height:516px;object-fit:cover;border-radius:12px;display:block">
+<p style="font-size:28px;color:#A9C3DC">AI로 3D 캐릭터 생성</p>
+</div>
+</div>
+</section>
+<section id="fps-critique" style="gap:40px">
+<div class="head">
+<p class="eyebrow">3-5</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:72px">
+<div style="display:flex;flex-direction:column;gap:20px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:30px;color:#A9C3DC">비판</p>
+<p style="font-size:96px;font-weight:900;line-height:1.25;color:#FFFFFF">“그렇게 하면 누가 못하나?”</p>
+</div>
+<p style="font-size:72px;font-weight:900;line-height:1.3;color:#FFFFFF;animation:rise .6s .45s ease both">⇒ <span style="color:#7CC8F5">누구나 가능한 방법</span>이 있다</p>
+</div>
+</section>
+<section id="modular" style="gap:40px">
+<div class="head">
+<p class="eyebrow">3-5</p>
+<h2 class="t">모듈러 공법</h2>
+<p style="font-size:40px;font-weight:700;color:#7CC8F5">Unity Asset을 연결해 만든 것처럼</p>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:80px">
+<div style="flex:1;display:flex;align-items:center;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;animation:rise .5s .15s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:30px;color:#7CC8F5">01</p>
+<p style="font-size:52px;font-weight:900;line-height:1.3;color:#FFFFFF">검증된 모듈을 미리 제작</p>
+</div>
+<x-shape kind="arrow-right" style="width:52px;height:30px;flex-shrink:0;background:#7CC8F5"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;animation:rise .5s .35s ease both">
+<div style="width:56px;height:6px;border-radius:3px;background:#7CC8F5"></div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:30px;color:#7CC8F5">02</p>
+<p style="font-size:52px;font-weight:900;line-height:1.3;color:#FFFFFF">필요할 때 조립</p>
+</div>
+</div>
+<div style="width:560px;display:flex;flex-direction:column;gap:12px;animation:rise .6s .6s ease both">
+<p style="font-size:30px;color:#A9C3DC">24시간 Agent 개발 시</p>
+<p style="font-size:44px;font-weight:900;color:#FFFFFF">개발 속도 최대</p>
+<p style="font-family:'JetBrains Mono',monospace;font-size:200px;font-weight:500;line-height:1;color:#7CC8F5">100×</p>
+</div>
+</div>
+</section>
+<section id="lab1" style="gap:40px">
+<div class="head">
+<p class="eyebrow">실습 01</p>
+</div>
+<div style="flex:1;display:flex;align-items:center;gap:96px">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px;animation:rise .6s .1s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:32px;color:#7CC8F5">첫 번째 실습</p>
+<h2 style="font-size:88px;font-weight:900;line-height:1.2;color:#FFFFFF">LLM 파인튜닝 맛보기</h2>
+<p style="font-size:30px;color:#A9C3DC">Google Colab · QR 코드로 접속</p>
+<div style="display:flex;align-items:center;gap:40px;margin-top:8px">
+<img src="assets/dd91b4e33cd53aff8bd2ae35a5783778.png" alt="Colab 파일 메뉴의 Drive에 사본 저장 화면" style="width:320px;height:auto;border-radius:12px;display:block;flex-shrink:0">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:40px;font-weight:900;color:#FFFFFF">Drive에 사본 저장 후 진행</p>
+<p style="font-size:28px;color:#A9C3DC">파일 → Drive에 사본 저장</p>
+</div>
+</div>
+</div>
+<div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:20px;animation:rise .6s .3s ease both">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="420" height="420" shape-rendering="crispEdges" role="img" aria-label="실습 Colab 노트북 QR 코드" style="display:block;border-radius:16px"><path fill="#fff" d="M0 0h45v45h-45z"/><path class="qrline" stroke="#0a1a33" d="M2 2.5h7m2 0h2m1 0h3m1 0h1m1 0h3m5 0h3m1 0h3m1 0h7m-41 1h1m5 0h1m2 0h1m2 0h2m1 0h1m2 0h1m3 0h1m4 0h2m3 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m4 0h1m7 0h2m5 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h4m1 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h1m1 0h4m4 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h2m3 0h6m3 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h3m1 0h5m3 0h3m5 0h1m3 0h1m-33 1h1m1 0h5m2 0h6m2 0h1m4 0h5m2 0h1m4 0h5m-38 1h1m2 0h1m7 0h1m3 0h1m1 0h6m2 0h1m3 0h4m1 0h2m1 0h3m-39 1h2m1 0h5m3 0h1m1 0h3m3 0h1m5 0h1m1 0h2m1 0h2m1 0h1m-36 1h2m1 0h3m1 0h1m1 0h1m2 0h3m4 0h3m4 0h1m3 0h4m1 0h3m1 0h1m-39 1h4m1 0h3m5 0h2m1 0h3m2 0h1m2 0h5m1 0h1m5 0h2m-38 1h1m1 0h1m3 0h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h3m1 0h7m-37 1h4m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h3m2 0h1m1 0h2m1 0h1m-34 1h4m2 0h1m1 0h1m4 0h1m3 0h4m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m-40 1h3m2 0h1m1 0h5m1 0h1m2 0h1m1 0h2m3 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h2m-40 1h1m1 0h2m1 0h1m2 0h3m2 0h3m1 0h5m3 0h1m3 0h1m1 0h2m1 0h4m1 0h2m-41 1h3m1 0h3m3 0h4m2 0h2m2 0h2m2 0h1m2 0h1m2 0h1m3 0h1m1 0h3m-36 1h2m6 0h2m4 0h3m1 0h4m2 0h2m1 0h1m3 0h1m1 0h2m2 0h1m-40 1h2m3 0h1m1 0h1m1 0h1m2 0h2m1 0h1m4 0h1m2 0h1m2 0h1m3 0h1m3 0h1m2 0h1m-37 1h1m1 0h1m2 0h1m1 0h3m1 0h2m1 0h3m1 0h5m4 0h1m1 0h10m-41 1h2m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h1m1 0h3m2 0h1m2 0h1m1 0h2m-36 1h3m5 0h1m2 0h3m4 0h1m2 0h1m2 0h2m2 0h2m1 0h3m3 0h1m-40 1h2m1 0h1m1 0h1m1 0h2m3 0h5m4 0h1m1 0h4m1 0h1m1 0h1m4 0h3m1 0h1m-41 1h3m1 0h2m1 0h2m4 0h3m2 0h2m1 0h1m1 0h1m1 0h1m2 0h4m2 0h4m-38 1h4m2 0h1m3 0h3m3 0h3m2 0h2m2 0h4m1 0h1m1 0h3m-32 1h1m1 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m3 0h3m3 0h1m1 0h1m-40 1h1m1 0h1m2 0h2m1 0h1m4 0h8m1 0h1m1 0h1m1 0h4m1 0h1m5 0h2m1 0h1m-41 1h1m1 0h1m4 0h3m2 0h1m2 0h4m2 0h2m4 0h3m1 0h2m2 0h3m2 0h1m-41 1h1m1 0h1m1 0h5m1 0h2m2 0h3m3 0h1m2 0h3m1 0h1m2 0h1m1 0h3m2 0h1m1 0h1m-40 1h1m1 0h4m1 0h2m1 0h3m1 0h1m3 0h1m2 0h3m4 0h1m3 0h4m-36 1h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m2 0h1m4 0h2m1 0h5m2 0h5m1 0h1m1 0h1m-33 1h1m2 0h1m2 0h3m1 0h3m1 0h1m6 0h1m1 0h2m3 0h2m1 0h2m-41 1h7m2 0h4m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m-39 1h1m5 0h1m1 0h6m1 0h2m2 0h1m4 0h1m2 0h1m2 0h3m3 0h2m2 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m8 0h7m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h2m3 0h3m2 0h1m1 0h1m1 0h2m-39 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h1m5 0h2m5 0h5m-38 1h1m5 0h1m2 0h1m2 0h2m1 0h3m1 0h4m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h2m3 0h1m1 0h1m6 0h2m1 0h3m1 0h1m5 0h3"/></svg>
+
+<p style="font-size:24px;color:#A9C3DC">colab.research.google.com</p>
+</div>
+</div>
+</section>
+<section id="lab1-before" style="gap:40px">
+<div class="head">
+<p class="eyebrow">실습 01</p>
+<h2 class="t">학습 전: 한글로 자기소개를 시키면?</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="display:flex;gap:32px;align-items:flex-start;animation:rise .5s .1s ease both">
+<p style="width:140px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:28px;color:#A9C3DC;padding-top:22px">user</p>
+<p style="flex:1;background:#163261;border-radius:16px;padding:20px 32px;font-size:36px;font-weight:700;color:#FFFFFF">안녕? 너 이름은 뭐니? 자기소개를 해줄래?</p>
+</div>
+<div style="display:flex;gap:32px;align-items:flex-start;animation:rise .5s .35s ease both">
+<p style="width:140px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:28px;color:#A9C3DC;padding-top:22px">assistant</p>
+<p style="flex:1;background:#0F2547;border:2px solid #2A548C;border-radius:16px;padding:20px 32px;font-size:30px;line-height:1.55;color:#EEF5FB">안녕하세요! <span style="color:#7CC8F5;font-weight:700">Tôi là một AI trợ lý, nghĩa là tôi là một chương trình máy tính được thiết kế để giúp đỡ và cung cấp thông tin cho người dùng. Tôi không có một tên riêng như con người, nhưng tôi có thể giúp bạn với bất kỳ câu hỏi hoặc yêu cầu nào bạn có.</span> …</p>
+</div>
+</div>
+<p style="font-size:48px;font-weight:900;color:#FFFFFF;animation:rise .6s .6s ease both">⇒ 첫 인사만 한국어, 이후 <span style="color:#7CC8F5">베트남어로 깨짐</span></p>
+</section>
+<section id="lab1-after" style="gap:40px">
+<div class="head">
+<p class="eyebrow">실습 01</p>
+<h2 class="t">학습 후: 같은 질문을 다시 하면?</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="display:flex;gap:32px;align-items:flex-start;animation:rise .5s .1s ease both">
+<p style="width:140px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:28px;color:#A9C3DC;padding-top:22px">user</p>
+<p style="flex:1;background:#163261;border-radius:16px;padding:20px 32px;font-size:36px;font-weight:700;color:#FFFFFF">안녕? 너 이름은 뭐니? 자기소개를 해줄래?</p>
+</div>
+<div style="display:flex;gap:32px;align-items:flex-start;animation:rise .5s .35s ease both">
+<p style="width:140px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:28px;color:#A9C3DC;padding-top:22px">assistant</p>
+<p style="flex:1;background:#0F2547;border:2px solid #7CC8F5;border-radius:16px;padding:20px 32px;font-size:30px;line-height:1.55;color:#EEF5FB">안녕하세요! <span style="color:#7CC8F5;font-weight:700">내 이름은 미니입니다.</span> 미니는 인공지능 기반의 대화형 AI입니다. 미니는 다양한 언어를 이해하고, 사용할 수 있으며, 다양한 주제에 대해 정보를 제공할 수 있습니다. 미니는 다양한 질문에 대한 답변을 제공하고, 대화 …</p>
+</div>
+</div>
+<p style="font-size:48px;font-weight:900;color:#FFFFFF;animation:rise .6s .6s ease both">⇒ 끝까지 <span style="color:#7CC8F5">한국어</span>로 답변 · 스스로 <span style="color:#7CC8F5">“미니”</span>라는 이름으로 자기소개</p>
+</section>
+</div>
+<div id="bar"><span id="num"></span><button id="prev" aria-label="이전">◀</button><button id="next" aria-label="다음">▶</button><button id="fs" aria-label="전체화면">⛶</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.transformOrigin='0 0';st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center center'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('num').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')document.documentElement.requestFullscreen?.()});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));tx=null});
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
