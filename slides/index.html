@@ -5339,6 +5339,192 @@ print(reply)
 </div>
 </div>
 </section>
+<section id="deploy-flow" style="gap:24px">
+<div class="head">
+<p class="eyebrow">배포 과정 · GitHub Actions</p>
+<h2 class="t">GitHub Actions 배포 흐름 · 9단계</h2>
+</div>
+<svg class="dfsvg" style="display:block;width:1664px;height:auto;flex-shrink:0;animation:rise .6s .1s ease both" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1664 650" role="img" aria-label="Mento GitHub Actions 배포 흐름: 개발자 PC에서 Run workflow, GitHub 러너가 이미지를 굽고 압축, SSH로 서버에 전송, 서버가 remote-deploy.sh로 컨테이너 실행, 밖에서 health 확인">
+<style>
+.dfsvg text{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif;}
+.dfsvg .dft{font-size:32px;font-weight:700;fill:#EEF5FB}
+.dfsvg .dfs{font-size:24px;fill:#A9C3DC}
+.dfsvg .dfb{font-size:28px;font-weight:700;fill:#EEF5FB}
+.dfsvg .dfm{font-family:'JetBrains Mono',Consolas,monospace;font-size:24px;fill:#7CC8F5}
+.dfsvg .dfn{font-size:24px;font-weight:700;fill:#0A1A33}
+.dfsvg .dfc1{font-size:24px;font-weight:700;fill:#EEF5FB}
+.dfsvg .dfcard{fill:#163261;stroke:#2A548C;stroke-width:2}
+.dfsvg .dfchip{fill:#0F2547;stroke:#2A548C;stroke-width:2}
+.dfsvg .dfar{stroke:#7CC8F5;stroke-width:4;fill:none}
+</style>
+<defs><marker id="dfh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7CC8F5"/></marker></defs>
+<rect width="1664" height="650" fill="#0A1A33"/>
+
+<rect class="dfcard" x="0" y="0" width="560" height="296" rx="16"/>
+<text class="dft" x="32" y="54">개발자 PC</text>
+<text class="dfm" x="32" y="92">escon1004/mento-task-manager</text>
+<circle cx="52" cy="166" r="20" fill="#7CC8F5"/><text class="dfn" x="52" y="174" text-anchor="middle">1</text>
+<text class="dfb" x="86" y="176">코드를 main에 push</text>
+<circle cx="52" cy="230" r="20" fill="#7CC8F5"/><text class="dfn" x="52" y="238" text-anchor="middle">2</text>
+<text class="dfb" x="86" y="240">Actions 탭 → Run workflow</text>
+<text class="dfs" x="86" y="276">수동 실행 · 쓰기 권한자만</text>
+
+<path class="dfar" d="M568 148H654" marker-end="url(#dfh)"/>
+
+<rect class="dfcard" x="664" y="0" width="1000" height="296" rx="16"/>
+<text class="dft" x="696" y="54">GitHub Actions 러너</text>
+<text class="dfs" x="696" y="92">ubuntu-latest · checkout → Build image → SSH setup</text>
+<circle cx="716" cy="160" r="20" fill="#7CC8F5"/><text class="dfn" x="716" y="168" text-anchor="middle">3</text>
+<text class="dfb" x="750" y="170">코드 받기</text>
+<text class="dfm" x="750" y="204">actions/checkout</text>
+<circle cx="716" cy="236" r="20" fill="#7CC8F5"/><text class="dfn" x="716" y="244" text-anchor="middle">4</text>
+<text class="dfb" x="750" y="246">이미지 빌드 (폴더 4개)</text>
+<text class="dfm" x="750" y="280">docker build → mento:latest</text>
+<circle cx="1196" cy="160" r="20" fill="#7CC8F5"/><text class="dfn" x="1196" y="168" text-anchor="middle">5</text>
+<text class="dfb" x="1230" y="170">이미지 압축</text>
+<text class="dfm" x="1230" y="204">docker save | gzip</text>
+<circle cx="1196" cy="236" r="20" fill="#7CC8F5"/><text class="dfn" x="1196" y="244" text-anchor="middle">6</text>
+<text class="dfb" x="1230" y="246">SSH 키 준비</text>
+<text class="dfm" x="1230" y="280">Secret · DEPLOY_SSH_KEY</text>
+
+<path class="dfar" d="M900 302V346" marker-end="url(#dfh)"/>
+<circle cx="944" cy="326" r="20" fill="#7CC8F5"/><text class="dfn" x="944" y="334" text-anchor="middle">7</text>
+<text class="dfc1" x="978" y="334">SSH로 파일 3개 전송 → 서버 /tmp</text>
+<text class="dfs" x="1362" y="334">이미지 · 설정 · 스크립트</text>
+
+<rect class="dfcard" x="664" y="354" width="1000" height="296" rx="16"/>
+<text class="dft" x="696" y="408">운영 서버</text>
+<text class="dfs" x="696" y="446">Upload and run · Ubuntu 24.04 · Docker · /opt/mento</text>
+<circle cx="716" cy="510" r="20" fill="#7CC8F5"/><text class="dfn" x="716" y="518" text-anchor="middle">8</text>
+<text class="dfb" x="750" y="520">remote-deploy.sh 실행 · 4단계</text>
+<rect class="dfchip" x="696" y="548" width="210" height="76" rx="12"/>
+<text class="dfc1" x="801" y="580" text-anchor="middle">.env 만들기</text><text class="dfs" x="801" y="610" text-anchor="middle">처음 한 번만</text>
+<path class="dfar" d="M910 586H932" marker-end="url(#dfh)"/>
+<rect class="dfchip" x="938" y="548" width="210" height="76" rx="12"/>
+<text class="dfc1" x="1043" y="580" text-anchor="middle">docker load</text><text class="dfs" x="1043" y="610" text-anchor="middle">이미지 풀기</text>
+<path class="dfar" d="M1152 586H1174" marker-end="url(#dfh)"/>
+<rect class="dfchip" x="1180" y="548" width="210" height="76" rx="12"/>
+<text class="dfc1" x="1285" y="580" text-anchor="middle">compose up</text><text class="dfs" x="1285" y="610" text-anchor="middle">컨테이너 3개</text>
+<path class="dfar" d="M1394 586H1416" marker-end="url(#dfh)"/>
+<rect class="dfchip" x="1422" y="548" width="210" height="76" rx="12"/>
+<text class="dfc1" x="1527" y="580" text-anchor="middle">상태 확인</text><text class="dfs" x="1527" y="610" text-anchor="middle">준비될 때까지</text>
+
+<path class="dfar" d="M656 502H570" marker-end="url(#dfh)"/>
+
+<rect class="dfcard" x="0" y="354" width="560" height="296" rx="16"/>
+<text class="dft" x="32" y="408">배포 확인</text>
+<text class="dfs" x="32" y="446">Health check through Caddy</text>
+<circle cx="52" cy="510" r="20" fill="#7CC8F5"/><text class="dfn" x="52" y="518" text-anchor="middle">9</text>
+<text class="dfb" x="86" y="520">외부 주소로 확인</text>
+<text class="dfm" x="86" y="556">https://&lt;domain&gt;/api/v1/health</text>
+<circle cx="94" cy="588" r="8" fill="#7BE0A8"/><text class="dfc1" x="114" y="596">성공 → 배포 완료</text>
+<circle cx="94" cy="626" r="8" fill="#FF9A8B"/><text class="dfc1" x="114" y="634">실패 → 서버 로그 60줄 출력</text>
+</svg>
+</section>
+<section id="deploy-server" style="gap:24px">
+<div class="head">
+<p class="eyebrow">배포 과정 · 운영 서버</p>
+<h2 class="t">서버 구성 · 요청 경로</h2>
+</div>
+<svg class="dssvg" style="display:block;width:1664px;height:auto;flex-shrink:0;animation:rise .6s .1s ease both" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1664 420" role="img" aria-label="요청 경로: 브라우저 → Cloudflare → 서버의 Caddy(443) → 내부망 → compose 프로젝트 mento의 backend 4000, agent 4100, mcp 4200. DB와 .env는 서버 /opt/mento에 보관">
+<style>
+.dssvg text{font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif;}
+.dssvg .dsb{font-size:28px;font-weight:700;fill:#EEF5FB}
+.dssvg .dsc1{font-size:24px;font-weight:700;fill:#EEF5FB}
+.dssvg .dss{font-size:24px;fill:#A9C3DC}
+.dssvg .dsm{font-family:'JetBrains Mono',Consolas,monospace;font-size:24px;fill:#7CC8F5}
+.dssvg .dscard{fill:#163261;stroke:#2A548C;stroke-width:2}
+.dssvg .dsar{stroke:#7CC8F5;stroke-width:4;fill:none}
+</style>
+<defs><marker id="dsh2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7CC8F5"/></marker></defs>
+<rect width="1664" height="420" fill="#0A1A33"/>
+<rect x="572" y="0" width="1092" height="420" rx="20" fill="#0F2547" stroke="#2A548C" stroke-width="2"/>
+
+<rect class="dscard" x="0" y="150" width="190" height="120" rx="14"/>
+<text class="dsb" x="95" y="202" text-anchor="middle">브라우저</text>
+<text class="dss" x="95" y="238" text-anchor="middle">사용자</text>
+<path class="dsar" d="M196 210H250" marker-end="url(#dsh2)"/>
+
+<rect class="dscard" x="256" y="150" width="220" height="120" rx="14"/>
+<text class="dsb" x="366" y="202" text-anchor="middle">Cloudflare</text>
+<text class="dss" x="366" y="238" text-anchor="middle">DNS · HTTPS</text>
+<path class="dsar" d="M482 210H598" marker-end="url(#dsh2)"/>
+<text class="dsm" x="520" y="194" text-anchor="middle">443</text>
+
+<text class="dsb" x="604" y="48">운영 서버 · Docker</text>
+
+<rect class="dscard" x="604" y="150" width="190" height="120" rx="14"/>
+<text class="dsb" x="699" y="202" text-anchor="middle">Caddy</text>
+<text class="dss" x="699" y="238" text-anchor="middle">리버스 프록시</text>
+<path class="dsar" d="M800 210H918" marker-end="url(#dsh2)"/>
+<text class="dss" x="858" y="194" text-anchor="middle">내부망</text>
+
+<rect x="900" y="80" width="740" height="220" rx="16" fill="none" stroke="#7CC8F5" stroke-width="2" stroke-dasharray="10 8"/>
+<text class="dss" x="924" y="118">compose 프로젝트 mento · 외부 포트 없음</text>
+
+<rect class="dscard" x="924" y="140" width="230" height="140" rx="14"/>
+<text class="dsb" x="1039" y="186" text-anchor="middle">백엔드</text>
+<text class="dsm" x="1039" y="222" text-anchor="middle">mento-backend</text>
+<text class="dss" x="1039" y="258" text-anchor="middle">화면 + API · :4000</text>
+<path class="dsar" d="M1158 210H1180" marker-end="url(#dsh2)"/>
+<rect class="dscard" x="1186" y="140" width="210" height="140" rx="14"/>
+<text class="dsb" x="1291" y="186" text-anchor="middle">Agent</text>
+<text class="dsm" x="1291" y="222" text-anchor="middle">mento-agent</text>
+<text class="dss" x="1291" y="258" text-anchor="middle">LLM 대화 · :4100</text>
+<path class="dsar" d="M1400 210H1422" marker-end="url(#dsh2)"/>
+<rect class="dscard" x="1428" y="140" width="200" height="140" rx="14"/>
+<text class="dsb" x="1528" y="186" text-anchor="middle">MCP</text>
+<text class="dsm" x="1528" y="222" text-anchor="middle">mento-mcp</text>
+<text class="dss" x="1528" y="258" text-anchor="middle">도구 25개 · :4200</text>
+
+<path class="dsar" d="M1039 284V312" marker-end="url(#dsh2)"/>
+<rect class="dscard" x="924" y="318" width="340" height="80" rx="12"/>
+<text class="dsc1" x="948" y="350">SQLite · 볼륨</text>
+<text class="dsm" x="948" y="384">/opt/mento/data</text>
+<rect class="dscard" x="1290" y="318" width="334" height="80" rx="12"/>
+<text class="dsc1" x="1314" y="350">비밀값 .env</text>
+<text class="dsm" x="1314" y="384">/opt/mento/.env</text>
+<text class="dss" x="604" y="350">재배포 시</text>
+<text class="dss" x="604" y="384">데이터 · .env 유지</text>
+</svg>
+
+<div style="display:flex;gap:24px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:22px 26px;background:#163261;border:1px solid #2A548C;border-radius:14px;animation:rise .6s 0.2s ease both">
+<p style="font-size:28px;font-weight:900;color:#FFFFFF;word-break:keep-all"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:10px">01</span>실행 방식</p>
+<p style="font-size:24px;line-height:1.45;color:#A9C3DC;word-break:keep-all">workflow_dispatch (수동 실행)<br>concurrency · 동시 실행 1개</p>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:22px 26px;background:#163261;border:1px solid #2A548C;border-radius:14px;animation:rise .6s 0.3s ease both">
+<p style="font-size:28px;font-weight:900;color:#FFFFFF;word-break:keep-all"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:10px">02</span>빌드 위치</p>
+<p style="font-size:24px;line-height:1.45;color:#A9C3DC;word-break:keep-all">GitHub 러너에서 docker build<br>서버는 docker load만</p>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:22px 26px;background:#163261;border:1px solid #2A548C;border-radius:14px;animation:rise .6s 0.4s ease both">
+<p style="font-size:28px;font-weight:900;color:#FFFFFF;word-break:keep-all"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:10px">03</span>비밀값</p>
+<p style="font-size:24px;line-height:1.45;color:#A9C3DC;word-break:keep-all">Secret · DEPLOY_SSH_KEY<br>Variable · DEPLOY_HOST<br>Variable · DEPLOY_USER<br>서버 .env · 권한 600</p>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:22px 26px;background:#163261;border:1px solid #2A548C;border-radius:14px;animation:rise .6s 0.5s ease both">
+<p style="font-size:28px;font-weight:900;color:#FFFFFF;word-break:keep-all"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:10px">04</span>데이터</p>
+<p style="font-size:24px;line-height:1.45;color:#A9C3DC;word-break:keep-all">/opt/mento/data 볼륨<br>시드는 빈 DB일 때만</p>
+</div>
+</div>
+</section>
+<section id="deploy-issues" style="gap:24px">
+<div class="head">
+<p class="eyebrow">배포 과정 · 겪은 문제</p>
+<h2 class="t">문제 · 원인 · 해결</h2>
+</div>
+<div style="flex-shrink:0;display:grid;grid-template-columns:440px 1fr 1fr;background:#163261;border:1px solid #2A548C;border-radius:14px;overflow:hidden;animation:rise .6s .1s ease both">
+<div style="padding:14px 22px;font-size:24px;font-weight:700;color:#7CC8F5;background:#0F2547">문제</div><div style="padding:14px 22px;font-size:24px;font-weight:700;color:#7CC8F5;background:#0F2547">원인</div><div style="padding:14px 22px;font-size:24px;font-weight:700;color:#7CC8F5;background:#0F2547">해결</div>
+<div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#FFFFFF;font-weight:700"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:12px">1</span>Cloudflare 525</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#A9C3DC">DNS 레코드만 있고 Caddy에 도메인 사이트 블록 없음 → 인증서 없음</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#EEF5FB">Caddy 사이트 블록 추가 · reload → Let's Encrypt 인증서 자동 발급</div>
+<div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#FFFFFF;font-weight:700"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:12px">2</span>nginx 사용 불가</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#A9C3DC">80/443 포트를 같은 서버 앱의 Caddy가 사용 중</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#EEF5FB">새 웹서버 대신 기존 Caddy에 사이트 블록 추가</div>
+<div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#FFFFFF;font-weight:700"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:12px">3</span>운영 서버 빌드 부하</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#A9C3DC">같은 서버에서 게임 운영 중</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#EEF5FB">GitHub Actions에서 이미지 빌드 · docker save / load로 전달</div>
+<div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#FFFFFF;font-weight:700"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:12px">4</span>공개 레포의 고정 시드 비밀번호</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#A9C3DC">seed.ts에 비밀번호 고정</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#EEF5FB">SEED_PASSWORD 사용 · 서버 .env에 생성 · 로그 출력 없음</div>
+<div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#FFFFFF;font-weight:700"><span style="font-family:'JetBrains Mono',monospace;color:#7CC8F5;margin-right:12px">5</span>공유 네트워크 서비스 이름 충돌</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#A9C3DC">compose 서비스 이름 = 네트워크 DNS 이름 · 기존 backend 존재</div><div style="padding:12px 22px;font-size:24px;line-height:1.4;word-break:keep-all;border-top:1px solid #2A548C;color:#EEF5FB">mento- 접두사로 변경 · 배포 전 리뷰에서 발견</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;animation:rise .6s .3s ease both">
+<p style="font-size:24px;font-weight:700;color:#FFFFFF">레포에 추가한 파일 <span style="font-weight:400;color:#A9C3DC">· mento-task-manager PR #1</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;background:#0F2547;border:2px solid #2A548C;border-radius:10px;padding:6px 14px">.github/workflows/deploy.yml</span><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;background:#0F2547;border:2px solid #2A548C;border-radius:10px;padding:6px 14px">deploy/Dockerfile</span><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;background:#0F2547;border:2px solid #2A548C;border-radius:10px;padding:6px 14px">deploy/docker-compose.yml</span><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;background:#0F2547;border:2px solid #2A548C;border-radius:10px;padding:6px 14px">deploy/remote-deploy.sh</span><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;background:#0F2547;border:2px solid #2A548C;border-radius:10px;padding:6px 14px">.dockerignore</span><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;background:#0F2547;border:2px solid #2A548C;border-radius:10px;padding:6px 14px">.gitattributes</span></div>
+</div>
+</section>
 <section id="homework" style="gap:28px">
 <div class="head">
 <p class="eyebrow">숙제</p>
