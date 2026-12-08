@@ -1,0 +1,30 @@
+# 4강 실습 05 · CI · 테스트 자동 실행
+# 언제: main 이외 브랜치 push · Pull Request · deploy.yml 이 호출할 때(workflow_call)
+# 하는 일: Python 설치 → 패키지 설치 → pytest
+name: ci
+
+on:
+  push:
+    branches-ignore: [main]   # main 은 deploy.yml 이 테스트 + 배포를 함께 실행
+  pull_request:
+  workflow_call:              # deploy.yml 에서 "테스트 먼저" 로 재사용
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Test
+        env:
+          FAIL_DEMO: ${{ vars.FAIL_DEMO }}   # 실패 실습: 저장소 Variables 에 FAIL_DEMO=1
+        run: pytest -v

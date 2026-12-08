@@ -1,0 +1,21 @@
+# 4강 실습 06 · Task API · Docker Compose
+#
+#   로컬:  docker compose up -d --build        →  http://localhost:8000/api/health
+#   서버:  scripts/remote_deploy.sh 가 /opt/taskapi 에서 docker compose up -d --no-build 실행
+#          (이미지는 GitHub Actions 에서 빌드해 docker load 로 받음)
+name: taskapi
+
+services:
+  api:
+    build: .
+    image: taskapi:latest
+    environment:
+      APP_VERSION: ${APP_VERSION:-dev}     # 배포 때 커밋 해시 → /api/health 에서 확인
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped

@@ -1,0 +1,63 @@
+# 4강 실습 06 · CD · main 에 push 되면 테스트 통과 후 서버에 배포
+# 1) test   : ci.yml 재사용 (실패하면 배포 안 함)
+# 2) deploy : 이미지 빌드 → docker save → scp 로 서버 /tmp 에 업로드 → ssh 로 scripts/remote_deploy.sh 실행
+# 3) 헬스 체크 : http://SERVER_HOST:8000/api/health 가 200 인지 확인
+# 필요한 Secrets (Settings → Secrets and variables → Actions):
+#   SERVER_HOST  서버 IP 또는 도메인
+#   SERVER_USER  SSH 접속 사용자 (예: ubuntu)
+#   SSH_KEY      SSH 개인키 전체 (-----BEGIN ... 부터 END ... 까지)
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # Actions 화면에서 수동 실행
+
+concurrency:                  # 배포가 겹치지 않게 하나씩
+  group: deploy-taskapi
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test               # 테스트가 통과해야 실행
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: |
+          docker build -t taskapi:latest .
+          docker save taskapi:latest | gzip -1 > taskapi-image.tar.gz
+          ls -la taskapi-image.tar.gz
+
+      - name: SSH setup
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload and run
+        env:
+          TARGET: ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}
+        run: |
+          SSH="-i $HOME/.ssh/id_deploy -o BatchMode=yes"
+          scp $SSH taskapi-image.tar.gz        "$TARGET:/tmp/taskapi-image.tar.gz"
+          scp $SSH docker-compose.yml          "$TARGET:/tmp/taskapi-compose.yml"
+          scp $SSH scripts/remote_deploy.sh    "$TARGET:/tmp/taskapi-remote-deploy.sh"
+          ssh $SSH "$TARGET" "APP_VERSION=${GITHUB_SHA::7} sh /tmp/taskapi-remote-deploy.sh"
+
+      - name: Health check
+        run: |
+          URL="http://${{ secrets.SERVER_HOST }}:8000/api/health"
+          for i in $(seq 1 20); do
+            if curl -fs --max-time 5 "$URL"; then echo; echo "OK $URL"; exit 0; fi
+            echo "wait ($i)"; sleep 3
+          done
+          echo "::error::$URL 가 응답하지 않음"; exit 1
