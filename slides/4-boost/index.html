@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE 특강 4강 보강 — 17기 사례 AXcellent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:flex}
+ul.list{list-style:none} ul.list li{position:relative;padding-left:1.1em} ul.list li::before{content:"";position:absolute;left:.15em;top:.62em;width:.32em;height:.32em;border-radius:50%;background:#7CC8F5}
+table{border-collapse:collapse} .tb th,.tb td{text-align:left;padding:14px 20px;border-bottom:1px solid #2A548C}
+a{color:inherit}
+x-shape{display:inline-block;flex-shrink:0}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+x-shape[kind="arrow-down"]{clip-path:polygon(32% 0,68% 0,68% 58%,100% 58%,50% 100%,0 58%,32% 58%)}
+x-icon{display:inline-block;flex-shrink:0;background:currentColor}
+x-icon[name="Lock"]{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M7%2011V7a5%205%200%200%201%2010%200v4%22/%3E%3C/svg%3E") center/contain no-repeat;}x-icon[name="Users"]{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22/%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22/%3E%3Cpath%20d%3D%22M16%203.13a4%204%200%200%201%200%207.75%22/%3E%3C/svg%3E") center/contain no-repeat;}x-icon[name="Wrench"]{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94l-3.76%203.76z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.7%206.3a1%201%200%200%200%200%201.4l1.6%201.6a1%201%200%200%200%201.4%200l3.77-3.77a6%206%200%200%201-7.94%207.94l-6.91%206.91a2.12%202.12%200%200%201-3-3l6.91-6.91a6%206%200%200%201%207.94-7.94l-3.76%203.76z%22/%3E%3C/svg%3E") center/contain no-repeat;}x-icon[name="Warning"]{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3%22/%3E%3Cpath%20d%3D%22M12%209v4%22/%3E%3Cpath%20d%3D%22M12%2017h.01%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3%22/%3E%3Cpath%20d%3D%22M12%209v4%22/%3E%3Cpath%20d%3D%22M12%2017h.01%22/%3E%3C/svg%3E") center/contain no-repeat;}
+#bar{position:fixed;right:16px;bottom:12px;font:14px 'JetBrains Mono',monospace;color:#A9C3DC;opacity:.6;user-select:none;z-index:9}
+#bar button{background:none;border:1px solid #2A548C;color:#A9C3DC;border-radius:6px;padding:4px 10px;margin-left:6px;cursor:pointer}
+:root{
+  --bg:#0A1A33;
+  --bg2:#0F2547;
+  --panel:#163261;
+  --line:#2A548C;
+  --sky:#7CC8F5;
+  --sky-deep:#4FA9E0;
+  --fg:#EEF5FB;
+  --soft:#A9C3DC;
+}
+body{font-family:'Noto Sans KR',Arial,sans-serif;}
+section{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',Arial,sans-serif;padding:128px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px;}
+.alt{background:var(--bg2);}
+.foot{padding:128px 128px 160px;}
+
+.head{display:flex;flex-direction:column;gap:16px;animation:rise .6s ease both;}
+.eyebrow{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;font-weight:500;letter-spacing:4px;color:var(--sky);}
+.t{font-size:64px;font-weight:700;line-height:1.2;color:var(--fg);}
+.sub{font-size:32px;line-height:1.5;color:var(--soft);}
+.body{font-size:32px;line-height:1.55;color:var(--soft);}
+.hl{color:var(--sky);}
+.list{font-size:32px;line-height:1.55;color:var(--soft);display:flex;flex-direction:column;gap:12px;}
+.src{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--soft);opacity:.75;}
+
+.content{display:flex;flex-direction:column;gap:32px;animation:rise .6s .15s ease both;}
+.cards{display:flex;gap:32px;animation:rise .6s .2s ease both;}
+.card{flex:1;background:var(--panel);border-top:6px solid var(--sky);border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px;}
+.card .ct{font-size:40px;font-weight:700;line-height:1.3;color:var(--fg);}
+.card .cb{font-size:28px;line-height:1.5;color:var(--soft);}
+.card .ck{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:var(--sky);letter-spacing:2px;}
+
+.tb{width:100%;font-size:28px;color:var(--fg);animation:rise .6s .15s ease both;}
+.tb .hr{background:var(--panel);}
+.tb .hi{background:#123059;}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;animation:rise .6s .15s ease both;}
+.stat{background:var(--panel);border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:12px;}
+.stat .n{font-size:96px;font-weight:900;line-height:1.1;color:var(--sky);}
+.stat .l{font-size:28px;line-height:1.45;color:var(--fg);}
+.stat .s{font-size:24px;line-height:1.4;color:var(--soft);}
+
+/* 구간 표지 */
+.divider{background:var(--bg2);justify-content:center;gap:24px;}
+.divider .num{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:200px;font-weight:500;line-height:1;color:var(--sky);animation:rise .7s ease both;}
+.divider .dt{font-size:96px;font-weight:900;line-height:1.2;color:var(--fg);animation:rise .7s .15s ease both;}
+
+/* 질문 한 장 */
+.q{justify-content:center;gap:40px;}
+.q .qt{font-size:96px;font-weight:900;line-height:1.3;color:var(--fg);animation:rise .7s .1s ease both;}
+.q .qs{font-size:40px;line-height:1.5;color:var(--soft);animation:rise .7s .25s ease both;}
+.qbar{width:120px;height:8px;background:var(--sky);border-radius:4px;animation:grow .7s ease both;}
+
+/* 강조 한 장 (하늘색) */
+.accent{background:var(--sky);color:var(--bg);justify-content:center;gap:40px;}
+.accent .eyebrow{color:#0E3A66;}
+.accent .at{font-size:96px;font-weight:900;line-height:1.3;color:var(--bg);animation:rise .7s .1s ease both;}
+.accent .as{font-size:40px;line-height:1.5;color:#173A63;animation:rise .7s .25s ease both;}
+
+/* 표지 */
+.cover{justify-content:flex-end;gap:32px;}
+.cover .ct1{font-size:140px;font-weight:900;line-height:1.1;color:var(--fg);animation:rise .8s .1s ease both;}
+.cover .ct2{font-size:44px;line-height:1.4;color:var(--sky);animation:rise .8s .25s ease both;}
+.cover .glow{position:absolute;left:1180px;top:120px;width:620px;height:620px;}
+
+/* 흐름도 */
+.flow{display:flex;align-items:stretch;gap:16px;animation:rise .6s .2s ease both;}
+.fbox{flex:1;background:var(--panel);border-radius:12px;padding:28px 20px;display:flex;flex-direction:column;gap:8px;justify-content:center;}
+.fbox .fk{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:var(--sky);}
+.fbox .fv{font-size:28px;line-height:1.4;color:var(--fg);font-weight:700;}
+.farrow{width:40px;height:20px;align-self:center;}
+
+.vs{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:56px;font-weight:500;color:var(--sky);align-self:center;}
+.quote{border-left:8px solid var(--sky);padding:16px 0 16px 40px;font-size:48px;font-weight:700;line-height:1.4;color:var(--fg);animation:rise .6s .2s ease both;}
+
+@keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes grow{from{opacity:0;transform:scaleX(.2);}to{opacity:1;transform:scaleX(1);}}
+
+video{display:block}
+</style></head><body>
+<div id="stage">
+<section id="cover" class="cover">
+<svg class="glow" aria-label="" width="620" height="620" viewBox="0 0 620 620"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7CC8F5" stop-opacity=".35"/><stop offset="1" stop-color="#7CC8F5" stop-opacity="0"/></radialGradient></defs><circle cx="310" cy="310" r="310" fill="url(#g)"/><circle cx="310" cy="310" r="180" fill="none" stroke="#7CC8F5" stroke-opacity=".5" stroke-width="2"/><circle cx="310" cy="310" r="250" fill="none" stroke="#7CC8F5" stroke-opacity=".25" stroke-width="2"/><circle cx="310" cy="310" r="10" fill="#7CC8F5"/></svg>
+<p class="eyebrow">FDE 특강 · 4강 보강</p>
+<h1 class="ct1">17기 사례 · AXcellent</h1>
+<p class="ct2">17기 2팀 최종발표 정리 · A2A 기반 Multi Agent 업무 자동화</p>
+</section>
+<section id="qa-1">
+<div class="head">
+<p class="eyebrow">질문 1</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:50px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 27px">지금 영화 추천 에이전트를 만들고 있습니다. 사용자가 질문할 때 LLM이 잘 모르는 표현이 자주 들어옵니다.</p><p style="margin:0 0 27px">예를 들면 신조어, 줄임말, "야르" 같은 느낌 표현입니다.</p><p style="margin:0 0 27px">이런 표현을 잘 알아듣게 하려면 어떤 방법이 효과적인가요?</p><p style="margin:0 0 27px">그리고 학습시킨다면 이런 질문 데이터를 쉽게 모으고 만드는 노하우가 있는지도 궁금합니다.</p></div>
+
+</section>
+<section id="qa-2">
+<div class="head">
+<p class="eyebrow">질문 2</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:50px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 27px">이력서나 면접에서 "파인튜닝을 할 줄 안다"고 말하려면 어느 수준까지 알아야 할까요?</p><p style="margin:0 0 27px">예를 들면 어디까지가 기본으로 기대되는지 궁금합니다.</p><p style="margin:0 0 27px">참고로 저는 LoRA로 작은 모델을 한 번 학습시켜 본 정도입니다. 여기서 무엇을 더 하면 '할 줄 안다'고 말할 수 있을까요?</p><p style="margin:0 0 27px">신입 기준으로 꼭 갖춰야 할 것과, 있으면 좋은 것을 나눠서 알려 주시면 감사하겠습니다.</p></div>
+
+</section>
+<section id="qa-3">
+<div class="head">
+<p class="eyebrow">질문 3</p>
+<h2 class="t">토큰 절약법</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:50px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 27px">클리어/압축 나눠 쓰기?</p><p style="margin:0 0 27px">쉬운 일은 싼 모델?</p><p style="margin:0 0 27px">자동으로 읽는 규칙 문서 길이는 어느정도가 적당한가요?</p><div style="height:20px"></div><p style="margin:0 0 27px"><b style="color:#7CC8F5">현재 토큰 절약하려고 쓰는 방법</b></p><p style="margin:0 0 27px">/clear-all: 총괄 1 + 부서 6.</p><p style="margin:0 0 27px">빠진 정보 확인·저장 → 부서 클리어 + 이어받을 글 → 총괄 클리어 → /lead.</p></div>
+
+</section>
+<section id="qa-4">
+<div class="head">
+<p class="eyebrow">질문 4</p>
+<h2 class="t">캐릭터 디자인</h2>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:46px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 25px"><b style="color:#7CC8F5">Blender 3D → 2D</b></p><p style="margin:0 0 25px">공·원기둥으로 3D npc 만듦 → 네 방향 × 5칸을 8배 크기로 찍음 → 24×36칸으로 줄임 → 지금 npc의 색 17개로 맞추고 외곽선을 그림.</p><p style="margin:0 0 25px">질감과 디테일은 픽셀이 나아서 PixelLab으로 돌아왔습니다.</p><p style="margin:0 0 25px">캐릭터가 24×36칸이면 3D는 원래 안 맞나 궁금합니다.</p><div style="height:20px"></div><p style="margin:0 0 25px"><b style="color:#7CC8F5">걷기·옷:</b> 몸·머리·옷을 겹치는 2D에서 걷기는 보통 어떻게 하나요?</p><p style="margin:0 0 25px">AI 그림을 프레임마다 같게 하려면 어떻게 해야 하나요?</p></div>
+
+</section>
+<section id="qa-5">
+<div class="head">
+<p class="eyebrow">질문 5</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:50px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 27px">학생들이 취업하기 위해서는 포트폴리오가 중요하다고 생각하는데, 총괄멘토님은 "포트폴리오는 이제 더 이상 필요없다." 라고 하셨습니다.</p><p style="margin:0 0 27px">그럼 저희는 어떤 기업에 이력서를 넣고자할때, 기업에 저를 어떻게 임팩트있게 알려줄 수 있을까요?</p></div>
+
+</section>
+<section id="qa-6">
+<div class="head">
+<p class="eyebrow">질문 6</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:46px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 25px">업무하실 때, 하루만에 결과물을 내고 고객사를 설득하는 과정에서 모델을 사용해서 밤새도록 작업하는 노하우가 궁금합니다.</p><p style="margin:0 0 25px">단순 루프를 돌린다고 하면, 주어진 작업 지시서만으로 평가가 반복되고 계속 작업이 확장되는 느낌은 없더라고요.</p><p style="margin:0 0 25px">평소에 평가 에이전트나 하네스와 같은 구조를 통해서 작업이 알아서 잘 돌아갈 수 있도록 시스템을 만드신건지? 만드셨다면 그 방식에 대해서 궁금합니다.</p><p style="margin:0 0 25px">평소 개발하다보면 AI와 턴을 주고 받으면서 제가 확인한 문제점을 지적하고 그거 고쳐줘 이런식으로 계속 진행하게 되는데, 이 과정을 자율 루프로 돌린다면 어떻게 구현해야 하는지 감이 잘 안 잡힙니다.</p></div>
+
+</section>
+<section id="qa-7">
+<div class="head">
+<p class="eyebrow">질문 7</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:50px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 27px">과정과 결과가 있는 직업의 경우 추후에 다 AI로 대체되어 없어진다고하여, 목적을 제시할 수 있는 직업이 살아남는다고 하는데, 목적을 제시할 수 있는 역량을 강화하기 위해서는 어떤 생각을 가져야 할까요?</p><p style="margin:0 0 27px">FDE관점에서 최근사례를 곁들여서 말씀해주시면 감사드리겠습니다.</p></div>
+
+</section>
+<section id="qa-8">
+<div class="head">
+<p class="eyebrow">질문 8</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:50px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 27px">멘토님은 AI에 온전하게 믿고 맡기게 된 시기가 언제라고 생각하시나요?</p><p style="margin:0 0 27px">어쩌다가 믿게 되셨나요?</p><p style="margin:0 0 27px">총점 100점이라고하면 몇점정도라고 생각하시는지 알려주시면 감사드리겠습니다.</p></div>
+
+</section>
+<section id="qa-9">
+<div class="head">
+<p class="eyebrow">질문 9</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:40px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 22px">총괄멘토님이 과거에 백엔드, 프론트 등 나누어서 작업하고, 코드로 검증하던 시대의 개발자적인 사고를 버리라고 들었습니다.</p><p style="margin:0 0 22px">지금시대에서는 코드를 안본다는게 이러한 과정이 생략되는건데, 불안함이 전혀 안 생기시는지 그 안 생기는 근거는 어디서 주로 얻으시는건지 궁금합니다. 또한 혹시 지금 검증체계를 짜놓으신게 있다면 간단하게 설명해주실 수 있나요?</p><p style="margin:0 0 22px">코드를 안본다는게 진짜 안의 내용이 궁금하지 않으신건지 AI와 소통하면서 AI의 답변을 보고 신용을 하시는건지 과거의 경험 축적치때문에 AI의 답변만봐도 감으로 판단하시는건지 궁금합니다.</p><p style="margin:0 0 22px">(아~ 이렇게 짜여진 로직이고 구현되겠구나 라는식으로 판단이 되시는지)</p></div>
+
+</section>
+<section id="qa-10">
+<div class="head">
+<p class="eyebrow">질문 10</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:60px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 33px">요즘 보안쪽으로 이슈가 많은데, 멘토님은 어떻게 대처하실지 궁금합니다.</p></div>
+
+</section>
+<section id="qa-11">
+<div class="head">
+<p class="eyebrow">질문 11</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;font-size:34px;line-height:1.6;color:#FFFFFF;word-break:keep-all;max-width:1600px;animation:rise .6s .1s ease both"><p style="margin:0 0 18px">총괄멘토님이 특강에서 앞으로는 레거시한 개발 방식이 줄어들고, 코드 리뷰같은 행위(직접 검수하면서 개발을 진행하는) 에 대한 미련을 버리고 FDE 역량을 키워야 한다고 말씀하셨습니다.</p><p style="margin:0 0 18px">그런데 심화과정 수강생이 당장 취업해서 들어가게 될 곳은 오래전부터 운영되어 온 기존 기업이 대부분입니다.</p><p style="margin:0 0 18px">이 말씀은 지금 채용 시장에서 이미 적용되고 있는 현실인가요, 아니면 앞으로 올 변화를 내다본 방향성인가요?</p><p style="margin:0 0 18px">FDE 직무에만 해당되는 내용인가요? 아니면 AX관련 개발자에게도 해당되는 내용인가요?</p><p style="margin:0 0 18px">그리고 기존 기업들은 AI 기반 개발 방식을 실제로 얼마나 도입했고, 신입 채용 기준은 그에 맞춰 이미 바뀌었나요?</p><p style="margin:0 0 18px">취업이 당장 목표인 수강생이 현재 시장과 앞으로의 방향 사이에서 무엇을 우선순위로 준비해야 하는지 알고 싶습니다.</p></div>
+
+</section>
+<section id="j-intro" class="q">
+<div class="head">
+<p class="eyebrow">00 · 들어가기 전에</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;word-break:keep-all"><p style="font-size:40px;font-weight:500;color:#A9C3DC;animation:rise .6s .05s ease both">조금은 씁쓸한 이야기</p><h2 class="qt" style="font-size:112px;white-space:nowrap">"기술이 과연 정답일까?"</h2><div class="qbar"></div><p style="font-size:48px;font-weight:700;color:#7CC8F5;animation:rise .6s .35s ease both">여러분이 옳다고 생각하는 공부방법이 과연 정답일까?</p></div>
+
+</section>
+<section id="j-jobs">
+<div class="head">
+<p class="eyebrow">00 · 취업 현실</p>
+<h2 class="t">2025 컴퓨터공학과 취업 현실</h2>
+</div>
+<div style="display:flex;gap:24px;justify-content:center;align-items:flex-start;animation:rise .6s .1s ease both"><img src="assets/e0af8a13b85bf1ba2af884d1d68f9b3a.png" alt="대학별 컴퓨터공학 전공 취업률 추이 2023년 → 2025년 표 · 자료 대학알리미" style="width:640px;height:600px;object-fit:contain;border-radius:12px;background:#FFFFFF"><img src="assets/a74c05bb5b696a8e0b160c2e11daf710.png" alt="커뮤니티 취업 · 진로 게시판 익명 글 캡처 · 중앙대 컴공 상황" style="width:478px;height:600px;object-fit:contain;border-radius:12px;background:#FFFFFF"><img src="assets/ab70202b442ed62ef63e12d027cca305.png" alt="전공별 실업률 상위 10개 2024년 표" style="width:497px;height:600px;object-fit:contain;border-radius:12px;background:#FFFFFF"></div>
+
+</section>
+<section id="j-note" class="q">
+<div class="head">
+<p class="eyebrow">00 · 취업 현실</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px"><p style="font-size:44px;font-weight:700;color:#7CC8F5;animation:rise .6s .05s ease both">기술에 깊이 빠져들지 말 것</p><h2 class="qt" style="font-size:80px;white-space:nowrap">절대로 "기술"이 필요 없다는 말이 아닙니다.</h2><div class="qbar"></div><p class="qs">(멘토가 기술 필요 없다고 했다고 이야기 X)</p></div>
+
+</section>
+<section id="j-note2" class="q">
+<div class="head">
+<p class="eyebrow">00 · 취업 현실</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px"><p style="font-size:44px;font-weight:700;color:#7CC8F5;animation:rise .6s .05s ease both">기술에 딥 다이브 하지 말란 이야기</p><h2 class="qt" style="font-size:64px;white-space:nowrap">"기술"이 여러분의 "시야"를 가리게 되는 것을 피해야 합니다</h2><div class="qbar"></div></div>
+
+</section>
+<section id="j-anti" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · 취업 현실</p>
+<h2 class="t" style="white-space:nowrap">컴퓨터공학에서 유행하는 "반지성주의 (혹은 러다이트 운동)"</h2>
+</div>
+<ul class="list content" style="font-size:34px;gap:4px">
+<li>AI 안 쓰고 손코딩하기</li>
+<li>AI는 정말 최소한으로 활용하기 (구글 검색처럼)</li>
+<li>대학교 컴퓨터공학 연합동아리에서 AI 안쓰고 프로젝트 진행</li>
+<li>스택오버플로우 활용하기</li>
+<li>학교에서 리포트 제출하면 GPT 킬러 돌림</li>
+</ul>
+<div class="quote" style="display:flex;flex-direction:column;gap:12px;font-size:44px"><p>→ AI 활용을 죄악 시</p><p>→ AI 활용 능력이 가장 떨어짐</p><p style="font-size:32px;font-weight:400;color:#A9C3DC">(MCP요? 들어는 봤는데 써보진 않았어요.)</p><p style="font-size:32px;font-weight:400;color:#A9C3DC">(Agent요? 들어는 봤는데, 클로드? 지피티? 같은 거 아닌가요? 만들어보진 않았어요)</p></div>
+
+</section>
+<section id="j-intern">
+<div class="head">
+<p class="eyebrow">00 · 취업 현실</p>
+<h2 class="t">현장 사례 · 컴퓨터공학 인턴 채용</h2>
+<p class="sub">성적순으로 뽑은 인턴 · 클로드 프리미엄 제공 → 1달 만에 인턴 종료</p>
+</div>
+<div style="display:flex;align-items:stretch;gap:20px">
+<div style="flex:1;background:#163261;border-top:6px solid #4FA9E0;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:16px;animation:rise .6s .1s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">01 · 채용</p><p style="font-size:36px;font-weight:700;line-height:1.3;color:#EEF5FB">인턴 4명 선발</p><p style="font-size:28px;line-height:1.45;color:#A9C3DC;word-break:keep-all">그중 동국대 컴퓨터공학 2명 · 성적순</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:20px;align-self:center;background:#4FA9E0"></x-shape>
+<div style="flex:1;background:#163261;border-top:6px solid #4FA9E0;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:16px;animation:rise .6s .2s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">02 · 지원</p><p style="font-size:36px;font-weight:700;line-height:1.3;color:#EEF5FB">클로드 프리미엄</p><p style="font-size:28px;line-height:1.45;color:#A9C3DC;word-break:keep-all">팀 플랜 · 1인 1계정씩 제공</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:20px;align-self:center;background:#4FA9E0"></x-shape>
+<div style="flex:1;background:#163261;border-top:6px solid #4FA9E0;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:16px;animation:rise .6s .3s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">03 · 1달 개발</p><p style="font-size:36px;font-weight:700;line-height:1.3;color:#EEF5FB">결과물 엉망진창</p><p style="font-size:28px;line-height:1.45;color:#A9C3DC;word-break:keep-all">9월 장기근속휴가로 1달 자리 비움 · 2명이 직접 개발</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:20px;align-self:center;background:#4FA9E0"></x-shape>
+<div style="flex:1;background:#1D4580;border:3px solid #7CC8F5;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:16px;animation:rise .6s .4s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">04 · 결과</p><p style="font-size:36px;font-weight:700;line-height:1.3;color:#EEF5FB">인턴 종료</p><p style="font-size:28px;line-height:1.45;color:#A9C3DC;word-break:keep-all">휴가 복귀 후 회사 발칵 · 이사님 지시</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;animation:rise .6s .55s ease both"><div class="quote" style="display:flex;flex-direction:column;gap:8px;padding:8px 0 8px 40px;animation:none"><p style="font-size:44px;font-weight:700;line-height:1.4;color:#EEF5FB">"넌 왜 저런 애들 뽑았냐. 인턴 종료 시키고 내보내라."</p><p style="font-size:26px;font-weight:400;color:#A9C3DC">이사님</p></div><div style="display:flex;align-items:center;gap:24px;padding-left:48px"><x-shape kind="arrow-right" style="width:48px;height:24px;background:#7CC8F5"></x-shape><p style="font-size:44px;font-weight:700;line-height:1.4;color:#7CC8F5">"하루만 시간을 주면 개선해 보이겠다"</p></div></div>
+
+</section>
+<section id="j-restart" style="gap:28px">
+<div class="head">
+<p class="eyebrow">00 · 취업 현실</p>
+<h2 class="t">처음부터 다시 개발 · <span style="color:#7CC8F5">"IDE 지워라"</span></h2>
+<p class="sub">프로젝트 폭파 후 재개발 · 인턴 2명에게 준 지시</p>
+</div>
+<div style="display:flex;align-items:center;gap:24px;background:#132A50;border-radius:12px;padding:18px 32px;animation:rise .6s .1s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5;white-space:nowrap">공통</p><p style="font-size:28px;color:#EEF5FB;word-break:keep-all">퇴근 후에도 10분마다 스케줄링 체크 → 작업이 끊기지 않게 진행</p></div>
+<div style="display:flex;gap:28px;animation:rise .6s .2s ease both">
+<div style="flex:1;background:#163261;border-top:6px solid #7CC8F5;border-radius:12px;padding:28px 36px;display:flex;flex-direction:column;gap:14px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">인턴 A · 프론트엔드</p><p style="font-size:36px;font-weight:700;color:#EEF5FB">디자인 시안 A · B · C</p><ul class="list" style="font-size:26px;line-height:1.45;gap:8px;word-break:keep-all"><li>컴퓨터 리소스 모니터링 대시보드 레퍼런스 조사</li><li>조사 바탕으로 서브 에이전트가 시안 3개 작성 (Zabbix AI)</li><li>시안별 프론트엔드까지 구현</li></ul></div>
+<div style="flex:1;background:#163261;border-top:6px solid #7CC8F5;border-radius:12px;padding:28px 36px;display:flex;flex-direction:column;gap:14px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">인턴 B · 백엔드</p><p style="font-size:36px;font-weight:700;color:#EEF5FB">기존 코드 리팩토링</p><ul class="list" style="font-size:26px;line-height:1.45;gap:8px;word-break:keep-all"><li>폐기한 프로젝트에 몰아넣었던 코드 정리</li><li>백엔드(API) · MCP · Agent 구조로 분리</li><li>재사용 가능하게 모듈화</li></ul></div>
+</div>
+<div style="display:flex;align-items:stretch;gap:16px;animation:rise .6s .35s ease both">
+<div style="flex:1;background:#1D4580;border-radius:12px;padding:20px 28px;display:flex;flex-direction:column;gap:6px;justify-content:center"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">1시간마다</p><p style="font-size:28px;font-weight:700;color:#EEF5FB;word-break:keep-all">서로 진행 상황 메일 발송</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:20px;align-self:center;background:#7CC8F5"></x-shape>
+<div style="flex:1;background:#1D4580;border-radius:12px;padding:20px 28px;display:flex;flex-direction:column;gap:6px;justify-content:center"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">Claude</p><p style="font-size:28px;font-weight:700;color:#EEF5FB;word-break:keep-all">MCP로 메일 수신 확인</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:20px;align-self:center;background:#7CC8F5"></x-shape>
+<div style="flex:1;background:#1D4580;border-radius:12px;padding:20px 28px;display:flex;flex-direction:column;gap:6px;justify-content:center"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">준비되면</p><p style="font-size:28px;font-weight:700;color:#EEF5FB;word-break:keep-all">백엔드 · 프론트엔드 연동 진행</p></div>
+</div>
+
+</section>
+<section id="j-cross" style="gap:36px">
+<div class="head">
+<p class="eyebrow">00 · 취업 현실</p>
+<h2 class="t">교차검증 · 17기 미니 프로젝트</h2>
+</div>
+<div style="display:flex;align-items:stretch;gap:16px;animation:rise .6s .1s ease both"><div style="flex:1;background:#163261;border-radius:12px;padding:20px 28px;display:flex;flex-direction:column;gap:6px;justify-content:center"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">인턴 사례</p><p style="font-size:30px;font-weight:700;color:#EEF5FB;word-break:keep-all">하루 만에 개선</p></div><x-shape kind="arrow-right" style="width:40px;height:20px;align-self:center;background:#7CC8F5"></x-shape><div style="flex:1;background:#163261;border-radius:12px;padding:20px 28px;display:flex;flex-direction:column;gap:6px;justify-content:center"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">의문</p><p style="font-size:30px;font-weight:700;color:#EEF5FB;word-break:keep-all">특수한 사례일 수 있다</p></div><x-shape kind="arrow-right" style="width:40px;height:20px;align-self:center;background:#7CC8F5"></x-shape><div style="flex:1;background:#1D4580;border:3px solid #7CC8F5;border-radius:12px;padding:20px 28px;display:flex;flex-direction:column;gap:6px;justify-content:center"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">검증</p><p style="font-size:30px;font-weight:700;color:#EEF5FB;word-break:keep-all">17기에게 똑같이 맡겨 보기</p></div></div>
+<div style="display:flex;gap:24px"><div style="flex:1;background:#163261;border-top:6px solid #7CC8F5;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;animation:rise .6s 0.2s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">01 · 조건</p><p style="font-size:40px;font-weight:700;line-height:1.25;color:#EEF5FB;word-break:keep-all">IDE 사용 금지</p><p style="font-size:26px;line-height:1.4;color:#A9C3DC;word-break:keep-all">IDE 켜지 않고 진행</p></div><div style="flex:1;background:#163261;border-top:6px solid #7CC8F5;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;animation:rise .6s 0.28s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">02 · 재료</p><p style="font-size:40px;font-weight:700;line-height:1.25;color:#EEF5FB;word-break:keep-all">스크린샷 1장</p><p style="font-size:26px;line-height:1.4;color:#A9C3DC;word-break:keep-all">화면 하나만 보고 시작</p></div><div style="flex:1;background:#163261;border-top:6px solid #7CC8F5;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;animation:rise .6s 0.36s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">03 · 할 일</p><p style="font-size:40px;font-weight:700;line-height:1.25;color:#EEF5FB;word-break:keep-all">Zabbix 설치</p><p style="font-size:26px;line-height:1.4;color:#A9C3DC;word-break:keep-all">스크린샷 보고 설치 · 연동까지</p></div><div style="flex:1;background:#163261;border-top:6px solid #7CC8F5;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;animation:rise .6s 0.44s ease both"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">04 · 기한</p><p style="font-size:40px;font-weight:700;line-height:1.25;color:#EEF5FB;word-break:keep-all">다음 시간까지</p><p style="font-size:26px;line-height:1.4;color:#A9C3DC;word-break:keep-all">완성해서 가져오기</p></div></div>
+<div class="quote" style="font-size:40px;line-height:1.45;word-break:keep-all;animation-delay:.55s">"IDE 켜지 않고, 스크린샷 하나 줄 테니까 이거 보고<br>Zabbix 설치하고 연동해서 다음 시간까지 완성해 오세요."</div>
+
+</section>
+<section id="j-video" style="gap:32px">
+<div class="head">
+<p class="eyebrow">00 · 취업 현실</p>
+<h2 class="t">시연 영상 · DejaFix</h2>
+</div>
+<div style="display:flex;justify-content:center;animation:rise .6s .1s ease both"><video src="assets/935eafd8b89250bd73ed9f0c80327a9b.mp4" poster="assets/2610ef38d9d69410f6a0d1d7c2826f38.jpg" controls preload="none" playsinline aria-label="DejaFix 시연 영상 · Zabbix CPU 부하 장애 감지부터 AI 분석 리포트 · 위험도 규칙 · AI 어시스턴트까지" style="width:1056px;height:660px;object-fit:contain;border-radius:12px;background:#000000"></video></div>
+
+</section>
+<section id="j-v1" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · DejaFix 시연</p>
+<h2 class="t">① CPU 부하 주입</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<img src="assets/84fead0adf4e1b6041a3ae76cd12a7c4.jpg" alt="DejaFix 시연 영상 0:09 · 작업 관리자 CPU 100% 화면과 부하 주입 스크립트 정보" style="width:1040px;height:650px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;height:650px;display:flex;flex-direction:column;gap:24px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">영상 0:09</p>
+<ul class="list" style="font-size:28px;line-height:1.5;gap:16px;color:#EEF5FB;word-break:keep-all"><li>데모 PC에 스크립트로 CPU 부하</li><li>코어 12개 전부 100% · 기본 10분</li><li>조치 장면에서 사람이 직접 멈춤</li><li>Zabbix는 1분 평균으로 판단 → 알람까지 약 1분 반</li></ul>
+<div style="margin-top:auto;background:#1D4580;border-left:6px solid #7CC8F5;border-radius:10px;padding:20px 24px"><p style="font-size:26px;font-weight:700;line-height:1.45;color:#EEF5FB;word-break:keep-all">팀 Zabbix 실서버 · 실제 부하로 촬영</p></div>
+</div>
+</div>
+
+</section>
+<section id="j-v2" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · DejaFix 시연</p>
+<h2 class="t">② 새 장애 자동 등장</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<img src="assets/9bcd3b5a6f1d171d50c73d0c2adc4869.jpg" alt="DejaFix 시연 영상 0:18 · DejaFix 현황 화면 · CPU 1분 평균 85% 초과 높음 등급 장애" style="width:1040px;height:650px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;height:650px;display:flex;flex-direction:column;gap:24px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">영상 0:18</p>
+<ul class="list" style="font-size:28px;line-height:1.5;gap:16px;color:#EEF5FB;word-break:keep-all"><li>"CPU 1분 평균 85% 초과" 높음 등급 알람</li><li>스케줄러가 30초마다 조회로 장애 수집</li><li>화면 15초마다 갱신 → 목록 맨 위에 표시</li></ul>
+<div style="margin-top:auto;background:#1D4580;border-left:6px solid #7CC8F5;border-radius:10px;padding:20px 24px"><p style="font-size:26px;font-weight:700;line-height:1.45;color:#EEF5FB;word-break:keep-all">새로고침 없이 장애가 먼저 올라옴</p></div>
+</div>
+</div>
+
+</section>
+<section id="j-v3" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · DejaFix 시연</p>
+<h2 class="t">③ AI 분석 리포트</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<img src="assets/6eb7c5ac6a7de32dfcbbb58029460b70.jpg" alt="DejaFix 시연 영상 0:27 · 장애 상세 · 현상 · AI 분석 · 변경 계획 3칸 리포트" style="width:1040px;height:650px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;height:650px;display:flex;flex-direction:column;gap:24px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">영상 0:27</p>
+<ul class="list" style="font-size:28px;line-height:1.5;gap:16px;color:#EEF5FB;word-break:keep-all"><li>장애를 열면 AI 분석 리포트</li><li>무엇이(현상) · 왜(AI 분석) · 어떻게(변경 계획) 3칸</li><li>원인 후보 최대 3개 · 확신도 낮음 · 보통 · 높음</li><li>이번 원인: 고부하 프로세스로 인한 CPU 자원 고갈</li></ul>
+<div style="margin-top:auto;background:#1D4580;border-left:6px solid #7CC8F5;border-radius:10px;padding:20px 24px"><p style="font-size:26px;font-weight:700;line-height:1.45;color:#EEF5FB;word-break:keep-all">확신도는 3단계로만 표시</p></div>
+</div>
+</div>
+
+</section>
+<section id="j-v4" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · DejaFix 시연</p>
+<h2 class="t">④ 숫자마다 근거</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<img src="assets/3f250bebaef5190b9883c94185d738b9.jpg" alt="DejaFix 시연 영상 0:36 · 근거 EvidenceTrace · MCP 도구 호출 5회와 걸린 시간" style="width:1040px;height:650px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;height:650px;display:flex;flex-direction:column;gap:24px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">영상 0:36</p>
+<ul class="list" style="font-size:28px;line-height:1.5;gap:16px;color:#EEF5FB;word-break:keep-all"><li>리포트의 모든 숫자에 근거 ID</li><li>근거 ID 클릭 → 어떤 MCP 도구를 언제 불렀고 얼마나 걸렸는지</li><li>수집 못 한 값은 0이 아니라 "확인할 수 없음"</li></ul>
+<div style="margin-top:auto;background:#1D4580;border-left:6px solid #7CC8F5;border-radius:10px;padding:20px 24px"><p style="font-size:26px;font-weight:700;line-height:1.45;color:#EEF5FB;word-break:keep-all">이번 장애: Zabbix 도구 5회 호출 · 각 0.3초대</p></div>
+</div>
+</div>
+
+</section>
+<section id="j-v5" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · DejaFix 시연</p>
+<h2 class="t">⑤ 위험도는 규칙이 결정</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<img src="assets/c6ceb67c2e8ec9b9f0c7d759e8fcf965.jpg" alt="DejaFix 시연 영상 0:51 · 변경 계획 미리보기 · B 단계 서비스 재시작과 롤백 명령" style="width:1040px;height:650px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;height:650px;display:flex;flex-direction:column;gap:24px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">영상 0:51</p>
+<ul class="list" style="font-size:28px;line-height:1.5;gap:16px;color:#EEF5FB;word-break:keep-all"><li>변경 계획 단계마다 A · B · C 위험도</li><li>위험도는 AI가 아니라 규칙 파일이 결정</li><li>B 단계(변경)에는 되돌리는 방법 함께 표시</li><li>이 화면에는 실행 버튼 없음 · 미리보기 전용</li></ul>
+<div style="margin-top:auto;background:#1D4580;border-left:6px solid #7CC8F5;border-radius:10px;padding:20px 24px"><p style="font-size:26px;font-weight:700;line-height:1.45;color:#EEF5FB;word-break:keep-all">A 조회만 · B 승인 필요 · C 금지 — 실행은 사람이</p></div>
+</div>
+</div>
+
+</section>
+<section id="j-v6" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · DejaFix 시연</p>
+<h2 class="t">⑥ 담당자에게 메일 1회</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<img src="assets/f2f415bc866806b9430d70bd9621f0c5.jpg" alt="DejaFix 시연 영상 1:06 · 변경 계획 미리보기와 메일 발송 기록 · 수신 주소는 가림" style="width:1040px;height:650px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;height:650px;display:flex;flex-direction:column;gap:24px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">영상 1:06</p>
+<ul class="list" style="font-size:28px;line-height:1.5;gap:16px;color:#EEF5FB;word-break:keep-all"><li>같은 리포트를 담당자에게 실제 메일로 발송</li><li>발송은 장애당 1회</li><li>메일 발송 기록에 시도 횟수 · 시각 표시</li></ul>
+<div style="margin-top:auto;background:#1D4580;border-left:6px solid #7CC8F5;border-radius:10px;padding:20px 24px"><p style="font-size:26px;font-weight:700;line-height:1.45;color:#EEF5FB;word-break:keep-all">부하 주입 → 메일 발송 2분 40초 (목표 3분)</p></div>
+</div>
+</div>
+
+</section>
+<section id="j-v7" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · DejaFix 시연</p>
+<h2 class="t">⑦ 모르는 건 먼저 밝힘</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<img src="assets/eb8630a0709bfaca187539887e4212df.jpg" alt="DejaFix 시연 영상 1:09 · AI 어시스턴트 대화 · 백업 작업 질문에 확인할 수 없음 답변" style="width:1040px;height:650px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;height:650px;display:flex;flex-direction:column;gap:24px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">영상 1:09</p>
+<ul class="list" style="font-size:28px;line-height:1.5;gap:16px;color:#EEF5FB;word-break:keep-all"><li>AI 어시스턴트에 수집하지 않은 백업 작업 질문</li><li>첫 줄에 "확인할 수 없음 · NO_DATA" 먼저</li><li>수집된 근거로 추정 · 확신도 낮음 표시</li><li>확인 방법 안내: 백업 작업 로그 · 실행 스케줄</li></ul>
+<div style="margin-top:auto;background:#1D4580;border-left:6px solid #7CC8F5;border-radius:10px;padding:20px 24px"><p style="font-size:26px;font-weight:700;line-height:1.45;color:#EEF5FB;word-break:keep-all">근거 없는 답을 지어내지 않음</p></div>
+</div>
+</div>
+
+</section>
+<section id="j-v8" style="gap:40px">
+<div class="head">
+<p class="eyebrow">00 · DejaFix 시연</p>
+<h2 class="t">⑧ 조치는 사람이, 해결은 자동 확인</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<img src="assets/c6c078a2195a34bc01a6726675c592c9.jpg" alt="DejaFix 시연 영상 1:21 · 작업 관리자 CPU 100%에서 9%로 떨어진 화면" style="width:1040px;height:650px;object-fit:contain;border-radius:12px;background:#FFFFFF;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;height:650px;display:flex;flex-direction:column;gap:24px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">영상 1:21</p>
+<ul class="list" style="font-size:28px;line-height:1.5;gap:16px;color:#EEF5FB;word-break:keep-all"><li>담당자가 계획 첫 단계대로 상위 프로세스 확인</li><li>원인 프로세스를 직접 종료 → CPU 100% → 9%</li><li>DejaFix는 아무것도 실행하지 않음</li><li>약 79초 뒤 Zabbix가 회복 확인 → 장애 자동 "해결됨"</li></ul>
+<div style="margin-top:auto;background:#1D4580;border-left:6px solid #7CC8F5;border-radius:10px;padding:20px 24px"><p style="font-size:26px;font-weight:700;line-height:1.45;color:#EEF5FB;word-break:keep-all">조치 → 해결 확인 1분 19초</p></div>
+</div>
+</div>
+
+</section>
+<section id="ax-divider" class="divider">
+<p class="num">17기</p>
+<h1 class="dt">17기 2팀 AXcellent 최종발표</h1>
+<p style="font-size:40px;line-height:1.5;color:#A9C3DC;animation:rise .7s .3s ease both">2026.12.07 · A2A 기반 멀티 에이전트 업무 자동화 솔루션</p>
+
+</section>
+<section id="ax-p01" style="padding:0;background:#FFFFFF">
+<img src="assets/b62c8b03532049e64d968648779a8e64.jpg" alt="17기 2팀 AXcellent 최종발표 1쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p02" style="padding:0;background:#FFFFFF">
+<img src="assets/1df2bd742fc0ef4766f1176bbc85202f.jpg" alt="17기 2팀 AXcellent 최종발표 2쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p03" style="padding:0;background:#FFFFFF">
+<img src="assets/fec448490288e4027455fd73fd1cf75c.jpg" alt="17기 2팀 AXcellent 최종발표 3쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p04" style="padding:0;background:#FFFFFF">
+<img src="assets/7e6b23939247abab6288b8f9f1e1a89a.jpg" alt="17기 2팀 AXcellent 최종발표 4쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p05" style="padding:0;background:#FFFFFF">
+<img src="assets/27021bd8f946a46cdbb7861267ba0dc7.jpg" alt="17기 2팀 AXcellent 최종발표 5쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p06" style="padding:0;background:#FFFFFF">
+<img src="assets/2a2d913718ac88c07d21eb02cd8c0a84.jpg" alt="17기 2팀 AXcellent 최종발표 6쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p07" style="padding:0;background:#FFFFFF">
+<img src="assets/1e92392a5b429916f9440cdb2625fa68.jpg" alt="17기 2팀 AXcellent 최종발표 7쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p08" style="padding:0;background:#FFFFFF;position:relative">
+<img src="assets/c7e6c9e97628387083216da5810fc3e7.jpg" alt="17기 2팀 AXcellent 최종발표 8쪽" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain">
+<video src="assets/3b775d6ecd85f5c242c440cb8d6626c6.mp4" poster="assets/5db780e38e73e7b85129039b81bd9a41.jpg" controls preload="none" playsinline aria-label="캣북스 장애 대응 시연 영상 · 고객 결제 문의 → Zabbix 결제 장애 감지 → 총괄 AI가 인프라 AI에 원인 진단 → AI 오피스 대응 → 사람이 장애 해제 → 공지 · 해결 기록 · 장애 대응 카드" style="position:absolute;left:356px;top:256px;width:1209px;height:680px;object-fit:contain;background:#000000"></video>
+
+</section>
+<section id="ax-p09" style="padding:0;background:#FFFFFF;position:relative">
+<img src="assets/13c0e03162197b2bd14f1d2dff0ee917.jpg" alt="17기 2팀 AXcellent 최종발표 9쪽" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain">
+<video src="assets/cdcf5775bc6feb16b17667d6ef158b56.mp4" poster="assets/b8d734dff0f696ff3292e7d01da1cae0.jpg" controls preload="none" playsinline aria-label="누비투어 마케팅 시연 영상 · 의뢰 한 줄 → 총괄 AI 7단계 분배 → 트렌드 보고서 · 제작안 · 이미지 시트 · 스토리보드 → 사람 승인 → 영상 생성 → 인스타그램 릴스 게시" style="position:absolute;left:356px;top:256px;width:1209px;height:680px;object-fit:contain;background:#000000"></video>
+
+</section>
+<section id="ax-p10" style="padding:0;background:#FFFFFF">
+<img src="assets/18130baac6d81a0541d22349cad17915.jpg" alt="17기 2팀 AXcellent 최종발표 10쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p11" style="padding:0;background:#FFFFFF">
+<img src="assets/0b6afdfe52cc256e69d80d1cf5813abd.jpg" alt="17기 2팀 AXcellent 최종발표 11쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p12" style="padding:0;background:#FFFFFF">
+<img src="assets/0d31dda23af11dfd5c9bc76dbf67f43b.jpg" alt="17기 2팀 AXcellent 최종발표 12쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p13" style="padding:0;background:#FFFFFF">
+<img src="assets/8debaba812cf58b7ea0514b2367b21cf.jpg" alt="17기 2팀 AXcellent 최종발표 13쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p14" style="padding:0;background:#FFFFFF">
+<img src="assets/8dbb4a8f6a80c9a5c2836f360198aee9.jpg" alt="17기 2팀 AXcellent 최종발표 14쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p15" style="padding:0;background:#FFFFFF">
+<img src="assets/edc649f7a2723ebbd821da9057a09879.jpg" alt="17기 2팀 AXcellent 최종발표 15쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p16" style="padding:0;background:#FFFFFF">
+<img src="assets/e3790c00bcde3bb890a36d1d53de8ec1.jpg" alt="17기 2팀 AXcellent 최종발표 16쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p17" style="padding:0;background:#FFFFFF">
+<img src="assets/17fc332e9f7a71a70cab12a231042737.jpg" alt="17기 2팀 AXcellent 최종발표 17쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p18" style="padding:0;background:#FFFFFF">
+<img src="assets/b7909d5c805646b38ce893b75ee1b3c4.jpg" alt="17기 2팀 AXcellent 최종발표 18쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p19" style="padding:0;background:#FFFFFF">
+<img src="assets/ece38f7a293b872a69eb4c3b52e6f722.jpg" alt="17기 2팀 AXcellent 최종발표 19쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p20" style="padding:0;background:#FFFFFF">
+<img src="assets/688a4b542e894a5b78c0748372dfd8cc.jpg" alt="17기 2팀 AXcellent 최종발표 20쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p21" style="padding:0;background:#FFFFFF">
+<img src="assets/08b8f485e642bcb9b539ab136c2b5e6e.jpg" alt="17기 2팀 AXcellent 최종발표 21쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p22" style="padding:0;background:#FFFFFF">
+<img src="assets/8306105933008085259aad2b2358d5bf.jpg" alt="17기 2팀 AXcellent 최종발표 22쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p23" style="padding:0;background:#FFFFFF">
+<img src="assets/4f4c3bc817b7747da509f63089495b1b.jpg" alt="17기 2팀 AXcellent 최종발표 23쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p24" style="padding:0;background:#FFFFFF">
+<img src="assets/f426e494d38aff682c091eadbe43635d.jpg" alt="17기 2팀 AXcellent 최종발표 24쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p25" style="padding:0;background:#FFFFFF">
+<img src="assets/d4e4766e612a445a3a635a943ea169d6.jpg" alt="17기 2팀 AXcellent 최종발표 25쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p26" style="padding:0;background:#FFFFFF">
+<img src="assets/0e044f6c7ac40976e05456aa2919b5f6.jpg" alt="17기 2팀 AXcellent 최종발표 26쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p27" style="padding:0;background:#FFFFFF">
+<img src="assets/99de014761b494b083a6d5d90a9a5727.jpg" alt="17기 2팀 AXcellent 최종발표 27쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p28" style="padding:0;background:#FFFFFF">
+<img src="assets/a67a06576355b62e460a871d9a9eb028.jpg" alt="17기 2팀 AXcellent 최종발표 28쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p29" style="padding:0;background:#FFFFFF">
+<img src="assets/416e9e7c245a1000866641b05c573946.jpg" alt="17기 2팀 AXcellent 최종발표 29쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p30" style="padding:0;background:#FFFFFF">
+<img src="assets/6d25da4cf0dc7169a2616c35021edc83.jpg" alt="17기 2팀 AXcellent 최종발표 30쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p31" style="padding:0;background:#FFFFFF">
+<img src="assets/5a09b2e2f333235ffd405ec82d34d185.jpg" alt="17기 2팀 AXcellent 최종발표 31쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p32" style="padding:0;background:#FFFFFF">
+<img src="assets/0baaa49bbce66b950599c26b4437098c.jpg" alt="17기 2팀 AXcellent 최종발표 32쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p33" style="padding:0;background:#FFFFFF">
+<img src="assets/ae2a6148c4a24120fd23442ac50b66ad.jpg" alt="17기 2팀 AXcellent 최종발표 33쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p34" style="padding:0;background:#FFFFFF">
+<img src="assets/4333b622162e6ac97473d63ee5a0cac9.jpg" alt="17기 2팀 AXcellent 최종발표 34쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p35" style="padding:0;background:#FFFFFF">
+<img src="assets/306c3ea90c816035a6a0f449f09f6fda.jpg" alt="17기 2팀 AXcellent 최종발표 35쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p36" style="padding:0;background:#FFFFFF">
+<img src="assets/9e88d8526556a11844eb83e0433922af.jpg" alt="17기 2팀 AXcellent 최종발표 36쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p37" style="padding:0;background:#FFFFFF">
+<img src="assets/1ec2e0a304b4e025227c6c6b869a281a.jpg" alt="17기 2팀 AXcellent 최종발표 37쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p38" style="padding:0;background:#FFFFFF">
+<img src="assets/38acfc63067a6e2d9c11b02d277acc4a.jpg" alt="17기 2팀 AXcellent 최종발표 38쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p40" style="padding:0;background:#FFFFFF">
+<img src="assets/c486c9f2072ce128343a3bfce3f1dda5.jpg" alt="17기 2팀 AXcellent 최종발표 40쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p41" style="padding:0;background:#FFFFFF">
+<img src="assets/a9934554087274a1829399dbc06d8254.jpg" alt="17기 2팀 AXcellent 최종발표 41쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p42" style="padding:0;background:#FFFFFF">
+<img src="assets/0763ea58cdf37668631ced5d834539cd.jpg" alt="17기 2팀 AXcellent 최종발표 42쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p43" style="padding:0;background:#FFFFFF">
+<img src="assets/19f9c63a3534909acfc6bf8449c109ef.jpg" alt="17기 2팀 AXcellent 최종발표 43쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p44" style="padding:0;background:#FFFFFF">
+<img src="assets/74ddf5f1cc8051f36ddb1034bff15c80.jpg" alt="17기 2팀 AXcellent 최종발표 44쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p45" style="padding:0;background:#FFFFFF">
+<img src="assets/d345343ef8f8df05acdb445890e1a93b.jpg" alt="17기 2팀 AXcellent 최종발표 45쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p46" style="padding:0;background:#FFFFFF">
+<img src="assets/fd23ec623853fbf8ebf4311b0922b29e.jpg" alt="17기 2팀 AXcellent 최종발표 46쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p47" style="padding:0;background:#FFFFFF">
+<img src="assets/be45c220e124ea63736d22b4f7df36b0.jpg" alt="17기 2팀 AXcellent 최종발표 47쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p48" style="padding:0;background:#FFFFFF">
+<img src="assets/a5f9f87d482dd934c46ad9fe1fc76b4b.jpg" alt="17기 2팀 AXcellent 최종발표 48쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p49" style="padding:0;background:#FFFFFF">
+<img src="assets/01c5f534196d1f84871d8a8083e4f762.jpg" alt="17기 2팀 AXcellent 최종발표 49쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p50" style="padding:0;background:#FFFFFF">
+<img src="assets/e2a387b69d42187e0befc5d66bb6ebd7.jpg" alt="17기 2팀 AXcellent 최종발표 50쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p51" style="padding:0;background:#FFFFFF">
+<img src="assets/d9baecda39a038aab7ebb9c76c95897c.jpg" alt="17기 2팀 AXcellent 최종발표 51쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p52" style="padding:0;background:#FFFFFF">
+<img src="assets/16b196c90a9ed3906614bba76c779cd1.jpg" alt="17기 2팀 AXcellent 최종발표 52쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p53" style="padding:0;background:#FFFFFF">
+<img src="assets/829e82c77f45997eecaf87804a6b1e2c.jpg" alt="17기 2팀 AXcellent 최종발표 53쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p54" style="padding:0;background:#FFFFFF">
+<img src="assets/a3a4a667f5088497f1c210a3fc449f3f.jpg" alt="17기 2팀 AXcellent 최종발표 54쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-p55" style="padding:0;background:#FFFFFF">
+<img src="assets/acb9167c925d93685d011a5e6d8dec7f.jpg" alt="17기 2팀 AXcellent 최종발표 55쪽" style="width:1920px;height:1080px;object-fit:contain">
+
+</section>
+<section id="ax-sum" style="gap:20px">
+<div class="head">
+<p class="eyebrow">17기 · 구조 요약</p>
+<h2 class="t">AXcellent · 에이전트 구조 한눈에</h2>
+</div>
+<div style="display:flex;gap:28px;animation:rise .6s .1s ease both">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:stretch;gap:12px">
+<div style="width:330px;flex-shrink:0;background:#132A50;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">장애 신호</p><p style="font-size:24px;line-height:1.3;color:#EEF5FB;word-break:keep-all">Zabbix · 판매 서버 → Redis 이벤트 버스</p></div>
+<x-shape kind="arrow-right" style="width:40px;height:20px;align-self:center;background:#7CC8F5;flex-shrink:0"></x-shape>
+<div style="flex:1;background:#7CC8F5;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px;justify-content:center"><p style="font-size:34px;font-weight:900;color:#0A1A33">총괄 AI</p><p style="font-size:24px;font-weight:700;color:#173A63">분류 → 동시 배분 → 취합</p></div>
+<p style="font-size:36px;color:#7CC8F5;align-self:center">⇄</p>
+<div style="width:250px;flex-shrink:0;background:#EEF5FB;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px;justify-content:center"><p style="font-size:30px;font-weight:900;color:#0A1A33">대표 · 직원</p><p style="font-size:24px;color:#173A63">요청 · 승인</p></div>
+</div>
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5;padding-left:520px">↓ 일 배분 · A2A 동시 요청 · 결과 보고</p>
+<div style="flex:1;border:3px dashed #4FA9E0;border-radius:14px;padding:10px 16px 14px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:26px;font-weight:700;color:#7CC8F5">A2A 대화망 · 에이전트끼리 직접 일을 넘기고 결과를 교차 검증</p>
+<div style="display:flex;flex-direction:column"><div style="display:flex;align-items:stretch"><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">인프라 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">장애 감지 · 원인 진단 · 복구</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">DejaFix 장애 조회</p></div><div style="width:112px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5;white-space:nowrap">과거 사례</p><p style="font-size:28px;color:#7CC8F5">⇄</p></div><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">아카이브 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">장애 · 업무 기록 저장</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">유사 과거 사례 검색</p></div><div style="width:112px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5;white-space:nowrap">영향</p><p style="font-size:28px;color:#7CC8F5">⇄</p></div><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">데이터분석 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">매출 · 피해 규모 계산</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">콘텐츠 성과 분석</p></div></div><div style="display:flex;justify-content:flex-end;padding-right:120px;height:28px;align-items:center"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">⇅ 피해 금액</p></div><div style="display:flex;align-items:stretch"><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">고객지원 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">문의 · 클레임 · 리뷰</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">피해 고객 보상 결정</p></div><div style="width:112px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5;white-space:nowrap">쿠폰 요청</p><p style="font-size:28px;color:#7CC8F5">⇄</p></div><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">마케팅 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">공지 · 쿠폰 발급</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">콘텐츠 제작 · SNS 게시</p></div><div style="width:112px;flex-shrink:0"></div><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">재무 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">피해 · 보상 금액 장부</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">정산</p></div></div><div style="height:8px"></div><div style="display:flex;align-items:stretch"><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">기획 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">요청 정리 · 기획서</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">후속 과제</p></div><div style="width:112px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5;white-space:nowrap">과제 넘김</p><p style="font-size:28px;color:#7CC8F5">⇄</p></div><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">개발 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">개발 · 배포 작업</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">PR · 되돌리기</p></div><div style="width:112px;flex-shrink:0"></div><div style="flex:1;min-width:0;background:#163261;border-radius:10px;padding:9px 16px;display:flex;flex-direction:column;gap:0"><p style="font-size:28px;font-weight:700;color:#EEF5FB">인사 AI</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">조직 변동</p><p style="font-size:24px;line-height:1.25;color:#A9C3DC;word-break:keep-all">에이전트 평가</p></div></div></div>
+</div>
+</div>
+<div style="width:400px;flex-shrink:0;display:flex;flex-direction:column;gap:10px">
+<div style="background:#132A50;border:2px dashed #7CC8F5;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">C 등급 → 사람</p><p style="font-size:24px;line-height:1.3;color:#EEF5FB;word-break:keep-all">대표 · 직원에게 승인 요청</p></div>
+<div style="background:#1D4580;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">← 실행</p><p style="font-size:30px;font-weight:700;color:#EEF5FB">안전 관문</p><p style="font-size:24px;line-height:1.35;color:#EEF5FB;word-break:keep-all"><b>A</b> 바로 실행 · <b>B</b> 다른 AI 교차 검증</p><p style="font-size:24px;line-height:1.35;color:#EEF5FB;word-break:keep-all"><b>C</b> 사람 승인 뒤 실행</p><p style="font-size:24px;line-height:1.35;color:#A9C3DC;word-break:keep-all">감사 로그 못 남기면 미실행</p></div><div style="background:#132A50;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">← 기록 · 검색</p><p style="font-size:30px;font-weight:700;color:#EEF5FB">회사 기억</p><p style="font-size:24px;line-height:1.35;color:#A9C3DC;word-break:keep-all">장애 · 업무 기록 저장</p><p style="font-size:24px;line-height:1.35;color:#A9C3DC;word-break:keep-all">유사 과거 기록 검색 (RAG)</p></div><div style="background:#132A50;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px"><p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">← 추론</p><p style="font-size:30px;font-weight:700;color:#EEF5FB">LLM</p><p style="font-size:24px;line-height:1.35;color:#A9C3DC;word-break:keep-all">에이전트마다 모델 · 규칙 별도</p></div>
+</div>
+</div>
+
+</section>
+<section id="ax-mistake" style="gap:56px">
+<div class="head">
+<p class="eyebrow">17기 · 많은 분들이 하는 실수</p>
+<h2 class="t">왜 "이것만 하면 된다"고 단정하나요?</h2>
+</div>
+<div style="display:flex;gap:64px;align-items:stretch">
+<div style="flex:1.1;display:flex;flex-direction:column;justify-content:center;gap:56px;animation:rise .6s .1s ease both">
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-size:32px;color:#A9C3DC">생산성이 오른다면</p><p style="font-size:72px;font-weight:900;line-height:1.2;color:#7CC8F5;word-break:keep-all">더 많은 것을 해야 한다</p></div>
+<div style="display:flex;flex-direction:column;gap:12px"><p style="font-size:32px;color:#A9C3DC;word-break:keep-all">"나는 이것만 하면 된다, 이것만 할 것이다"</p><p style="font-size:72px;font-weight:900;line-height:1.2;color:#5E7A9C">주저앉음</p></div>
+</div>
+<div style="flex:1;background:#132A50;border-radius:16px;padding:44px 48px;display:flex;flex-direction:column;gap:28px;animation:rise .6s .25s ease both">
+<p style="font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;color:#7CC8F5">17기 때 나왔던 주제</p>
+<p style="font-size:44px;font-weight:700;line-height:1.35;color:#EEF5FB;word-break:keep-all">"애완동물 아픈지 진단하는 어플"</p>
+<p style="font-size:30px;line-height:1.55;color:#A9C3DC;word-break:keep-all">저도 피부 종양 진단을 만들었음<br>심지어 석사 졸업 프로젝트 주제</p>
+<p style="font-size:34px;font-weight:700;line-height:1.5;color:#7CC8F5;word-break:keep-all">근데 시대가 바뀜<br>그것만으로는 볼륨이 너무 작음</p>
+</div>
+</div>
+
+</section>
+<section id="ax-scale">
+<div class="head">
+<p class="eyebrow">17기 · 많은 분들이 하는 실수</p>
+<h2 class="t" style="white-space:nowrap">생산성이 증가한 만큼, 해야 하는 일의 양</h2>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:stretch;word-break:keep-all;padding-bottom:16px">
+<div style="display:flex;flex-direction:column;justify-content:flex-start;gap:20px;padding:56px;border-radius:20px;background:#0F2447;animation:rise .6s .05s ease both">
+<p style="font-size:36px;font-weight:700;color:#A9C3DC">AX 이전</p>
+<p style="font-size:24px;color:#5E7A9C;line-height:1.5">AI Transformation<br>Agent-driven workflow<br>Agent-driven development 이전</p>
+<p style="font-size:240px;font-weight:900;line-height:1;color:#5E7A9C;margin-top:auto">1</p>
+<p style="font-size:36px;font-weight:700;color:#A9C3DC">1의 업무 · 1의 개발</p>
+</div>
+<div style="display:flex;flex-direction:column;justify-content:flex-start;gap:20px;padding:56px;border-radius:20px;background:#163261;animation:rise .6s .2s ease both">
+<p style="font-size:36px;font-weight:700;color:#7CC8F5">AX 전환 이후</p>
+<p style="font-size:24px;color:#A9C3DC;line-height:1.5">1의 업무만 하는 것이 아니라<br>생산성이 증가한 만큼</p>
+<p style="font-weight:900;line-height:1;color:#7CC8F5;margin-top:auto;white-space:nowrap;display:flex;align-items:baseline;gap:40px"><span style="font-size:160px;opacity:.7">10</span><span style="font-size:240px">100</span></p>
+<p style="font-size:36px;font-weight:700;color:#FFFFFF">10의 업무, 100의 업무를 할 수 있어야 함</p>
+</div>
+</div>
+
+</section>
+</div>
+<div id="bar"><span id="num"></span><button id="prev" aria-label="이전">◀</button><button id="next" aria-label="다음">▶</button><button id="fs" aria-label="전체화면">⛶</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.transformOrigin='0 0';st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center center'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('num').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')document.documentElement.requestFullscreen?.()});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));tx=null});
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+<script>addEventListener('keydown',()=>document.querySelectorAll('video').forEach(v=>{if(!v.closest('.on'))v.pause()}));document.getElementById('bar').addEventListener('click',()=>document.querySelectorAll('video').forEach(v=>{if(!v.closest('.on'))v.pause()}))</script></body></html>

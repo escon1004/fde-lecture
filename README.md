@@ -3,6 +3,8 @@
 ## 슬라이드
 - 웹에서 보기: https://escon1004.github.io/fde-lecture/slides/
 - 방향키(← →) 또는 스페이스로 넘기기 · `f` 전체화면 · URL 끝 `#번호`로 해당 장 바로 열기
+- 4강 보강 (17기 사례 AXcellent · 87장): https://escon1004.github.io/fde-lecture/slides/4-boost/
+  - 시연 영상(21 · 38 · 39장)은 화면을 클릭하면 재생
 
 ## 실습 (lecture/)
 - `lecture/01. llama-3.2-3b-kullm-finetuning.ipynb` — 실습 01: LLM 파인튜닝 맛보기
