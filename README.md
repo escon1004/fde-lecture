@@ -6,7 +6,7 @@
 - 4강 (새 버전 · 139장): https://escon1004.github.io/fde-lecture/slides/4/
 - 4강 보강 (17기 사례 AXcellent · 87장): https://escon1004.github.io/fde-lecture/slides/4-boost/
   - 시연 영상(21 · 38 · 39장)은 화면을 클릭하면 재생
-- 5강 보강 (Agentic 설계와 평가 · 15장): https://escon1004.github.io/fde-lecture/slides/5-boost/
+- 5강 보강 (Agentic 설계와 평가 · 16장): https://escon1004.github.io/fde-lecture/slides/5-boost/
 
 ## 실습 (lecture/)
 - `lecture/01. llama-3.2-3b-kullm-finetuning.ipynb` — 실습 01: LLM 파인튜닝 맛보기
