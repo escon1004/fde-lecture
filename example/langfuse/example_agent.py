@@ -10,6 +10,7 @@
 환경변수 (키는 코드에 쓰지 말 것)
     CLOUDFLARE_ACCOUNT_ID   계정 ID (별도 제공)
     LLM_API_KEY             API 키 (별도 제공)
+    LLM_BASE_URL            (선택) 제한 프록시(Worker) 주소. 있으면 계정 ID 없이 이 주소로 호출
     LANGFUSE_HOST           https://langfuse.bluestar.games
     LANGFUSE_PUBLIC_KEY     pk-lf-...
     LANGFUSE_SECRET_KEY     sk-lf-...
@@ -42,7 +43,7 @@ from langchain_core.tools import tool
 from langchain_deepseek import ChatDeepSeek
 from langfuse.callback import CallbackHandler
 
-BASE_URL = (
+BASE_URL = os.environ.get("LLM_BASE_URL") or (
     "https://gateway.ai.cloudflare.com/v1/"
     f"{os.environ['CLOUDFLARE_ACCOUNT_ID']}/my-tencent/custom-tencent"
 )
