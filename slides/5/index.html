@@ -249,19 +249,19 @@ video{display:block}
 <div class="head"><p class="eyebrow">01 · 대회 설명</p><h2 class="t">Langfuse에 LangChain 연결하기</h2></div>
 <div style="display:flex;gap:28px;flex:1;min-height:0;word-break:keep-all;animation:rise .6s .15s ease both">
 <pre style="flex:1.25;min-width:0;margin:0;font-family:'JetBrains Mono',monospace;font-size:29px;line-height:1.5;color:#EEF5FB;background:#071329;border:1px solid rgba(124,200,245,.25);border-radius:14px;padding:28px 36px;white-space:pre;overflow:hidden"><span style="color:#8FA6BE"># 1. 설치</span>
-pip install langfuse langchain
+pip install "langfuse&lt;3" "langchain&lt;1"
 
 <span style="color:#8FA6BE"># 2. 환경변수</span>
 LANGFUSE_PUBLIC_KEY=pk-lf-...
 LANGFUSE_SECRET_KEY=sk-lf-...
-LANGFUSE_HOST=http://localhost:3000
+LANGFUSE_HOST=https://langfuse.bluestar.games
 
 <span style="color:#8FA6BE"># 3. 콜백 연결</span>
-<span style="color:#7CC8F5">from</span> langfuse.langchain <span style="color:#7CC8F5">import</span> CallbackHandler
+<span style="color:#7CC8F5">from</span> langfuse.callback <span style="color:#7CC8F5">import</span> CallbackHandler
 handler = CallbackHandler()
 agent.invoke(input,
   config={"callbacks": [handler]})</pre>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px"><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5;flex:0 0 auto">01</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">설치</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">Langfuse SDK와 LangChain</span></div></div><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5;flex:0 0 auto">02</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">키 · 주소 설정</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">Langfuse 화면에서 발급한<br>Public / Secret Key + 서버 주소</span></div></div><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5;flex:0 0 auto">03</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">콜백 한 줄</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">invoke의 config에 핸들러를 넘기면<br>트레이스가 자동으로 기록됨</span></div></div></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px"><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5;flex:0 0 auto">01</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">설치</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">서버가 v2라서 SDK v2<br>+ LangChain 1 미만 버전</span></div></div><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5;flex:0 0 auto">02</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">키 · 주소 설정</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">서버 주소 + Public / Secret Key<br>(키는 별도 제공 예정)</span></div></div><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:26px;color:#7CC8F5;flex:0 0 auto">03</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">콜백 한 줄</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">invoke의 config에 핸들러를 넘기면<br>트레이스가 자동으로 기록됨</span></div></div></div>
 </div>
 <p class="pgno">9 / 9</p>
 </section>
