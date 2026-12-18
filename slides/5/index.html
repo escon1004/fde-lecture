@@ -301,13 +301,13 @@ handler.flush()</pre>
 <p class="pgno">12 / 13</p>
 </section>
 <section id="c1-userid" class="alt" lang="ko">
-<div class="head"><p class="eyebrow">01 · 대회 설명</p><h2 class="t">user_id · session_id 넣기</h2></div>
+<div class="head"><p class="eyebrow">01 · 대회 설명</p><h2 class="t">user_id · session_id · tags 넣기</h2></div>
 <div style="display:flex;gap:28px;flex:1;min-height:0;word-break:keep-all;animation:rise .6s .15s ease both">
 <pre style="flex:1.2;min-width:0;margin:0;font-family:'JetBrains Mono',monospace;font-size:25px;line-height:1.45;color:#EEF5FB;background:#071329;border:1px solid rgba(124,200,245,.25);border-radius:14px;padding:28px 36px;white-space:pre;overflow:hidden">handler = CallbackHandler(
   <span style="color:#7CC8F5">user_id</span>="team-a",
   <span style="color:#7CC8F5">session_id</span>="session-001",
   trace_name="my-agent",
-  tags=["league"],
+  <span style="color:#FFB07A">tags=["league"]</span>,
 )
 
 agent.invoke(input,
@@ -317,8 +317,9 @@ agent.invoke(input,
 config={"callbacks": [handler],
   "metadata": {
     "langfuse_user_id": "team-a",
-    "langfuse_session_id": "session-001"}}</pre>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px"><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex:0 0 auto">user_id</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">누가 호출했나</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">팀 · 참가자 이름<br>Users 메뉴에서 사용량 집계</span></div></div><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex:0 0 auto">session_id</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">어느 실행인가</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">한 대화 · 한 번의 실행 단위<br>Sessions 메뉴에서 묶어서 보기</span></div></div><div style="flex:1;display:flex;align-items:center;gap:24px;background:rgba(255,176,122,.08);border-left:8px solid #FFB07A;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#FFB07A;flex:0 0 auto">필수</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">user_id는 꼭 넣기</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">같은 키를 함께 쓰므로<br>이게 없으면 누구 것인지 구분 불가</span></div></div></div>
+    "langfuse_session_id": "session-001",
+    <span style="color:#FFB07A">"langfuse_tags": ["league"]</span>}}</pre>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px"><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex:0 0 auto">user_id</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">누가 호출했나</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">팀 · 참가자 이름 (필수)<br>Users 메뉴에서 사용량 집계</span></div></div><div style="flex:1;display:flex;align-items:center;gap:24px;background:var(--panel);border-left:8px solid #7CC8F5;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#7CC8F5;flex:0 0 auto">session_id</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">어느 실행인가</span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">한 대화 · 한 번의 실행 단위 (필수)<br>Sessions 메뉴에서 묶어서 보기</span></div></div><div style="flex:1;display:flex;align-items:center;gap:24px;background:rgba(255,176,122,.08);border-left:8px solid #FFB07A;border-radius:14px;padding:0 32px"><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#FFB07A;flex:0 0 auto">tags</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:38px;font-weight:900;color:#EEF5FB">꼭 <span style="font-family:'JetBrains Mono',monospace;color:#FFB07A">["league"]</span></span><span style="font-size:26px;font-weight:700;line-height:1.4;color:#C9D6E3">대회 트레이스를 모으는 태그<br>빠지면 집계에서 누락됨</span></div></div></div>
 </div>
 <p class="pgno">13 / 13</p>
 </section>
