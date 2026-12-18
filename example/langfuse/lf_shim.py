@@ -8,15 +8,13 @@ v2 SDK의 `langfuse.callback`은 LangChain 1.x에서 사라진 모듈
     import lf_shim  # 반드시 langfuse import 보다 먼저
     from langfuse.callback import CallbackHandler
 """
-import sys
-import types
+import sys, types
+import langchain_core.agents as agents
+import langchain_core.callbacks.base as cb
+import langchain_core.documents as docs
 
-import langchain_core.agents as _agents
-import langchain_core.callbacks.base as _callbacks_base
-import langchain_core.documents as _documents
-
-for _name in ("langchain.callbacks", "langchain.schema"):
-    sys.modules.setdefault(_name, types.ModuleType(_name))
-sys.modules["langchain.callbacks.base"] = _callbacks_base
-sys.modules["langchain.schema.agent"] = _agents
-sys.modules["langchain.schema.document"] = _documents
+for n in ("langchain.callbacks", "langchain.schema"):
+    sys.modules.setdefault(n, types.ModuleType(n))
+sys.modules["langchain.callbacks.base"] = cb
+sys.modules["langchain.schema.agent"] = agents
+sys.modules["langchain.schema.document"] = docs
