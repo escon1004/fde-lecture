@@ -37,6 +37,7 @@ sys.modules["langchain.schema.document"] = _docs
 # ──────────────────────────────────────────────────────────────────────────────
 
 from langchain.agents import create_agent
+from langchain_core.runnables import RunnableLambda
 from langchain_core.tools import tool
 from langchain_deepseek import ChatDeepSeek
 from langfuse.callback import CallbackHandler
@@ -68,6 +69,32 @@ llm = ChatDeepSeek(
 agent = create_agent(llm, [add, multiply])
 
 
+def to_chat(m) -> dict:
+    """LangChain 메시지 → {role, content} 형식. Langfuse는 이 형식을 턴(user/assistant/tool)별로 나눠 보여 준다."""
+    role = {"human": "user", "ai": "assistant"}.get(m.type, m.type)
+    d = {"role": role, "content": m.content}
+    if m.type == "ai":
+        calls = [
+            {"id": c["id"], "type": "function", "function": {"name": c["name"], "arguments": c["args"]}}
+            for c in m.tool_calls
+        ]
+        if calls:
+            d["tool_calls"] = calls
+        if m.additional_kwargs.get("reasoning_content"):
+            d["reasoning_content"] = m.additional_kwargs["reasoning_content"]  # 모델의 생각 과정
+    if m.type == "tool":
+        d["name"], d["tool_call_id"] = m.name, m.tool_call_id
+    return d
+
+
+# 트레이스 맨 위 Input/Output이 agent 상태(messages JSON 통째)가 아니라 턴별 대화로 보이게 감싼다.
+chain = (
+    RunnableLambda(lambda msgs: {"messages": msgs}).with_config(run_name="input")
+    | agent
+    | RunnableLambda(lambda r: [to_chat(m) for m in r["messages"]]).with_config(run_name="conversation")
+)
+
+
 def run(question: str, user_id: str, session_id: str) -> str:
     handler = CallbackHandler(
         user_id=user_id,        # 누가 호출했나 (팀·참가자)
@@ -75,12 +102,12 @@ def run(question: str, user_id: str, session_id: str) -> str:
         trace_name="example-agent",
         tags=["league"],
     )
-    result = agent.invoke(
-        {"messages": [{"role": "user", "content": question}]},
+    conversation = chain.invoke(
+        [{"role": "user", "content": question}],
         config={"callbacks": [handler]},
     )
     handler.flush()  # 종료 전에 전송 보장
-    return result["messages"][-1].content
+    return conversation[-1]["content"]  # 마지막 assistant 답
 
 
 if __name__ == "__main__":
