@@ -8,7 +8,7 @@
   - 시연 영상(21 · 38 · 39장)은 화면을 클릭하면 재생
 - 5강 (대회 · 164장): https://escon1004.github.io/fde-lecture/slides/5/
 - 5강 보강 (Agentic 설계와 평가 · 27장): https://escon1004.github.io/fde-lecture/slides/5-boost/
-- 파이널 프로젝트 (기업 선정부터 제안 설계까지 · 58장): https://escon1004.github.io/fde-lecture/slides/proposal/
+- 파이널 프로젝트 (기업 선정부터 제안 설계까지 · 61장): https://escon1004.github.io/fde-lecture/slides/proposal/
 
 ## 실습 (lecture/)
 - `lecture/01. llama-3.2-3b-kullm-finetuning.ipynb` — 실습 01: LLM 파인튜닝 맛보기
