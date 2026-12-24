@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE 특강 · 기업 선정부터 제안 설계까지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+section{padding:88px 128px 80px;background:#0F2547;color:#EEF5FB;font-family:'Noto Sans KR',Arial,sans-serif;display:flex;flex-direction:column;gap:28px;word-break:keep-all;box-sizing:border-box}
+section p,section h2,section h3,section ul{margin:0}
+.head{display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:24px;font-weight:500;letter-spacing:4px;line-height:1.3;color:#7CC8F5}
+.trow{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.t{font-size:60px;font-weight:700;line-height:1.2;color:#EEF5FB}
+.note{font-size:26px;line-height:1.5;color:#A9C3DC}
+.cards{flex:1;display:flex;gap:24px;align-items:stretch}
+.card{flex:1;min-width:0;box-sizing:border-box;background:#163261;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:12px}
+.c1{border-top:6px solid #7CC8F5}.c2{border-top:6px solid #9BE3A8}.c3{border-top:6px solid #FFB07A}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.name{font-size:40px;font-weight:800;line-height:1.2}
+.c1 .name,.c1 .lab{color:#7CC8F5}.c2 .name,.c2 .lab{color:#9BE3A8}.c3 .name,.c3 .lab{color:#FFB07A}
+.tag{font-size:24px;font-weight:800;line-height:1.3;color:#0A1A33;border-radius:999px;padding:2px 16px;white-space:nowrap}
+.c1 .tag{background:#7CC8F5}.c2 .tag{background:#9BE3A8}.c3 .tag{background:#FFB07A}
+.sub{font-size:24px;line-height:1.35;color:#A9C3DC}
+.sec{display:flex;flex-direction:column;gap:2px}
+.lab{font-size:24px;font-weight:800;line-height:1.35}
+.tx,.li{font-size:24px;line-height:1.35;color:#EEF5FB}
+.li{padding-left:26px}
+.pgno{position:absolute;right:128px;bottom:28px;width:200px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:24px;line-height:1.3;color:#A9C3DC}
+section{padding:128px 128px 72px;gap:26px}
+.t{font-size:64px}
+.tx,.li,.lab,.sub{font-size:26px;line-height:1.33}
+.lab{font-size:24px}
+section{padding-bottom:60px}
+.pgno{bottom:20px}
+.g1 .why,.g1 .ev,.g1 .fn{min-height:138px}
+.g2 .why,.g2 .fn{min-height:103px}.g2 .ev{min-height:207px}
+.g3 .why{min-height:103px}.g3 .ev{min-height:172px}.g3 .fn{min-height:138px}
+.cover{background:#0A1A33;padding:128px;justify-content:flex-end;gap:32px}
+.ct1{margin:0;font-size:140px;font-weight:800;line-height:1.1;color:#EEF5FB}
+.glow{position:absolute;left:1180px;top:120px;width:620px;height:620px}
+.agenda{background:#0A1A33;padding:128px;flex-direction:row;align-items:flex-start;gap:96px}
+.agenda .head{width:520px;flex-shrink:0;gap:16px}
+.ag{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:64px}
+.it{display:flex;align-items:flex-start;gap:40px}
+.no{width:64px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:32px;line-height:2;color:#7CC8F5}
+.nmw{flex:1;display:flex;flex-direction:column;gap:8px}
+.nm{font-size:48px;font-weight:700;line-height:1.35;color:#EEF5FB}
+.co{font-size:32px;line-height:1.5;color:#A9C3DC}
+.ag{gap:44px}
+.g4 .cards{flex:none}
+.g4 .name{font-size:32px}
+.g4 .why{min-height:103px}
+.two{display:flex;gap:24px}
+.bx{flex:1;box-sizing:border-box;background:#0A1A33;border-radius:14px;padding:22px 28px;display:flex;flex-direction:column;gap:8px}
+.bh{font-size:30px;font-weight:700;line-height:1.3;color:#7CC8F5}
+.bx{min-width:0;padding:22px 26px}
+.ag{gap:36px}
+.venn{position:absolute;left:128px;top:290px;width:1664px;height:700px}
+.vsvg{position:absolute;left:0;top:0;width:1664px;height:700px}
+.vl{position:absolute;width:240px;text-align:center;font-size:60px;font-weight:800;line-height:1.2;white-space:nowrap}
+.v1{left:400px;top:110px;color:#7CC8F5}
+.v2{left:190px;top:475px;color:#9BE3A8}
+.v3{left:610px;top:475px;color:#FFB07A}
+.v4{left:1170px;top:306px;color:#FFD27A}
+.vp{position:absolute;left:892px;top:276px;width:180px;text-align:center;font-size:96px;font-weight:800;line-height:1.35;color:#EEF5FB}
+.bul{display:flex;flex-direction:column;gap:8px}
+.b1{padding-left:44px;font-size:36px;font-weight:700;line-height:1.4;color:#EEF5FB}
+.b1 b{color:#7CC8F5}
+.b2{padding-left:88px;padding-bottom:8px;font-size:28px;line-height:1.45;color:#C9DAEA}
+.hyp{padding:0 0 6px 44px;font-size:50px;font-weight:800;line-height:1.3;color:#EEF5FB}
+.hyp b{color:#7CC8F5}
+.ht{margin-left:44px;width:1620px;border-collapse:collapse;font-size:27px;line-height:1.35;color:#EEF5FB}
+.ht th,.ht td{padding:9px 20px;text-align:left;vertical-align:middle;border:none}
+.q0{width:270px;font-weight:700}.q1{width:300px}.q2{width:1050px}
+.h0{background:#2A548C}.h1{background:#123059}.h2{background:#163261}
+.ht td.q0{color:#7CC8F5}
+.ct{width:1664px;border-collapse:collapse;font-size:27px;line-height:1.38;color:#EEF5FB}
+.ct th,.ct td{padding:16px 20px;text-align:left;vertical-align:middle;border:none}
+.ct th{padding:12px 20px;font-weight:700}
+.ct td.w0{font-size:32px;font-weight:700;color:#7CC8F5}
+.mu{font-size:24px;font-weight:400;color:#A9C3DC}
+.cu .w0,.cd .w0{width:260px}.cu .w1,.cd .w1{width:350px}.cu .w2,.cd .w2{width:430px}.cu .w3,.cd .w3{width:312px}.cu .w4,.cd .w4{width:312px}
+.cs .w0{width:350px}.cs .w1{width:350px}.cs .w2{width:380px}.cs .w3{width:160px}.cs .w4{width:160px}.cs .w5{width:264px}
+.cs td.w0{font-size:28px}.cs td.w1{font-weight:700}
+.up{color:#7CC8F5}.down{color:#FFB07A}
+.csrc{position:absolute;left:128px;bottom:20px;width:1440px;font-size:24px;line-height:1.3;color:#A9C3DC}
+.cd{font-size:31px}.cd td.w0{font-size:38px}
+.msg{font-size:46px;font-weight:800;line-height:1.35;color:#EEF5FB}
+.msg b{color:#7CC8F5}
+.st{font-size:32px}
+.st .w0{width:380px}.st .w1{width:300px}.st .w2{width:300px}.st .w3{width:230px}.st .w4{width:454px}
+.st th{font-size:27px}
+.st td.w0{font-size:36px}
+.hot{background:#23508A}
+.big{font-size:52px;line-height:1.2}
+.stl{padding-left:44px;font-size:28px;line-height:1.55;color:#C9DAEA}
+.pres{background:#0A1A33;padding:128px;justify-content:center;align-items:center}
+.prt{width:1664px;font-size:112px;font-weight:800;line-height:1.35;text-align:center;color:#EEF5FB}
+.prs{width:1664px;font-size:44px;font-weight:700;line-height:1.4;text-align:center;color:#7CC8F5}
+.ut{font-size:26px}
+.ut th{font-size:25px}
+.ut th,.ut td{padding:10px 16px;line-height:1.35}
+.ut td.w0{font-size:27px}
+.ut .w0{width:250px}.ut .w1{width:260px}.ut .w2{width:170px}.ut .w3{width:510px}.ut .w4{width:474px}
+.utl{padding-left:40px;font-size:27px;line-height:1.5;color:#C9DAEA}
+.exl{margin-top:24px;gap:14px}
+.b1.e1{font-size:50px;font-weight:700;line-height:1.45}
+.b2.e2{font-size:38px;line-height:1.65;margin-bottom:32px}
+.exl b{color:#7CC8F5}
+.ym{font-size:40px}
+.ydg{position:absolute;left:128px;top:346px;width:1664px;height:640px}
+.yds{position:absolute;left:0;top:0;width:1664px;height:640px}
+.yd{position:absolute;color:#EEF5FB}
+.yz{font-size:32px;font-weight:800;line-height:1.3}
+.yn{font-size:25px;font-weight:700;line-height:1.3;text-align:center}
+.yh{font-size:28px;font-weight:800;line-height:1.35}
+.yt{font-size:25px;line-height:1.5}
+.yd.k{color:#7CC8F5}.yd.j{color:#9BE3A8}
+.yh.j,.yh.c,.yt.c{text-align:center}
+.yt.b{font-weight:700}
+.yt.m{color:#A9C3DC}
+.yt.r{text-align:right}
+.yt.dk{color:#0A1A33;font-weight:800}
+.yt.s{font-size:24px}
+.yt.g{color:#9BE3A8;font-weight:700}
+.yz.c{text-align:center}
+.yz.sg{color:#C9DAEA}
+.yt.o{color:#FFB07A}
+.yh.dk2{color:#0A1A33}
+.sq{font-size:96px;font-weight:800;line-height:1.3;text-align:center;color:#A9C3DC}
+.syl{width:780px;gap:4px}
+.b1.s1{color:#7CC8F5;font-size:36px;margin-top:6px}
+.b2.s2{font-size:28px;line-height:1.45;padding-bottom:4px}
+.s2 b{color:#EEF5FB}
+.syi{position:absolute;border-radius:14px;object-fit:contain}
+.i1{left:932px;top:430px;width:860px;height:439px}
+.i2{left:932px;top:400px;width:860px;height:499px}
+.syl{padding-left:0}
+.b1.s1{padding-left:0;list-style:none}
+.b2.s2{padding-left:6px;margin-left:36px}
+.yn-i0{left:225px;top:262px;width:1470px;height:750px}
+.yn-cf{display:flex;gap:64px}
+.yn-cf .syl{width:800px}
+.yn-cf .s1{margin-top:14px}
+.yn-i0{top:270px;height:740px}
+.zm{width:1040px}
+.zl{width:1040px}.zs{width:620px}
+.b1.s1.z1{font-size:40px;margin-top:18px}
+.b2.s2.z2{font-size:34px;line-height:1.5}
+.yn-w{left:1230px;top:190px;width:562px;height:776px}
+.yn-x{left:1230px;top:218px;width:562px;height:720px}
+.yn-y{left:1230px;top:198px;width:562px;height:760px}
+.zc .z1{margin-top:34px;font-size:44px}
+.yn-cs{color:#EEF5FB;font-weight:500;font-size:36px}
+.syl.zc{width:1640px;max-width:none}.zc .s1,.zc .s2{max-width:none;width:auto}
+.kc{position:absolute;top:340px;width:533px;height:630px;background:#163261;border-radius:16px;box-sizing:border-box;padding:408px 28px 24px;display:flex;flex-direction:column;gap:10px}
+.kc0{left:128px}.kc1{left:693px}.kc2{left:1259px}
+.kh{font-size:38px;font-weight:700;color:#7CC8F5;line-height:1.3}
+.kd{font-size:30px;font-weight:600;line-height:1.35}
+.kl{font-size:26px;line-height:1.5;color:#C9DCEE}
+.yn-q0{left:152px;top:419px;width:485px;height:247px}
+.yn-q1{left:829px;top:364px;width:262px;height:362px}
+.yn-q2{left:1384px;top:364px;width:283px;height:362px}
+.up,.down{white-space:nowrap}
+.yn-ask{left:320px;top:256px;width:1280px;height:745px}
+.yn-task{left:877px;top:80px;width:915px;height:920px}
+.syl.yn-tl{width:720px}.yn-tl .z2{font-size:30px}
+.yn-mt{width:1664px;border-collapse:collapse;font-size:25px;line-height:1.35;color:#EEF5FB}
+.yn-mt th,.yn-mt td{padding:5px 20px;text-align:left;vertical-align:middle;border:none}
+.yn-mt th{font-weight:700}
+.yn-mt .m0{width:290px}.yn-mt .m1{width:270px}.yn-mt .m2{width:364px}.yn-mt .m3{width:740px}
+.yn-mt td.m0{font-weight:700;color:#7CC8F5}.yn-mt td.m1{font-weight:700}.yn-mt td.m2{color:#A9C3DC}
+.yn-od{width:1664px;border-collapse:collapse;font-size:32px;line-height:1.35;color:#EEF5FB}
+.yn-od th,.yn-od td{padding:11px 24px;text-align:left;vertical-align:middle;border:none}
+.yn-od th{font-weight:700}
+.yn-od .o0{width:424px}.yn-od .o1{width:620px}.yn-od .o2{width:620px}
+.yn-od td.o0{font-weight:700;color:#7CC8F5}
+.syl.yn-ol{width:1664px;max-width:none}.yn-ol .s1,.yn-ol .s2{max-width:none}.yn-ol .z2{font-size:32px}
+.yn-ez{display:flex;flex-direction:column;gap:10px;margin-top:44px}
+.yn-e1{font-size:56px;font-weight:800;line-height:1.3;color:#7CC8F5}
+.yn-e2{font-size:60px;font-weight:700;line-height:1.35;color:#EEF5FB}
+.yn-e2 b{color:#7CC8F5}
+.yn-e3{font-size:42px;line-height:1.45;color:#C9DAEA}
+.yn-e1.yn-eo,.yn-e2 b.yn-eo{color:#FFB07A}
+.yn-pt{position:absolute;left:128px;width:400px;display:flex;flex-direction:column;gap:8px}
+.yn-pa{top:340px}.yn-pb{top:690px}
+.yn-pd{font-size:38px;line-height:1.4;color:#EEF5FB}
+.yn-p1{left:560px;top:270px;width:1232px;height:312px}
+.yn-p2{left:560px;top:624px;width:1232px;height:312px}
+.yn-p3{left:836px;top:250px;width:956px;height:674px}
+.msg.yn-pm{font-size:40px;width:690px}
+.syl.yn-pu{width:680px;gap:10px;max-width:none}.yn-pu .s1,.yn-pu .s2{max-width:none}.yn-pu .z2{font-size:32px}
+.syl.yn-sl{position:absolute;left:128px;top:852px;width:1660px;max-width:none;margin:0;gap:10px}.yn-sl .s2{max-width:none}.yn-sl .z2{font-size:34px}
+.syl.yn-wl{top:792px;gap:8px}.yn-wl .z2{font-size:32px}
+.syl.yn-kl{position:absolute;left:1000px;top:400px;width:800px;max-width:none;margin:0;gap:16px}.yn-kl .s1,.yn-kl .s2{max-width:none}.yn-kl .z2{font-size:34px}.yn-kl .yn-kq{margin-top:36px}
+.yn-od.yn-ck .o0{width:224px}.yn-od.yn-ck .o1{width:740px}.yn-od.yn-ck .o2{width:700px}
+.yn-sn{font-size:32px;line-height:1.3;font-weight:800;color:#7CC8F5;white-space:nowrap}.yn-sr{text-align:right}
+.yd.yn-dk{color:#0A1A33}.yd.yn-sr{font-weight:700}
+.yt.yn-sd{font-size:24px;line-height:1.35}
+.yn-qt{position:absolute;left:128px;top:812px;width:990px;font-size:32px;line-height:1.4;font-weight:700;color:#EEF5FB}
+.yn-qs{position:absolute;left:128px;top:908px;width:990px;font-size:26px;line-height:1.4;color:#A9C3DC}
+.syl.yn-il{position:absolute;left:1166px;top:268px;width:640px;max-width:none;margin:0;gap:12px}.yn-il .s1,.yn-il .s2{max-width:none}.yn-il .z2{font-size:32px}.yn-il .yn-kq{margin-top:26px}
+.yn-qc{position:absolute;left:1440px;top:906px;width:152px;font-size:26px;text-align:right;color:#A9C3DC}
+.yd.yn-ac{text-align:center}
+.syl.yn-jl{position:absolute;left:772px;top:262px;width:1020px;max-width:none;margin:0;gap:4px}.yn-jl .s1,.yn-jl .s2{max-width:none}.yn-jl .z2{font-size:32px}.yn-jl .yn-kq{margin-top:14px}
+.yn-cvsub{font-size:40px;line-height:1.4;color:#A9C3DC;margin:28px 0 0}
+.yn-gbn{position:absolute;left:128px;top:262px;font-size:120px;line-height:1.2;font-weight:800;color:#9BE3A8}
+.yn-gbt{position:absolute;left:128px;top:414px;width:980px;font-size:38px;line-height:1.5;font-weight:500;color:#EEF5FB}.yn-gbt b{color:#9BE3A8;font-weight:800}.yn-gbt span{font-size:28px;color:#A9C3DC}
+.syl.yn-gb{position:absolute;width:980px;max-width:none;margin:0;gap:18px}.yn-gb .s1,.yn-gb .s2{max-width:none}.yn-gb .z2{font-size:34px}.syl.yn-gb1{left:128px;top:572px}
+.yn-gpw{position:absolute;left:1152px;top:234px;width:640px;height:700px}.yn-gps{position:absolute;left:0;top:0}.yn-gp{position:absolute;font-size:26px;line-height:1.45;color:#EEF5FB}.yn-gd{color:#0A1A33;font-weight:700;text-align:center}
+.yn-gpc{position:absolute;left:1232px;top:946px;width:560px;font-size:24px;line-height:1.4;color:#A9C3DC;text-align:right}
+.yn-gch{position:absolute;left:128px;top:276px;font-size:36px;line-height:1.4;font-weight:700;color:#7CC8F5}
+.yn-gbar{position:absolute;left:128px;top:346px;width:1664px;height:150px;display:flex;gap:6px}.yn-gbar p{box-sizing:border-box;padding:24px 32px;font-size:28px;line-height:1.45}.yn-gbar b{font-size:40px;font-weight:800}.yn-gbar .yn-gb-a{width:32.2%;background:#FFB07A;color:#0A1A33;border-radius:14px 0 0 14px}.yn-gbar .yn-gb-b{flex:1;background:#23508A;color:#EEF5FB;border-radius:0 14px 14px 0}
+.yn-gcn{position:absolute;left:128px;top:512px;font-size:30px;line-height:1.5;color:#A9C3DC}.yn-gcn b{color:#FFB07A}
+.syl.yn-gb3{left:128px;top:626px;width:800px}.syl.yn-gb4{left:992px;top:626px;width:800px}
+.agenda .ag{gap:14px}.agenda .nm{font-size:38px;line-height:1.3}.agenda .co{font-size:26px;line-height:1.35}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#stage>section.on{display:flex}
+#bar{position:fixed;right:16px;bottom:12px;font:14px 'JetBrains Mono',monospace;color:#A9C3DC;opacity:.6;user-select:none;z-index:9}
+#bar button{background:none;border:1px solid #2A548C;color:#A9C3DC;border-radius:6px;padding:4px 10px;margin-left:6px;cursor:pointer}</style></head>
+<body>
+<div id="stage">
+<section id="cover" class="cover" lang="ko">
+<svg class="glow" data-alt="decorative" width="620" height="620" viewBox="0 0 620 620"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7CC8F5" stop-opacity=".35"/><stop offset="1" stop-color="#7CC8F5" stop-opacity="0"/></radialGradient></defs><circle cx="310" cy="310" r="310" fill="url(#g)"/><circle cx="310" cy="310" r="180" fill="none" stroke="#7CC8F5" stroke-opacity=".5" stroke-width="2"/><circle cx="310" cy="310" r="250" fill="none" stroke="#7CC8F5" stroke-opacity=".25" stroke-width="2"/><circle cx="310" cy="310" r="10" fill="#7CC8F5"/></svg>
+<p class="eyebrow">FDE 특강 · 파이널 프로젝트</p>
+<h1 class="ct1">기업 선정부터 제안 설계까지</h1>
+<p class="yn-cvsub">조별 후보 기업 · 제안 전략 · 유니게코리아 사례</p>
+</section>
+<section id="agenda" class="agenda" lang="ko">
+<div class="head"><p class="eyebrow">AGENDA</p>
+<h2 class="t">목차</h2></div>
+<div class="ag">
+<div class="it"><p class="no">01</p><div class="nmw"><h3 class="nm">1조 콘칩</h3><p class="co">코칩 · 교촌에프앤비 · HS화성</p></div></div>
+<div class="it"><p class="no">02</p><div class="nmw"><h3 class="nm">2조</h3><p class="co">나이스디앤비 · 진에어 · 롬앤</p></div></div>
+<div class="it"><p class="no">03</p><div class="nmw"><h3 class="nm">3조 스나이퍼</h3><p class="co">신원 · TYM · 채비</p></div></div>
+<div class="it"><p class="no">04</p><div class="nmw"><h3 class="nm">제안할 때 쓰는 전략</h3><p class="co">통계 · 사례 · 실험 +α 마케팅</p></div></div>
+<div class="it"><p class="no">05</p><div class="nmw"><h3 class="nm">유니게코리아 사례</h3><p class="co">요구사항 · 본사와 한국 지사가 하는 일 · 본사 시스템 단서</p></div></div>
+<div class="it"><p class="no">06</p><div class="nmw"><h3 class="nm">화장품 제조와 물류</h3><p class="co">OEM · ODM · 1PL~4PL · 발송 절차 · 한국 시장 진입</p></div></div>
+<div class="it"><p class="no">07</p><div class="nmw"><h3 class="nm">PoC 설계</h3><p class="co">에이전트 구성 · 주문부터 정산까지 · SNS 공동구매</p></div></div>
+</div>
+<p class="pgno">2 / 58</p>
+</section>
+<section id="present" class="pres" lang="ko">
+<p class="prs">멘티 발표</p>
+<h2 class="prt">각 조별 기업<br>선정 이유 / 자료조사 발표</h2>
+<p class="pgno">3 / 58</p>
+</section>
+<section id="team1" class="g1" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 조별 후보 기업</p>
+<div class="trow"><h2 class="t">1조 콘칩 · 후보 기업 3곳</h2><p class="note">공통 · 에이전트 5개가 A2A로 결과 교환</p></div></div>
+<div class="cards">
+<div class="card c1">
+<div class="top"><h3 class="name">코칩</h3><p class="tag">1순위</p></div>
+<p class="sub">슈퍼커패시터 제조 · 코스닥<br>시총 1,500억 원 내외</p>
+<div class="sec why"><p class="lab">선정 이유</p><ul class="li"><li>AI 도입 담당자 <b>채용 중</b></li><li>흩어진 생산·공정·품질 데이터 표준화</li></ul></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>가동률 초소형 <b>90%</b> · 소형 <b>49%</b></li><li>수주잔고 없이 재고 확보, 설비 직접 설계</li><li>생산계획·로트 추적은 간접 근거뿐</li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">공정 이상 알림 · 품질 원인 후보 · 생산 일정 조정 · 영향 로트 추적 · 설비 점검 제안</p></div>
+<div class="sec hu"><p class="lab">사람의 역할</p><p class="tx">설비 정지 · 출하 중지 결정</p></div>
+</div>
+<div class="card c2">
+<div class="top"><h3 class="name">교촌에프앤비</h3><p class="tag">대안 1</p></div>
+<p class="sub">가맹점 소스·원부자재 공급 · 코스피<br>시총 약 2,001억 원</p>
+<div class="sec why"><p class="lab">선정 이유</p><ul class="li"><li>“AX 전환 및 IT 기획” 모집(2026.11, 마감)</li><li>조리 로봇 <b>24개 매장 · 32대</b></li></ul></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>식약처 행정처분 자료 공개</li><li>매장별 리뷰는 약관 확인 필요</li><li>매장 점검 외 네 기능은 팀의 가정</li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">점검 매장 선정 · 닭고기 수급 계획 · 배송과 창고 관리 · 가맹점 안내 · 조리 로봇 운영</p></div>
+<div class="sec hu"><p class="lab">사람의 역할</p><p class="tx">매장 방문 · 사실 확인 · 가맹점 조치</p></div>
+</div>
+<div class="card c3">
+<div class="top"><h3 class="name">HS화성</h3><p class="tag">대안 2</p></div>
+<p class="sub">대구 본사 건설사 · 코스피<br>시총 약 1,137억 원</p>
+<div class="sec why"><p class="lab">선정 이유</p><ul class="li"><li>흩어진 자료를 <b>직원이 손으로 정리</b></li><li>회장 신년사 · AI를 의사결정 보조로 활용</li></ul></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>공사 자료가 공시로 공개</li><li>회사 자료 없이도 시험 가능</li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">지연 위험 공사 찾기 · 납품서 사진으로 현장 확인 · 협력사 납기 확인 · 자재값·추가 비용 계산 · 한 장 보고서</p></div>
+<div class="sec hu"><p class="lab">사람의 역할</p><p class="tx">현장 확인 · 대책 결정 · 발주처 협의</p></div>
+</div>
+</div>
+<p class="pgno">4 / 58</p>
+</section>
+<section id="team2" class="g2" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 조별 후보 기업</p>
+<div class="trow"><h2 class="t">2조 · 후보 기업 3곳</h2></div></div>
+<div class="cards">
+<div class="card c1">
+<div class="top"><h3 class="name">나이스디앤비</h3><p class="tag">01</p></div>
+<p class="sub">NICE그룹 계열 기업평가 회사<br>협력사 신용·안전·ESG 평가</p>
+<div class="sec why"><p class="lab">선정 이유</p><ul class="li"><li>회사가 <b>직접 제시</b>한 2026년 협업 과제</li><li>ESG·안전 평가 문서와 보고서 자동화</li></ul></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>경쟁사 이크레더블 ESG·안전보건 평가<br><b>716건</b>(2021) → <b>9,186건</b>(2025)</li><li>연구원이 분석·보고서·현장 실사 담당</li><li>2027.01.05 안전 평가 2종 통합</li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">협력사 서류 판독 → 근거·누락 찾기 → 판정 초안 작성</p></div>
+<div class="sec hu"><p class="lab">사람의 역할</p><p class="tx">연구원이 확인 후 등급 결정</p></div>
+</div>
+<div class="card c2">
+<div class="top"><h3 class="name">진에어</h3><p class="tag">02</p></div>
+<p class="sub">항공사<br>2027.03.17 에어부산·에어서울과 통합 예정</p>
+<div class="sec why"><p class="lab">선정 이유</p><ul class="li"><li>대표가 생성형 AI 상담 도입 발표(2026.03)</li><li>통합 후 안내할 승객·항공편 증가</li></ul></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>국내선 결항 <b>312편</b> · 지연 <b>5,335편</b><br>(2026년 상반기)</li><li>결항률 · 지연율 모두 국내 2위</li><li>피해구제 신청 <b>698건</b>, 국적사 최다<br>(2023~2025)</li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">결항 승객에게 대체편·환불 안내</p></div>
+</div>
+<div class="card c3">
+<div class="top"><h3 class="name">롬앤</h3><p class="tag">03</p></div>
+<p class="sub">아이패밀리에스씨<br>총판 → 직영 전환 중</p>
+<div class="sec why"><p class="lab">선정 이유</p><p class="tx">직영 전환으로 재고 위험이 회사 몫으로 이동</p></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>재고 평가손실 약 <b>21.9억 원</b>(2026.01~09)</li><li>자회사 쪽 재고 <b>14억 → 54억 원</b></li><li>미국법인 분기 매출 31~33억 원, 제자리</li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">채널 재고 통합 → 유통기한 안에 못 팔 품목 사전 알림</p></div>
+<div class="sec hu"><p class="lab">의견 요청</p><p class="tx">비슷한 상용 도구 있음, 내부 데이터 없어 가상 데이터 사용</p></div>
+</div>
+</div>
+<p class="pgno">5 / 58</p>
+</section>
+<section id="team3" class="g3" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 조별 후보 기업</p>
+<div class="trow"><h2 class="t">3조 스나이퍼 · 후보 기업 3곳</h2></div></div>
+<div class="cards">
+<div class="card c1">
+<div class="top"><h3 class="name">신원</h3><p class="tag">01</p></div>
+<p class="sub">미국 브랜드 의류<br>해외 공장 생산 · 수출</p>
+<div class="sec why"><p class="lab">선정 이유</p><p class="tx">주문을 맡길 공장을 담당 팀이 여러 조건을 따져 결정</p></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>담당자 인터뷰 · 생산 현황 분석과 생산계획 조정에 가장 많은 시간 사용</li><li>바이어 명단 속 신원 공장<br><b>Gap 7곳 · Target 7곳</b></li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">주문 조건 읽기 → 불가 공장 제외 → 납기·빈자리·원가·관세 비교 → 공장 선택과 이유 작성(외주 포함)</p></div>
+<div class="sec hu"><p class="lab">사람의 역할</p><p class="tx">처음엔 사람이 승인, 최종은 완전 자동화</p></div>
+</div>
+<div class="card c2">
+<div class="top"><h3 class="name">TYM</h3><p class="tag">02</p></div>
+<p class="sub">트랙터 회사<br>매출 68%가 미국</p>
+<div class="sec why"><p class="lab">선정 이유</p><p class="tx">판매점이 청구한 보증 수리비를 사람이 심사</p></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>2025년 보증비 <b>96.4억 원</b></li><li>채용공고에 잘못되거나 부정한 청구 비용을 줄이는 업무 명시</li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">청구서를 수리 기록·부품·보증 약관과 대조 → 빠진 서류, 보증 제외 부품, 반복 청구를 근거와 함께 표시</p></div>
+<div class="sec hu"><p class="lab">사람의 역할</p><p class="tx">청구 승인 · 거절</p></div>
+</div>
+<div class="card c3">
+<div class="top"><h3 class="name">채비</h3><p class="tag">03</p></div>
+<p class="sub">전기차 급속충전기 제조<br>충전소 운영</p>
+<div class="sec why"><p class="lab">선정 이유</p><ul class="li"><li>손실이 뚜렷함</li><li>공공 자료가 많아 시연하기 쉬움</li></ul></div>
+<div class="sec ev"><p class="lab">근거</p><ul class="li"><li>2026.01~09 영업손실 <b>285.6억 원</b></li><li>손님이 없어도 나가는 전기 기본료 <b>104.6억 원</b>(충전소 매출의 약 24%)</li></ul></div>
+<div class="sec fn"><p class="lab">구현 기능</p><p class="tx">충전소별 이용량 분석 → 기본료도 못 버는 충전소 찾기 → 전기 계약 용량 낮출 곳 추천</p></div>
+</div>
+</div>
+<p class="pgno">6 / 58</p>
+</section>
+<section id="strategy" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">제안할 때 쓰는 전략</h2></div>
+<div class="venn">
+<svg class="vsvg" aria-label="통계, 실험, 사례 세 원이 서로 겹치고 오른쪽에 마케팅 원이 따로 떨어져 있는 그림" width="1664" height="700" viewBox="0 0 1664 700">
+<circle cx="520" cy="230" r="215" fill="#7CC8F5" fill-opacity=".28" stroke="#7CC8F5" stroke-width="4"/>
+<circle cx="390" cy="455" r="215" fill="#9BE3A8" fill-opacity=".28" stroke="#9BE3A8" stroke-width="4"/>
+<circle cx="650" cy="455" r="215" fill="#FFB07A" fill-opacity=".28" stroke="#FFB07A" stroke-width="4"/>
+<circle cx="1290" cy="342" r="190" fill="#FFD27A" fill-opacity=".16" stroke="#FFD27A" stroke-width="4" stroke-dasharray="14 12"/>
+</svg>
+<p class="vl v1">통계</p>
+<p class="vl v2">실험</p>
+<p class="vl v3">사례</p>
+<p class="vp">+α</p>
+<p class="vl v4">마케팅</p>
+</div>
+<p class="pgno">7 / 58</p>
+</section>
+<section id="hyp-ask" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">가설 검정 요청</h2></div>
+<img class="syi yn-ask" src="assets/bd7bbf874a6ba3a6938196bae5fea687.png" alt="통계의 한계와 AX 전환 가설을 적고 서브 세션에 통계 검정을 맡겨 달라고 요청한 대화 화면">
+<p class="pgno">8 / 58</p>
+</section>
+<section id="hyp-task" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">서브 세션 작업 지시</h2></div>
+<ul class="bul syl yn-tl"><li class="b1 s1 z1">가설</li><li class="b2 s2 z2">매출 증가 / 비용 감소 / 영업이익 증가</li><li class="b2 s2 z2">세 가지를 각각 검정</li><li class="b1 s1 z1">방법</li><li class="b2 s2 z2">사업보고서 재무 자료만 확인</li><li class="b2 s2 z2">공시 · 뉴스 · 채용공고로 적극 / 소극 구분</li><li class="b1 s1 z1">순서</li><li class="b2 s2 z2">결과를 보기 전에 기준부터 고정</li><li class="b2 s2 z2">업종 · 규모가 비슷한 기업끼리 짝짓기</li><li class="b2 s2 z2">표본 크기와 극단값에 맞는 검정 선택</li></ul>
+<img class="syi yn-task" src="assets/18df3380b4a11229f341640eff950071.png" alt="AX 전환 가설 통계 검정 서브 세션에 전달된 작업 지시문. 가설, 사용자가 정한 방법, 진행 순서">
+<p class="pgno">9 / 58</p>
+</section>
+<section id="stat-limit" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">통계의 한계</h2></div>
+<div class="bul">
+<ul class="b1"><li>결과가 <b>히스토리에 남아야</b> 통계가 가능</li></ul>
+<ul class="b1"><li>예시 · 가설 설정</li></ul>
+<p class="hyp"><b>H:</b> AX 전환은 기업들에게<br>매출 증가 / 비용 감소 / 영업이익 증가 효과가 있을 것이다</p>
+<table class="ht">
+<tr class="h0"><th class="q0">구분</th><th class="q1">뜻</th><th class="q2">이번 예시</th></tr>
+<tr class="h1"><td class="q0">H0 · 귀무가설</td><td class="q1">효과나 차이가 없다</td><td class="q2">적극 투자 그룹과 소극 그룹의 매출 · 비용 · 영업이익 변화에 차이가 없다</td></tr>
+<tr class="h2"><td class="q0">H1 · 대립가설</td><td class="q1">효과나 차이가 있다</td><td class="q2">적극 투자 그룹에 매출 증가 / 비용 감소 / 영업이익 증가 효과가 있다</td></tr>
+</table>
+<ul class="b2"><li>AI 적극 투자 그룹과 소극 그룹으로 나눠 비교</li><li>구분 기준 · AI 투자 공시, 뉴스 기사, AI 직군 채용공고 수</li><li>비교 자료 · 사업보고서의 재무제표, 현금흐름표, 영업이익</li></ul>
+<ul class="b1"><li>현재는 <b>H0을 기각하지 못함</b></li></ul>
+<ul class="b2"><li>가능한 해석 · 현재 투자 중이기 때문</li><li>공격적으로 AI 연구개발비에 투자하는 회사는 재무제표상 비용이 증가</li></ul>
+</div>
+<p class="pgno">10 / 58</p>
+</section>
+<section id="share-test" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">점유율별로 나눠 본 통계 결과</h2></div>
+<p class="msg"><b>점유율 하위</b>에서는 AI 적극 투자가 매출에 유리하게 작용</p>
+<table class="ct st">
+<tr class="h0"><th class="w0">매출 증가율(중앙값)</th><th class="w1">AI 적극 그룹</th><th class="w2">AI 소극 그룹</th><th class="w3">보정 p값</th><th class="w4">결과</th></tr>
+<tr class="hot"><td class="w0">점유율 하위</td><td class="w1"><b class="big up">+29.7%</b><br><span class="mu">18곳</span></td><td class="w2"><b class="big down">-3.8%</b><br><span class="mu">25곳</span></td><td class="w3"><b>0.004</b></td><td class="w4"><b>적극 그룹이 더 높음</b></td></tr>
+<tr class="h1"><td class="w0">점유율 상위</td><td class="w1">+9.6%<br><span class="mu">18곳</span></td><td class="w2">+6.4%<br><span class="mu">24곳</span></td><td class="w3">1.000</td><td class="w4">차이를 확인하지 못함</td></tr>
+</table>
+<ul class="stl"><li>비용 비율 · 영업이익률은 점유율 하위에서도 차이를 확인하지 못함</li><li>점유율 · 같은 업종 후보 회사들의 매출 합에서 차지하는 비율(실제 시장점유율 아님)</li><li>결과를 본 뒤 나눠 본 탐색 분석 · 인과가 아닌 상관, 재확인 필요</li></ul>
+<p class="csrc">상장사 연결재무제표 자체 분석 · 2022 → 2025 사업연도</p>
+<p class="pgno">11 / 58</p>
+</section>
+<section id="ai-use1" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">점유율 하위 · AI 적극 18곳의 활용처 ①</h2></div>
+<table class="ct ut">
+<tr class="h0"><th class="w0">회사</th><th class="w1">용도</th><th class="w2">매출 증가율</th><th class="w3">AI 활용 내용</th><th class="w4">매출 증감 요인</th></tr>
+<tr class="h1"><td class="w0">데브시스터즈</td><td class="w1">게임 개발 · 마케팅</td><td class="w2"><b class="up">+38%</b></td><td class="w3">난이도 조정, 마케팅 예측 모델 개발</td><td class="w4">쿠키런: 킹덤 성장, 신작 · 카드 게임</td></tr>
+<tr class="h2"><td class="w0">위메이드</td><td class="w1">콘텐츠 제작 · 광고</td><td class="w2"><b class="up">+32%</b></td><td class="w3">자회사의 게임 그림 제작, 광고 분석</td><td class="w4">나이트 크로우 흥행, 중국 라이선스</td></tr>
+<tr class="h1"><td class="w0">에스엠</td><td class="w1">콘텐츠 제작</td><td class="w2"><b class="up">+38%</b></td><td class="w3">가상 가수 나이비스의 목소리 · 영상 제작</td><td class="w4">공연 · 굿즈 성장, 디어유 연결 편입</td></tr>
+<tr class="h2"><td class="w0">코스메카코리아</td><td class="w1">제품 개발</td><td class="w2"><b class="up">+60%</b></td><td class="w3">유사 처방 검색 시스템 특허 등록</td><td class="w4">인디 브랜드의 화장품 생산 주문 증가</td></tr>
+<tr class="h1"><td class="w0">금호타이어</td><td class="w1">제품 개발</td><td class="w2"><b class="up">+32%</b></td><td class="w3">가상 모형과 AI를 활용한 타이어 설계</td><td class="w4">북미 · 유럽 판매, 큰 바퀴용 타이어</td></tr>
+<tr class="h2"><td class="w0">넥센타이어</td><td class="w1">제품 개발 · 검사</td><td class="w2"><b class="up">+23%</b></td><td class="w3">성능 예측, 엑스레이 등 검사 사진 판독</td><td class="w4">유럽 공장 증설, 큰 바퀴용 타이어</td></tr>
+<tr class="h1"><td class="w0">코오롱인더</td><td class="w1">제품 개발</td><td class="w2"><b class="down">-9%</b></td><td class="w3">소재 연구 기술 개발 중</td><td class="w4">필름 사업 제외, 타이어 보강재 부진</td></tr>
+<tr class="h2"><td class="w0">동아에스티</td><td class="w1">신약 연구</td><td class="w2"><b class="up">+27%</b></td><td class="w3">항암제 연구, 심플렉스와 공동 연구</td><td class="w4">성장호르몬제 등 전문의약품 판매</td></tr>
+<tr class="h1"><td class="w0">JW중외제약</td><td class="w1">신약 연구</td><td class="w2"><b class="up">+13%</b></td><td class="w3">신약 개발 플랫폼 제이웨이브</td><td class="w4">리바로 성장, 헴리브라 급여 확대</td></tr>
+</table>
+<ul class="utl"><li>마케팅 활용 근거를 찾은 곳은 데브시스터즈, 위메이드 자회사 2곳</li><li>코오롱인더 매출 감소의 상당 부분은 필름 사업을 제외한 집계 기준 변경</li></ul>
+<p class="csrc">출처 · 각 사 공시, 회사 발표, 언론 보도, 증권사 보고서 · 매출은 연결 기준 2022 → 2025 사업연도</p>
+<p class="pgno">12 / 58</p>
+</section>
+<section id="ai-use2" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">점유율 하위 · AI 적극 18곳의 활용처 ②</h2></div>
+<table class="ct ut">
+<tr class="h0"><th class="w0">회사</th><th class="w1">용도</th><th class="w2">매출 증가율</th><th class="w3">AI 활용 내용</th><th class="w4">매출 증감 요인</th></tr>
+<tr class="h1"><td class="w0">동국제약</td><td class="w1">AI 제품 판매</td><td class="w2"><b class="up">+40%</b></td><td class="w3">자회사가 루닛의 유방암 진단 제품 판매</td><td class="w4">센텔리안24 등 화장품, 유통망 확대</td></tr>
+<tr class="h2"><td class="w0">한진</td><td class="w1">물류 운영</td><td class="w2"><b class="up">+8%</b></td><td class="w3">대전 물류센터의 화물 분류</td><td class="w4">국제 물류 물량 증가, 운임 상승</td></tr>
+<tr class="h1"><td class="w0">KG스틸</td><td class="w1">생산</td><td class="w2"><b class="down">-16%</b></td><td class="w3">강판 가열로 온도 예측제어</td><td class="w4">건설경기 부진, 강판 가격 하락</td></tr>
+<tr class="h2"><td class="w0">대한제강</td><td class="w1">생산</td><td class="w2"><b class="down">-42%</b></td><td class="w3">고철 등급 판정 시스템</td><td class="w4">건설경기 부진, 철근 수요 감소</td></tr>
+<tr class="h1"><td class="w0">금호건설</td><td class="w1">안전 기술 개발</td><td class="w2"><b class="down">-1%</b></td><td class="w3">안전 기술 개발 중</td><td class="w4">주택 준공, 착공 지연(2024년 말)</td></tr>
+<tr class="h2"><td class="w0">삼천리</td><td class="w1">검침 특허</td><td class="w2"><b class="down">-9%</b></td><td class="w3">가스 계량기 숫자를 읽는 특허 보유</td><td class="w4">천연가스 가격 하락(2024년)</td></tr>
+<tr class="h1"><td class="w0">네오위즈</td><td class="w1">용도 설명 없음</td><td class="w2"><b class="up">+47%</b></td><td class="w3">챗봇 개발(공시에 용도 설명 없음)</td><td class="w4">P의 거짓, 브라운더스트2 등 흥행</td></tr>
+<tr class="h2"><td class="w0">JYP Ent.</td><td class="w1">활용 전망</td><td class="w2"><b class="up">+138%</b></td><td class="w3">공시는 업계 전망, 2025년 9월 계획 발표</td><td class="w4">공연 · 굿즈 매출, 월드투어 확대</td></tr>
+<tr class="h1"><td class="w0">서연이화</td><td class="w1">활용 전망</td><td class="w2"><b class="up">+58%</b></td><td class="w3">공시는 자율주행 등 업계 전망</td><td class="w4">미국 부품사 인수, 신규 공장, 환율</td></tr>
+</table>
+<ul class="utl"><li>18곳 중 AI 덕분에 매출이 늘었다고 밝힌 자료는 찾지 못함</li></ul>
+<p class="csrc">출처 · 각 사 공시, 회사 발표, 언론 보도, 증권사 보고서 · 매출은 연결 기준 2022 → 2025 사업연도</p>
+<p class="pgno">13 / 58</p>
+</section>
+<section id="case-up" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">사례 ① AX 전환 후 실적 개선</h2></div>
+<table class="ct cu">
+<tr class="h0"><th class="w0">회사</th><th class="w1">AI 활동</th><th class="w2">전 → 후</th><th class="w3">AI와 실적의 연결</th><th class="w4">함께 볼 점</th></tr>
+<tr class="h1"><td class="w0">LG디스플레이<br><span class="mu">국내 · 제조</span></td><td class="w1">OLED 공정의 이상 원인을 AI가 분석<br>품질 개선 3주 → 2일</td><td class="w2">비용 연 <b>2,000억 원 이상</b> 절감<br>영업이익 2024년 <b>-5,606억 원</b><br>→ 2025년 <b>+5,170억 원</b></td><td class="w3">절감액은 회사 발표<br>흑자 전환은 시기가 겹침</td><td class="w4">OLED 비중 확대<br>대형 LCD 사업 종료</td></tr>
+<tr class="h2"><td class="w0">네이버<br><span class="mu">국내 · 플랫폼</span></td><td class="w1">광고 · 검색 · 쇼핑에 자체 AI 적용</td><td class="w2">2025년 매출 <b>+12.1%</b><br>영업이익 <b>+11.6%</b></td><td class="w3">회사 발표 · 광고 매출 증가분의 55%에 AI 기여</td><td class="w4">2026년 3분기 영업이익 -20.9%(AI 투자 증가)</td></tr>
+<tr class="h1"><td class="w0">C.H. 로빈슨<br><span class="mu">미국 · 화물 중개</span></td><td class="w1">AI 에이전트로 견적 · 주문 등 수작업 자동화</td><td class="w2">2025년 매출 -8.4%<br>영업이익 <b>+18.8%</b>(7.95억 달러)</td><td class="w3">회사 발표<br>AI 몫은 따로 없음</td><td class="w4">인력 감축<br>유럽 사업 매각</td></tr>
+<tr class="h2"><td class="w0">에어비앤비<br><span class="mu">미국 · 숙박 플랫폼</span></td><td class="w1">AI 상담 도우미<br>문의 약 40%를 상담원 없이 해결</td><td class="w2">예약당 상담 비용 <b>17% 이상</b> 감소<br>(2026년 3분기, 전년 동기 대비)</td><td class="w3">회사 발표</td><td class="w4">운영 · 지원 비용 총액은 증가</td></tr>
+</table>
+<p class="csrc">출처 · LG 보도자료, 한국경제, 딜사이트, 경향신문, CEO스코어데일리, C.H. 로빈슨 실적 발표, 에어비앤비 주주서한</p>
+<p class="pgno">14 / 58</p>
+</section>
+<section id="case-down" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">사례 ② 늦은 대응과 실적 악화</h2></div>
+<table class="ct cd">
+<tr class="h0"><th class="w0">회사</th><th class="w1">무엇이 늦었나</th><th class="w2">전 → 후</th><th class="w3">늦은 대응과 실적의 연결</th><th class="w4">함께 볼 점</th></tr>
+<tr class="h1"><td class="w0">다음<br><span class="mu">국내 · 검색 포털</span></td><td class="w1">검색에 AI를 본격 도입하지 못함</td><td class="w2">포털 부문 매출<br>2021년 <b>4,925억 원</b><br>→ 2024년 <b>3,320억 원</b></td><td class="w3">언론 · 업계 관계자 분석<br>(회사가 인정한 자료는 없음)</td><td class="w4">AI 검색 이전부터 하락세<br>2025년 4월 AI 뉴스 추천은 출시</td></tr>
+<tr class="h2"><td class="w0">가이코<br><span class="mu">미국 · 자동차보험</span></td><td class="w1">운전 데이터로 보험료를 매기는 기술이 뒤처짐<br>서로 통하지 않는 낡은 시스템 600개 이상</td><td class="w2">2022년 보험영업손실<br><b>19억 달러 초과</b><br>보유 계약 <b>8.9% 감소</b></td><td class="w3">뒤처짐은 경영진이 인정<br>손실에는 다른 요인도 섞임</td><td class="w4">생성형 AI가 아닌 데이터 활용 사례<br>사고 비용 급등 · 2025년 이익 회복</td></tr>
+</table>
+<p class="csrc">출처 · 조선일보(다음 뉴스), 더퍼블릭, Intelligent Insurer, Insurance Journal, Carrier Management</p>
+<p class="pgno">15 / 58</p>
+</section>
+<section id="case-share" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">사례 ③ 시장점유율 변화</h2></div>
+<table class="ct cs">
+<tr class="h0"><th class="w0">시장</th><th class="w1">회사</th><th class="w2">AI · 데이터 대응</th><th class="w3">전</th><th class="w4">후</th><th class="w5">변화</th></tr>
+<tr class="h1"><td class="w0">미국 개인용 자동차보험<br><span class="mu">2021 → 2025년</span></td><td class="w1">프로그레시브</td><td class="w2">운전 데이터 활용에 앞섬</td><td class="w3">13.70%</td><td class="w4">18.60%</td><td class="w5"><b class="up">+4.90%포인트</b></td></tr>
+<tr class="h2"><td class="w0"></td><td class="w1">가이코<br><span class="mu">버크셔 해서웨이 그룹 기준</span></td><td class="w2">운전 데이터 활용이 늦음</td><td class="w3">14.30%</td><td class="w4">11.56%</td><td class="w5"><b class="down">-2.74%포인트</b></td></tr>
+<tr class="h1"><td class="w0">국내 검색<br><span class="mu">2024 → 2025년</span></td><td class="w1">네이버</td><td class="w2">AI 브리핑 출시(2025.03)</td><td class="w3">58.14%</td><td class="w4">62.86%</td><td class="w5"><b class="up">+4.72%포인트</b></td></tr>
+<tr class="h2"><td class="w0"></td><td class="w1">다음</td><td class="w2">검색에 AI 본격 도입 못 함</td><td class="w3">3.72%</td><td class="w4">2.94%</td><td class="w5"><b class="down">-0.78%포인트</b></td></tr>
+<tr class="h1"><td class="w0"></td><td class="w1">구글</td><td class="w2">AI에 적극적</td><td class="w3">33.0%</td><td class="w4">29.55%</td><td class="w5"><b class="down">-3.45%포인트</b></td></tr>
+</table>
+<p class="csrc">출처 · 전미보험감독관협회(원수보험료 기준), 인터넷트렌드(연평균) · 한경비즈니스, CEO스코어데일리</p>
+<p class="pgno">16 / 58</p>
+</section>
+<section id="experiment" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 제안 전략</p>
+<h2 class="t">실험</h2></div>
+<div class="bul exl">
+<ul class="b1 e1"><li><b>시뮬레이션 기반</b></li></ul>
+<ul class="b2 e2"><li>실제 데이터 + 합성 데이터</li><li>에이전트가 기대한 만큼 업무를 처리하는지 확인</li><li><b>정량평가</b></li></ul>
+<ul class="b1 e1"><li><b>프로토타입(PoC) 기반</b></li></ul>
+<ul class="b2 e2"><li>업무와 최대한 비슷한 환경</li><li>실제 사용자 중심으로 편의성 / 효율성 측정</li><li><b>정성평가 + 정량평가</b></li></ul>
+</div>
+<p class="pgno">17 / 58</p>
+</section>
+<section id="yunige-case" class="pres" lang="ko">
+<h2 class="prt">유니게코리아 사례</h2>
+<p class="pgno">18 / 58</p>
+</section>
+<section id="yunige2" class="g4" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">유니게코리아 · 요구사항</h2></div>
+<div class="cards">
+<div class="card c1">
+<div class="top"><h3 class="name">택배사 자동 배정 · 재고 대조</h3><p class="tag">01</p></div>
+<div class="sec why"><p class="lab">해결할 문제</p><ul class="li"><li>입고 수량과 실제 수량의 오차</li><li>일 300건 이상 주문 집중 시 출하 지연</li></ul></div>
+<div class="sec fn"><p class="lab">필요한 기능</p><ul class="li"><li>입고 데이터와 실제 수량 대조 후 오차 알림</li><li>A택배사 일일 한도가 차면 남은 물량을<br>B택배사로 즉시 재배정</li></ul></div>
+</div>
+<div class="card c2">
+<div class="top"><h3 class="name">원료 · 성분 규제 자동 검토</h3><p class="tag">02</p></div>
+<div class="sec why"><p class="lab">해결할 문제</p><p class="tx">화장품·의약품·식품의 국가별 배합 한도를 수작업으로 대조</p></div>
+<div class="sec fn"><p class="lab">필요한 기능</p><ul class="li"><li>제품 성분표(문서·이미지) 업로드</li><li>현지 최신 규제 문서와 자동 대조</li><li>통과 여부와 위험 성분 리포트</li></ul></div>
+</div>
+<div class="card c3">
+<div class="top"><h3 class="name">해외 물류창고 검수 자동화</h3><p class="tag">03</p></div>
+<div class="sec why"><p class="lab">해결할 문제</p><ul class="li"><li>입고 후 실물·데이터 연동 지연</li><li>기록 누락 · 이상 탐지 지연</li></ul></div>
+<div class="sec fn"><p class="lab">필요한 기능</p><ul class="li"><li>사진·바코드로 파손·오배송 판독</li><li>검수 결과 즉시 데이터화</li><li>이상 발생 시 알림 발송</li></ul></div>
+</div>
+</div>
+<div class="two">
+<div class="bx"><h3 class="bh">프로젝트 조건</h3><ul class="li"><li>개발 조직은 일본 본사에만 상주</li><li>본사 기존 시스템 수정 없이 독립 실행</li><li>한국 지사 · 국내 고객사용, <b>4주</b> 구현</li></ul></div>
+<div class="bx"><h3 class="bh">최종 산출물</h3><ul class="li"><li>독립형 경량 AI 시제품 · 웹/대시보드</li><li>일본 본사 정식 도입 제안용 리포트<br>(시간 단축 · 오차 감소 등 정량·정성 근거)</li></ul></div>
+<div class="bx"><h3 class="bh">회사에 확인할 것</h3><ul class="li"><li>4주 구현 범위와 우선순위</li><li>실제 데이터 제공 여부</li><li>택배사별 하루 한도와 배정 규칙</li><li>먼저 다룰 국가와 품목</li><li>효과를 비교할 현재 수치</li></ul></div>
+</div>
+<p class="pgno">19 / 58</p>
+</section>
+<section id="yunige-hq" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">유니게 일본 본사가 하는 일</h2></div>
+<p class="msg ym">해외 화장품의 <b>일본 수입</b>을 대행하고 물류와 판매까지 지원</p>
+<div class="ydg">
+<svg class="yds" width="1664" height="640" viewBox="0 0 1664 640" aria-label="해외 브랜드의 화장품을 문의, 성분 확인, 행정 신고, 수입 통관, 검품, 납품 순서로 일본 판매처에 보내는 흐름과 함께 맡는 다섯 가지 일"><rect x="0" y="0" width="1664" height="312" rx="16" fill="#163261"/><rect x="0" y="336" width="1664" height="304" rx="16" fill="#0A1A33"/><rect x="28" y="92" width="210" height="96" rx="12" fill="#0A1A33"/><rect x="1426" y="92" width="210" height="96" rx="12" fill="#0A1A33"/><path d="M246 140H270" stroke="#A9C3DC" stroke-width="4"/><path d="M268 131l16 9l-16 9z" fill="#A9C3DC"/><path d="M400 140H466" stroke="#A9C3DC" stroke-width="4"/><path d="M464 131l16 9l-16 9z" fill="#A9C3DC"/><path d="M596 140H662" stroke="#A9C3DC" stroke-width="4"/><path d="M660 131l16 9l-16 9z" fill="#A9C3DC"/><path d="M792 140H858" stroke="#A9C3DC" stroke-width="4"/><path d="M856 131l16 9l-16 9z" fill="#A9C3DC"/><path d="M988 140H1054" stroke="#A9C3DC" stroke-width="4"/><path d="M1052 131l16 9l-16 9z" fill="#A9C3DC"/><path d="M1184 140H1250" stroke="#A9C3DC" stroke-width="4"/><path d="M1248 131l16 9l-16 9z" fill="#A9C3DC"/><path d="M1380 140H1402" stroke="#A9C3DC" stroke-width="4"/><path d="M1400 131l16 9l-16 9z" fill="#A9C3DC"/><circle cx="342" cy="140" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(342 140)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-9" cy="-7" r="9"/><path d="M-25 20c0-20 32-20 32 0"/><path d="M10 -14a8 8 0 0 1 2 15M15 7c7 2 10 7 10 13"/></g><circle cx="538" cy="140" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(538 140)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-4" cy="-4" r="16"/><path d="M8 8l15 15"/><path d="M-11 -4l5 5l9-10"/></g><circle cx="734" cy="140" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(734 140)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -25l21 8v15c0 14-10 22-21 27c-11-5-21-13-21-27v-15z"/><path d="M-9 0l7 7l12-13"/></g><circle cx="930" cy="140" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(930 140)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 4h48l-8 17h-32z"/><path d="M-14 4v-12h12v12M2 4v-20h12v20"/></g><circle cx="1126" cy="140" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(1126 140)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -20h20l24 24l-19 19l-25-24z"/><circle cx="-12" cy="-10" r="3.5"/></g><circle cx="1322" cy="140" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(1322 140)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 -14h31v27h-31zM5 -5h12l9 9v9h-21"/><circle cx="-15" cy="16" r="5"/><circle cx="14" cy="16" r="5"/></g><g transform="translate(166 450)" fill="none" stroke="#9BE3A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-25 22v-29l25-16l25 16v29z"/><path d="M-13 22v-18h26v18M-13 13h26"/></g><g transform="translate(499 450)" fill="none" stroke="#9BE3A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 -6v14h9l22 13v-40l-22 13zM15 -8c7 5 7 14 0 19"/></g><g transform="translate(832 450)" fill="none" stroke="#9BE3A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -4v26h44v-26M-26 -4l6-18h40l6 18z"/><path d="M-6 22v-14h12v14"/></g><g transform="translate(1165 450)" fill="none" stroke="#9BE3A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 -24h16M-5 -24v16l-16 26c-2 4 0 6 4 6h34c4 0 6-2 4-6l-16-26v-16M-14 8h28"/></g><g transform="translate(1498 450)" fill="none" stroke="#9BE3A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="24"/><path d="M-24 0h48M0 -24c-14 14-14 34 0 48c14-14 14-34 0-48"/></g></svg>
+<p class="yd yz k" style="left:28px;top:16px;width:900px">본업 · 화장품 수입 대행</p>
+<p class="yd yt r b" style="left:1036px;top:20px;width:600px">첫 수입 약 2개월 · 재수입 약 1주</p>
+<p class="yd yt c b" style="left:28px;top:103px;width:210px">해외 브랜드<br>수입 판매자</p>
+<p class="yd yt c b" style="left:1426px;top:103px;width:210px">온라인몰<br>도매 · 소매점</p>
+<p class="yd yn" style="left:246px;top:198px;width:192px">문의 · 견적</p>
+<p class="yd yn" style="left:442px;top:198px;width:192px">성분 확인</p>
+<p class="yd yt c g" style="left:442px;top:233px;width:192px">약 1주</p>
+<p class="yd yn" style="left:638px;top:198px;width:192px">행정 신고</p>
+<p class="yd yt c g" style="left:638px;top:233px;width:192px">약 1개월</p>
+<p class="yd yn" style="left:834px;top:198px;width:192px">수입 통관<br>라벨 제작</p>
+<p class="yd yn" style="left:1030px;top:198px;width:192px">검품<br>라벨 부착</p>
+<p class="yd yt c g" style="left:1030px;top:266px;width:192px">약 3일</p>
+<p class="yd yn" style="left:1226px;top:198px;width:192px">납품</p>
+<p class="yd yt c g" style="left:1226px;top:233px;width:192px">약 3일</p>
+<p class="yd yz j" style="left:28px;top:352px;width:900px">함께 맡는 일</p>
+<p class="yd yh c" style="left:6px;top:488px;width:320px">물류 · 납품 대행</p>
+<p class="yd yt c" style="left:6px;top:532px;width:320px">아마존 물류창고 입고<br>온라인몰 · 도소매점 출하</p>
+<p class="yd yh c" style="left:339px;top:488px;width:320px">아마존 마케팅</p>
+<p class="yd yt c" style="left:339px;top:532px;width:320px">전담 상담원 배정<br>디자인 · 광고 · 검색 노출</p>
+<p class="yd yh c" style="left:672px;top:488px;width:320px">판매 지원</p>
+<p class="yd yt c" style="left:672px;top:532px;width:320px">통신판매 · 약국 체인 영업<br>단기 매장 운영</p>
+<p class="yd yh c" style="left:1005px;top:488px;width:320px">화장품 위탁 생산</p>
+<p class="yd yt c" style="left:1005px;top:532px;width:320px">제조사 선정 · 시제품<br>검품 · 납품 관리</p>
+<p class="yd yh c" style="left:1338px;top:488px;width:320px">수출 지원</p>
+<p class="yd yt c" style="left:1338px;top:532px;width:320px">해외 창고 · 해외 아마존<br>입고 · 미국 인허가 신청</p>
+</div>
+<p class="csrc">출처 · 유니게 일본 본사 홈페이지(yunige.info) · 기간은 회사 안내 기준</p>
+<p class="pgno">20 / 58</p>
+</section>
+<section id="yunige-do" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">유니게코리아가 하는 일</h2></div>
+<p class="msg ym">한국 브랜드의 <b>일본 진출</b>을 상담부터 현지 출고까지 연결하는 한국 창구</p>
+<div class="ydg">
+<svg class="yds" width="1664" height="640" viewBox="0 0 1664 640" aria-label="한국에서 제품 확인, 인허가 등록, 라벨 전달, 계약, 선적 서류, 화물 수송을 거쳐 통관한 뒤 일본 창고에 입고하고 기업과 소비자에게 출고하는 흐름도"><rect x="0" y="0" width="1068" height="296" rx="16" fill="#163261"/><rect x="1092" y="0" width="572" height="640" rx="16" fill="#1B3F70"/><rect x="0" y="320" width="1068" height="320" rx="16" fill="#0A1A33"/><path d="M1080 4V74M1080 280V636" stroke="#FFB07A" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M139 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M175 125l16 9l-16 9z" fill="#A9C3DC"/><path d="M305 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M341 125l16 9l-16 9z" fill="#A9C3DC"/><path d="M472 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M508 125l16 9l-16 9z" fill="#A9C3DC"/><path d="M638 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M674 125l16 9l-16 9z" fill="#A9C3DC"/><path d="M805 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M841 125l16 9l-16 9z" fill="#A9C3DC"/><path d="M971 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M1007 125l16 9l-16 9z" fill="#A9C3DC"/><path d="M1137 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M1173 125l16 9l-16 9z" fill="#A9C3DC"/><path d="M1304 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M1340 125l16 9l-16 9z" fill="#A9C3DC"/><path d="M1470 134h40" stroke="#A9C3DC" stroke-width="4"/><path d="M1506 125l16 9l-16 9z" fill="#A9C3DC"/><circle cx="83" cy="134" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(83 134)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-9" cy="-7" r="9"/><path d="M-25 20c0-20 32-20 32 0"/><path d="M10 -14a8 8 0 0 1 2 15M15 7c7 2 10 7 10 13"/></g><circle cx="249" cy="134" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(249 134)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -25l21 8v15c0 14-10 22-21 27c-11-5-21-13-21-27v-15z"/><path d="M-9 0l7 7l12-13"/></g><circle cx="416" cy="134" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(416 134)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -20h20l24 24l-19 19l-25-24z"/><circle cx="-12" cy="-10" r="3.5"/></g><circle cx="582" cy="134" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(582 134)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-17 -24h24l11 11v37h-35z"/><path d="M-9 -4h18M-9 5h18M-9 14h10"/></g><circle cx="749" cy="134" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(749 134)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 -19h36v43h-36z"/><path d="M-8 -25h16v11h-16z"/><path d="M-9 0h18M-9 10h18"/></g><circle cx="915" cy="134" r="48" fill="#0A1A33" stroke="#7CC8F5" stroke-width="4"/><g transform="translate(915 134)" fill="none" stroke="#7CC8F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 4h48l-8 17h-32z"/><path d="M-14 4v-12h12v12M2 4v-20h12v20"/></g><circle cx="1081" cy="134" r="48" fill="#0A1A33" stroke="#FFB07A" stroke-width="4"/><g transform="translate(1081 134)" fill="none" stroke="#FFB07A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-4" cy="-4" r="16"/><path d="M8 8l15 15"/><path d="M-11 -4l5 5l9-10"/></g><circle cx="1248" cy="134" r="48" fill="#0A1A33" stroke="#9BE3A8" stroke-width="4"/><g transform="translate(1248 134)" fill="none" stroke="#9BE3A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-25 22v-29l25-16l25 16v29z"/><path d="M-13 22v-18h26v18M-13 13h26"/></g><circle cx="1414" cy="134" r="48" fill="#0A1A33" stroke="#9BE3A8" stroke-width="4"/><g transform="translate(1414 134)" fill="none" stroke="#9BE3A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 -14h31v27h-31zM5 -5h12l9 9v9h-21"/><circle cx="-15" cy="16" r="5"/><circle cx="14" cy="16" r="5"/></g><circle cx="1581" cy="134" r="48" fill="#0A1A33" stroke="#9BE3A8" stroke-width="4"/><g transform="translate(1581 134)" fill="none" stroke="#9BE3A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-16 -24h32v48l-8-6l-8 6l-8-6l-8 6z"/><path d="M-7 -11h14M-7 -1h14"/></g><path d="M1414 240V316M1230 356V316H1526V356" fill="none" stroke="#9BE3A8" stroke-width="4"/><path d="M1221 350l9 16l9-16zM1517 350l9 16l9-16z" fill="#9BE3A8"/><rect x="1112" y="368" width="256" height="252" rx="12" fill="#0A1A33"/><rect x="1388" y="368" width="256" height="252" rx="12" fill="#0A1A33"/><rect x="28" y="398" width="212" height="56" rx="10" fill="#7CC8F5"/><rect x="262" y="398" width="176" height="56" rx="10" fill="#163261"/><rect x="462" y="398" width="176" height="56" rx="10" fill="#163261"/><path d="M443 418l13 8l-13 8z" fill="#A9C3DC"/><rect x="662" y="398" width="176" height="56" rx="10" fill="#163261"/><path d="M643 418l13 8l-13 8z" fill="#A9C3DC"/><rect x="862" y="398" width="176" height="56" rx="10" fill="#163261"/><path d="M843 418l13 8l-13 8z" fill="#A9C3DC"/><rect x="28" y="472" width="212" height="56" rx="10" fill="#7CC8F5"/><rect x="262" y="472" width="176" height="56" rx="10" fill="#163261"/><rect x="462" y="472" width="176" height="56" rx="10" fill="#163261"/><path d="M443 492l13 8l-13 8z" fill="#A9C3DC"/><rect x="662" y="472" width="176" height="56" rx="10" fill="#163261"/><path d="M643 492l13 8l-13 8z" fill="#A9C3DC"/><rect x="862" y="472" width="176" height="56" rx="10" fill="#163261"/><path d="M843 492l13 8l-13 8z" fill="#A9C3DC"/><rect x="28" y="546" width="212" height="56" rx="10" fill="#7CC8F5"/><rect x="262" y="546" width="176" height="56" rx="10" fill="#163261"/><rect x="462" y="546" width="176" height="56" rx="10" fill="#163261"/><path d="M443 566l13 8l-13 8z" fill="#A9C3DC"/><rect x="662" y="546" width="176" height="56" rx="10" fill="#163261"/><path d="M643 566l13 8l-13 8z" fill="#A9C3DC"/><rect x="862" y="546" width="176" height="56" rx="10" fill="#163261"/><path d="M843 566l13 8l-13 8z" fill="#A9C3DC"/></svg>
+<p class="yd yz k" style="left:28px;top:16px;width:400px">한국</p>
+<p class="yd yz j" style="left:1120px;top:16px;width:400px">일본</p>
+<p class="yd yn" style="left:0px;top:196px;width:166px">셀러 ·<br>제품 확인</p>
+<p class="yd yn" style="left:166px;top:196px;width:166px">인허가<br>등록</p>
+<p class="yd yn" style="left:333px;top:196px;width:166px">일본어 라벨<br>전달</p>
+<p class="yd yn" style="left:499px;top:196px;width:166px">계약서<br>작성</p>
+<p class="yd yn" style="left:666px;top:196px;width:166px">선적 서류<br>작성</p>
+<p class="yd yn" style="left:832px;top:196px;width:166px">화물<br>수송</p>
+<p class="yd yn" style="left:998px;top:196px;width:166px">수출입<br>통관</p>
+<p class="yd yn" style="left:1165px;top:196px;width:166px">유니게 일본<br>창고 입고</p>
+<p class="yd yn" style="left:1331px;top:196px;width:166px">출고</p>
+<p class="yd yn" style="left:1498px;top:196px;width:166px">청구</p>
+<p class="yd yh j" style="left:1112px;top:384px;width:256px">기업 간 배송</p>
+<p class="yd yt c" style="left:1112px;top:436px;width:256px">아마존 물류창고<br>라쿠텐 물류창고</p>
+<p class="yd yh j" style="left:1388px;top:384px;width:256px">소비자 배송</p>
+<p class="yd yt c" style="left:1388px;top:436px;width:256px">아마존 재팬 · 큐텐<br>라쿠텐 · 야후쇼핑<br>주문을 유니게<br>일본 창고에서 출고</p>
+<p class="yd yh k" style="left:28px;top:340px;width:600px">서비스 세 갈래</p>
+<p class="yd yt c dk" style="left:28px;top:407px;width:212px">한국 → 일본</p>
+<p class="yd yt c s" style="left:258px;top:408px;width:184px">규제 검토</p>
+<p class="yd yt c s" style="left:458px;top:408px;width:184px">라벨 · 서류</p>
+<p class="yd yt c s" style="left:658px;top:408px;width:184px">수입 통관</p>
+<p class="yd yt c s" style="left:858px;top:408px;width:184px">현지 출고</p>
+<p class="yd yt c dk" style="left:28px;top:481px;width:212px">해외 → 한국</p>
+<p class="yd yt c s" style="left:258px;top:482px;width:184px">사전 검토</p>
+<p class="yd yt c s" style="left:458px;top:482px;width:184px">국문 표시</p>
+<p class="yd yt c s" style="left:658px;top:482px;width:184px">검사 · 통관</p>
+<p class="yd yt c s" style="left:858px;top:482px;width:184px">국내 출고</p>
+<p class="yd yt c dk" style="left:28px;top:555px;width:212px">여러 나라 확장</p>
+<p class="yd yt c s" style="left:258px;top:556px;width:184px">시장 적합성</p>
+<p class="yd yt c s" style="left:458px;top:556px;width:184px">해외 진출</p>
+<p class="yd yt c s" style="left:658px;top:556px;width:184px">현지 운영</p>
+<p class="yd yt c s" style="left:858px;top:556px;width:184px">다음 국가</p>
+</div>
+<p class="csrc">출처 · 유니게코리아 홈페이지 업무 흐름도(2026년 8월 보관본), 서비스 소개</p>
+<p class="pgno">21 / 58</p>
+</section>
+<section id="yunige-ior" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아 업무</p>
+<h2 class="t">일본 수입 · 물류 대행 (新 I.O.R)</h2></div>
+<img class="syi" style="left:128px;top:268px;width:990px;height:520px" src="assets/9ff7a7583266a6c7ec77f8098a5a9521.png" alt="한국 고객사 상품이 수입과 통관을 거쳐 유니게 창고로 들어가고, 소비자 배송과 라쿠텐 · 아마존 창고 배송으로 나뉘는 흐름도">
+<p class="yn-qt">“일본 내 모든 판매 플랫폼의 주문수집, 재고, 출하, 발송까지 통합 디지털 관리가 가능하다”</p>
+<p class="yn-qs">유니게코리아 관계자 · 물류신문 2026.01.22</p>
+<ul class="bul syl yn-il"><li class="b1 s1 z1">수입자 명의 대행</li>
+<li class="b2 s2 z2">인증, 수입통관, 세무 대행까지 한 번에</li>
+<li class="b2 s2 z2">관동 · 관서 창고에서 보관과 배송</li>
+<li class="b2 s2 z2">물류비를 통합 요율표 하나로 안내</li>
+<li class="b1 s1 z1 yn-kq">나온 배경</li>
+<li class="b2 s2 z2">일본 틱톡샵은 일본 내 창고 배송 필수</li>
+<li class="b2 s2 z2">한국에서 직접 보내던 기업의<br>일본 현지 물류 수요</li></ul>
+<img class="syi" style="left:1612px;top:776px;width:180px;height:180px" src="assets/4e20eef7e4cbf63af004d81ff359a642.png" alt="물류신문 기사로 가는 QR 코드">
+<p class="yn-qc">기사 원문</p>
+<p class="csrc">출처 · 물류신문, 유니게코리아 ‘新 I.O.R’ 서비스 개시 (2026.01.22, 회사 발표 내용)</p>
+<p class="pgno">22 / 58</p>
+</section>
+<section id="yunige-sys" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">시스템 구조도</h2></div>
+<p class="msg ym">더미로 먼저 만들고, <b>가상화된 인터페이스</b>로 실제 본사 시스템까지 연동</p>
+<div class="ydg">
+<svg class="yds" width="1664" height="640" viewBox="0 0 1664 640" aria-label="실제 본사 시스템과 본사 더미 시스템이 각각의 연결부로 가상화된 인터페이스에 붙고, 인터페이스가 한국 지사 시스템과 요청과 응답을 주고받는 구조도"><rect x="3" y="3" width="454" height="274" rx="16" fill="#0A1A33" stroke="#A9C3DC" stroke-width="4" stroke-dasharray="14 12"/><rect x="3" y="363" width="454" height="274" rx="16" fill="#163261" stroke="#9BE3A8" stroke-width="4"/><path d="M60 347V297" fill="none" stroke="#FFB07A" stroke-width="5" /><path d="M50 299l10-16l10 16z" fill="#FFB07A"/><rect x="28" y="486" width="194" height="56" rx="10" fill="#0A1A33"/><rect x="234" y="486" width="194" height="56" rx="10" fill="#0A1A33"/><rect x="28" y="556" width="194" height="56" rx="10" fill="#0A1A33"/><rect x="234" y="556" width="194" height="56" rx="10" fill="#0A1A33"/><path d="M462 136H560" fill="none" stroke="#A9C3DC" stroke-width="5" stroke-dasharray="12 10"/><path d="M462 490H560" fill="none" stroke="#9BE3A8" stroke-width="5" /><circle cx="730" cy="313" r="150" fill="#23508A" stroke="#7CC8F5" stroke-width="5"/><circle cx="730" cy="313" r="128" fill="none" stroke="#7CC8F5" stroke-width="2" stroke-dasharray="4 10"/><path d="M655 160V184" fill="none" stroke="#A9C3DC" stroke-width="5" stroke-dasharray="8 6"/><path d="M655 466V442" fill="none" stroke="#9BE3A8" stroke-width="5" /><rect x="560" y="108" width="190" height="56" rx="16" fill="#0A1A33" stroke="#A9C3DC" stroke-width="3" stroke-dasharray="10 8"/><rect x="560" y="462" width="190" height="56" rx="16" fill="#0A1A33" stroke="#9BE3A8" stroke-width="3"/><rect x="1010" y="0" width="654" height="640" rx="16" fill="#0A1A33" /><path d="M1290 313C1290 262 1171 290 1171 206" fill="none" stroke="#7CC8F5" stroke-width="5" /><rect x="1036" y="76" width="270" height="130" rx="14" fill="#163261"/><path d="M1384 313C1384 262 1503 290 1503 206" fill="none" stroke="#7CC8F5" stroke-width="5" /><rect x="1368" y="76" width="270" height="130" rx="14" fill="#163261"/><path d="M1290 313C1290 364 1171 336 1171 424" fill="none" stroke="#7CC8F5" stroke-width="5" /><rect x="1036" y="424" width="270" height="130" rx="14" fill="#163261"/><path d="M1384 313C1384 364 1503 336 1503 424" fill="none" stroke="#7CC8F5" stroke-width="5" /><rect x="1368" y="424" width="270" height="130" rx="14" fill="#163261"/><path d="M898 313H1172" fill="none" stroke="#7CC8F5" stroke-width="5" /><path d="M1170 302l18 11l-18 11z" fill="#7CC8F5"/><path d="M900 302l-18 11l18 11z" fill="#7CC8F5"/><rect x="1190" y="267" width="294" height="92" rx="46" fill="#7CC8F5"/></svg>
+<p class="yd yz sg" style="left:28px;top:20px;width:410px">유니게 본사 시스템</p>
+<p class="yd yt m" style="left:28px;top:66px;width:410px">우리가 알 수 없는 정보</p>
+<p class="yd sq" style="left:28px;top:122px;width:410px">?</p>
+<p class="yd yt o b" style="left:88px;top:302px;width:360px">연결 대상만 교체</p>
+<p class="yd yz j" style="left:28px;top:380px;width:410px">본사 더미 시스템</p>
+<p class="yd yt m" style="left:28px;top:426px;width:410px">우리가 더미로 만든 정보</p>
+<p class="yd yt c" style="left:28px;top:495px;width:194px">주문</p>
+<p class="yd yt c" style="left:234px;top:495px;width:194px">재고</p>
+<p class="yd yt c" style="left:28px;top:565px;width:194px">입고</p>
+<p class="yd yt c" style="left:234px;top:565px;width:194px">제품 성분</p>
+<p class="yd yt c m" style="left:462px;top:92px;width:98px">이후</p>
+<p class="yd yt c g" style="left:462px;top:446px;width:98px">현재</p>
+<p class="yd yt c" style="left:560px;top:117px;width:190px">본사 연결부</p>
+<p class="yd yt c" style="left:560px;top:471px;width:190px">더미 연결부</p>
+<p class="yd yz c" style="left:590px;top:238px;width:280px">가상화된<br>인터페이스</p>
+<p class="yd yt c" style="left:590px;top:332px;width:280px">같은 요청 · 응답 형식</p>
+<p class="yd yt c m" style="left:548px;top:548px;width:424px">본사 시스템 연동 시<br>본사 연결부만 추가</p>
+<p class="yd yz k" style="left:1036px;top:14px;width:600px">한국 지사 시스템 (PoC)</p>
+<p class="yd yh c" style="left:1036px;top:98px;width:270px">택배사 자동 배정</p>
+<p class="yd yt c s" style="left:1036px;top:144px;width:270px">입고 · 재고 수량 대조</p>
+<p class="yd yh c" style="left:1368px;top:98px;width:270px">성분 규제 검토</p>
+<p class="yd yt c s" style="left:1368px;top:144px;width:270px">국가별 배합 한도 대조</p>
+<p class="yd yh c" style="left:1036px;top:446px;width:270px">해외 창고 검수</p>
+<p class="yd yt c s" style="left:1036px;top:492px;width:270px">파손 · 오배송 판독</p>
+<p class="yd yh c" style="left:1368px;top:446px;width:270px">지사 데이터</p>
+<p class="yd yt c s" style="left:1368px;top:492px;width:270px">처리 결과 · 이력 저장</p>
+<p class="yd yh c dk2" style="left:1190px;top:293px;width:294px">웹 · 대시보드</p>
+<p class="yd yt c" style="left:884px;top:262px;width:126px">요청</p>
+<p class="yd yt c" style="left:884px;top:326px;width:126px">응답</p>
+<p class="yd yt c m" style="left:1036px;top:580px;width:602px">사용자 · 한국 지사, 국내 고객사</p>
+</div>
+<p class="pgno">23 / 58</p>
+</section>
+<section id="yunige-clue" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 본사 시스템</p>
+<h2 class="t">유니게 본사 시스템을 추정할 수 있는 단서</h2></div>
+<p class="msg ym"><b>고객사용 공개 시스템</b></p>
+<div class="kc kc0"><h3 class="kh">유니게 커넥트</h3><p class="kd">고객사가 쓰는 재고 · 주문 관리 웹</p><p class="kl">재고, 입고 요청, 주문, 출하 상태<br>아마존 · 라쿠텐 · 페덱스 연결</p></div><div class="kc kc1"><h3 class="kh">유니게 CTSS</h3><p class="kd">창고에서 쓰는 바코드 추적 앱</p><p class="kl">입고 · 생산 · 출하 기록<br>제품 번호, 바코드, 세트 번호</p></div><div class="kc kc2"><h3 class="kh">유니게 프런트데스크</h3><p class="kd">사무실 방문객 · 회의 관리 앱</p><p class="kl">방문 접수, 회의 일정, 직원, 회의실</p></div>
+<img class="syi yn-q0" src="assets/e1d4d31942af29d34361f0b513f63d44.png" alt="유니게 커넥트 대시보드 화면">
+<img class="syi yn-q1" src="assets/0f5d38b47c6f2ebbada65c58a263e26f.png" alt="CTSS 앱의 입고, 생산, 출하 선택 화면">
+<img class="syi yn-q2" src="assets/f78d5999b63cd693fbedb37f14997b90.png" alt="프런트데스크 앱 홈 화면">
+<p class="csrc">출처 · connect.yunige.info, 구글 플레이, 앱스토어 (2026.12.24 확인)</p>
+<p class="pgno">24 / 58</p>
+</section>
+<section id="yunige-connect" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 본사 시스템</p>
+<div class="trow"><h2 class="t">유니게 커넥트 (YUNIGE CONNECT)</h2><p class="note">고객사가 쓰는 재고 · 주문 관리 웹 시스템</p></div></div>
+<img class="syi yn-i0" src="assets/e1d4d31942af29d34361f0b513f63d44.png" alt="유니게 커넥트 대시보드. 왼쪽에 재고, 입고 요청, 주문, 광고 메뉴가 있고 가운데에 출하된 주문 수와 배송비 그래프가 있는 화면">
+<p class="csrc">출처 · connect.yunige.info 소개 페이지 (2026.12.24 확인)</p>
+<p class="pgno">25 / 58</p>
+</section>
+<section id="yunige-connect2" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 본사 시스템</p>
+<h2 class="t">유니게 커넥트 기능</h2></div>
+<p class="msg ym">판매처 주문을 받아 <b>유니게 창고의 재고와 출고</b>로 연결</p>
+<div class="yn-cf"><ul class="bul syl"><li class="b1 s1">재고 · 상품</li><li class="b2 s2"><b>상품 목록</b> · 아마존 상품 편집, 가격 자동 조정</li><li class="b2 s2"><b>재고 상태</b> · 재고량 점검, 품절 방지</li><li class="b2 s2"><b>바코드 생성</b> · 포장 라벨용 바코드</li><li class="b1 s1">입고 · 창고</li><li class="b2 s2"><b>입고 요청</b> · 아마존 창고로 보내는 입고 관리</li><li class="b2 s2"><b>창고 관리</b> · 재고량과 상품 위치 실시간 확인</li><li class="b2 s2"><b>창고 작업</b> · 상품 꺼내기, 포장, 출하 자동화</li><li class="b1 s1">라쿠텐 연결</li><li class="b2 s2">창고 재고를 라쿠텐에 자동 반영</li><li class="b2 s2">주문 실시간 수신 → 유니게 창고에서 포장 · 출고</li></ul><ul class="bul syl"><li class="b1 s1">주문 · 출하</li><li class="b2 s2"><b>아마존 주문</b> · 주문 처리와 추적</li><li class="b2 s2"><b>출하 순서</b> · 미출하 → 송장번호 · 배송지 입력<br>→ 출하 생성 → 출하 완료</li><li class="b2 s2"><b>페덱스</b> · 라벨 출력, 배송 추적, 상태 갱신</li><li class="b2 s2"><b>주문 보고서</b> · 출하한 주문 내역, 월 단위 청구</li><li class="b1 s1">판매 지원</li><li class="b2 s2"><b>아마존 조사</b> · 수익성 높은 상품, 시장 흐름</li><li class="b2 s2"><b>수익 계산기</b> · 이익, 마진, 수수료</li><li class="b2 s2"><b>광고 관리</b> · 광고 묶음 관리, 상품 광고 등록</li><li class="b2 s2"><b>위탁 판매자</b> · 물류 관리용 하위 사용자 추가</li></ul></div>
+<p class="csrc">출처 · connect.yunige.info (2026.12.24 확인) · 창고 내 상품, 보관 수수료는 메뉴 이름만 공개</p>
+<p class="pgno">26 / 58</p>
+</section>
+<section id="yunige-connect3" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 본사 시스템</p>
+<h2 class="t">유니게 커넥트 메뉴</h2></div>
+<table class="yn-mt"><tr class="h0"><th class="m0">구분</th><th class="m1">메뉴</th><th class="m2">화면 표기</th><th class="m3">하는 일</th></tr><tr class="h1"><td class="m0">홈</td><td class="m1">대시보드</td><td class="m2">ダッシュボード</td><td class="m3">출하 · 처리 · 제출된 주문 수, 배송비 그래프</td></tr><tr class="h2"><td class="m0">아마존 물류 · 보관</td><td class="m1">아마존 조사</td><td class="m2">Amazonリサーチ</td><td class="m3">수익성 높은 상품 찾기, 시장 흐름 분석</td></tr><tr class="h2"><td class="m0"></td><td class="m1">상품 목록</td><td class="m2">商品一覧</td><td class="m3">아마존 상품 편집, 가격 자동 조정</td></tr><tr class="h2"><td class="m0"></td><td class="m1">재고 상태</td><td class="m2">在庫の健全性</td><td class="m3">재고량 점검, 품절 방지</td></tr><tr class="h2"><td class="m0"></td><td class="m1">입고 요청</td><td class="m2">入庫リクエスト</td><td class="m3">아마존 창고로 보내는 입고 관리</td></tr><tr class="h2"><td class="m0"></td><td class="m1">창고 내 상품</td><td class="m2">倉庫内商品</td><td class="m3">설명 비공개 · 유니게 창고에 보관 중인 상품으로 추정</td></tr><tr class="h2"><td class="m0"></td><td class="m1">보관 수수료</td><td class="m2">保管手数料</td><td class="m3">설명 비공개 · 창고 보관 비용 조회로 추정</td></tr><tr class="h2"><td class="m0"></td><td class="m1">아마존 새 주문</td><td class="m2">Amazonの新規注文</td><td class="m3">새로 들어온 주문 처리</td></tr><tr class="h2"><td class="m0"></td><td class="m1">아마존 주문</td><td class="m2">Amazonの注文</td><td class="m3">송장번호 · 배송지 입력, 출하 상태 변경</td></tr><tr class="h2"><td class="m0"></td><td class="m1">주문 보고서</td><td class="m2">注文レポート</td><td class="m3">출하한 주문 내역, 월 단위 청구</td></tr><tr class="h1"><td class="m0">시스템 기능</td><td class="m1">위탁 판매자</td><td class="m2">委託販売セラー</td><td class="m3">물류 관리용 하위 사용자 추가</td></tr><tr class="h1"><td class="m0"></td><td class="m1">수익 계산기</td><td class="m2">FBA収益計算機</td><td class="m3">이익, 마진, 수수료 계산</td></tr><tr class="h1"><td class="m0"></td><td class="m1">가격 설정</td><td class="m2">価格設定</td><td class="m3">나라 · 무게별 배송비 비교로 추정</td></tr><tr class="h1"><td class="m0"></td><td class="m1">바코드 생성</td><td class="m2">バーコードジェネレーター</td><td class="m3">포장 라벨용 바코드 만들기</td></tr><tr class="h2"><td class="m0">광고</td><td class="m1">광고 묶음</td><td class="m2">ポートフォリオ</td><td class="m3">아마존 광고 정리, 성과 확인, 개선</td></tr></table>
+<p class="csrc">출처 · connect.yunige.info 대시보드 화면, 기능 소개 (2026.12.24 확인) · 화면에서 잘린 아래쪽 메뉴는 제외</p>
+<p class="pgno">27 / 58</p>
+</section>
+<section id="yunige-ctss0" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 CTSS 앱</p>
+<h2 class="t">CTSS · 시작 화면</h2></div>
+<p class="msg ym zm">창고에서 쓰는 <b>바코드 추적 앱</b></p>
+<ul class="bul syl zl"><li class="b1 s1 z1">소개</li><li class="b2 s2 z2">유니게가 만든 창고 업무용 앱</li><li class="b2 s2 z2">안드로이드 · 아이폰 · 태블릿</li><li class="b2 s2 z2">2024년 2월 첫 공개, 2026년 8월 업데이트</li><li class="b1 s1 z1">기능</li><li class="b2 s2 z2">시작 버튼 (Get Started) → 로그인 화면</li><li class="b1 s1 z1">앱의 역할</li><li class="b2 s2 z2">입고 · 생산 · 출하 상품을 바코드로 추적</li><li class="b2 s2 z2">바코드 대조로 재고 오류 감소</li></ul>
+<img class="syi yn-w" src="assets/e62d71bb1fa6d95028a8d0e9719cda99.png" alt="CTSS 시작 화면. 창고 그림과 시작 버튼">
+<p class="csrc">출처 · 구글 플레이, 앱스토어 (2026.12.24 확인) · 유니게 커넥트와의 데이터 연결 여부는 공개 자료 없음</p>
+<p class="pgno">28 / 58</p>
+</section>
+<section id="yunige-ctss1" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 CTSS 앱</p>
+<h2 class="t">CTSS · 로그인</h2></div>
+<p class="msg ym zm"><b>관리자가 발급한 계정</b>으로만 접속</p>
+<ul class="bul syl zl"><li class="b1 s1 z1">기능</li><li class="b2 s2 z2">이메일 · 비밀번호 입력 후 로그인</li><li class="b2 s2 z2">비밀번호 찾기</li><li class="b1 s1 z1">쓰는 사람</li><li class="b2 s2 z2">BJC 관리자에게 계정을 받은 창고 작업자</li><li class="b2 s2 z2">BJC · 일본 화장품 유통사, 유니게의 고객사로 추정</li></ul>
+<img class="syi yn-w" src="assets/308d3983c9925d6144c7598e3fc0bf90.png" alt="CTSS 로그인 화면. 이메일과 비밀번호 입력 칸, 로그인 버튼">
+<p class="csrc">출처 · 구글 플레이 앱 화면 (2026.12.24 확인) · 유니게 창고에서도 쓰는지는 공개 자료 없음</p>
+<p class="pgno">29 / 58</p>
+</section>
+<section id="yunige-ctss2" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 CTSS 앱</p>
+<h2 class="t">CTSS · 작업 선택</h2></div>
+<p class="msg ym zm">창고 작업 <b>세 가지 중 하나</b>를 골라 시작</p>
+<ul class="bul syl zl"><li class="b1 s1 z1">기능</li><li class="b2 s2 z2"><b>입고</b> (INBOUND) · 들어온 상품 추적</li><li class="b2 s2 z2"><b>생산</b> (PRODUCTION) · 생산 단계 추적</li><li class="b2 s2 z2"><b>출하</b> (SHIPMENT) · 나가는 상품 추적</li><li class="b1 s1 z1">화면 구성</li><li class="b2 s2 z2">첫 화면에 큰 버튼 세 개</li><li class="b2 s2 z2">오른쪽 위 알림 표시</li></ul>
+<img class="syi yn-w" src="assets/0f5d38b47c6f2ebbada65c58a263e26f.png" alt="CTSS 첫 화면. 입고, 생산, 출하 버튼 세 개">
+<p class="csrc">출처 · 구글 플레이 앱 화면, 앱 소개 (2026.12.24 확인) · 생산 단계의 자세한 작업 내용은 비공개</p>
+<p class="pgno">30 / 58</p>
+</section>
+<section id="yunige-ctss3" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 CTSS 앱</p>
+<h2 class="t">CTSS · 바코드 스캔</h2></div>
+<p class="msg ym zm">휴대전화 카메라로 <b>제품 바코드 자동 인식</b></p>
+<ul class="bul syl zl"><li class="b1 s1 z1">기능</li><li class="b2 s2 z2">네모 칸에 바코드를 맞추면 자동으로 읽기</li><li class="b2 s2 z2">아래쪽 조명 버튼</li><li class="b2 s2 z2">취소 버튼으로 작업 중단</li><li class="b1 s1 z1">쓰임</li><li class="b2 s2 z2">별도 스캐너 없이 휴대전화로 확인</li><li class="b2 s2 z2">재고마다 붙은 고유 번호로 상품 구분</li></ul>
+<img class="syi yn-w" src="assets/f36b99890773f888e762be2cbde046b7.png" alt="CTSS 바코드 스캔 화면. 네모 칸 안에 바코드가 있고 아래에 조명 버튼이 있음">
+<p class="csrc">출처 · 구글 플레이 앱 화면, 앱 소개 (2026.12.24 확인)</p>
+<p class="pgno">31 / 58</p>
+</section>
+<section id="yunige-ctss4" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 CTSS 앱</p>
+<h2 class="t">CTSS · 제품 확인</h2></div>
+<p class="msg ym zm">읽은 번호를 보고 <b>맞는 제품인지 확인</b></p>
+<ul class="bul syl zl"><li class="b1 s1 z1">기능</li><li class="b2 s2 z2">스캔한 제품 번호 표시</li><li class="b2 s2 z2"><b>다시 스캔</b> (Re-scan) · 잘못 읽었을 때</li><li class="b2 s2 z2"><b>제품 확인</b> (Verify Product) · 맞을 때</li><li class="b1 s1 z1">쓰임</li><li class="b2 s2 z2">잘못된 상품이 처리되는 실수 줄이기</li></ul>
+<img class="syi yn-w" src="assets/273c69438e9c9645dc8a180a142ea92a.png" alt="CTSS 제품 확인 화면. 스캔한 제품 번호와 다시 스캔, 제품 확인 버튼">
+<p class="csrc">출처 · 구글 플레이 앱 화면 (2026.12.24 확인)</p>
+<p class="pgno">32 / 58</p>
+</section>
+<section id="yunige-ctss5" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 CTSS 앱</p>
+<h2 class="t">CTSS · 출하 목록</h2></div>
+<p class="msg ym zm">언제, 누구에게, <b>무엇이 몇 개 나갔는지</b> 조회</p>
+<ul class="bul syl zl"><li class="b1 s1 z1">출하 정보</li><li class="b2 s2 z2">출하 일시</li><li class="b2 s2 z2">출하 번호</li><li class="b2 s2 z2">고객사</li><li class="b2 s2 z2">세트 수</li><li class="b1 s1 z1">펼치면 보이는 제품 정보</li><li class="b2 s2 z2">제품명, 수량</li><li class="b2 s2 z2">제품 번호, 바코드, 세트 번호</li></ul>
+<img class="syi yn-w" src="assets/3d7016beec577dfd58464fe87d2e0b72.png" alt="CTSS 출하 목록 화면. 출하 일시, 번호, 고객사와 제품별 수량">
+<p class="csrc">출처 · 구글 플레이 앱 화면 (2026.12.24 확인)</p>
+<p class="pgno">33 / 58</p>
+</section>
+<section id="yunige-fd0" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 프런트데스크 앱</p>
+<h2 class="t">프런트데스크 · 앱 소개</h2></div>
+<p class="msg ym zm">사무실 <b>방문객 · 회의 관리 앱</b></p>
+<ul class="bul syl zl"><li class="b1 s1 z1">소개</li><li class="b2 s2 z2">유니게 이름으로 공개한 안드로이드 앱</li><li class="b2 s2 z2">2026년 9월 업데이트</li><li class="b1 s1 z1">앱의 역할</li><li class="b2 s2 z2">방문객 접수와 담당 직원 연결</li><li class="b2 s2 z2">회의 일정, 직원, 회의실 관리</li><li class="b1 s1 z1">CTSS와 차이</li><li class="b2 s2 z2">CTSS · 창고의 상품 추적</li><li class="b2 s2 z2">프런트데스크 · 사무실의 사람과 일정 관리</li></ul>
+<img class="syi yn-w" src="assets/e810370f69b6311d1e8796d2b1b83d9e.png" alt="프런트데스크 앱 로고 화면">
+<p class="csrc">출처 · 구글 플레이 (2026.12.24 확인) · 기능 설명 글이 없어 앱 화면을 보고 정리</p>
+<p class="pgno">34 / 58</p>
+</section>
+<section id="yunige-fd1" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 프런트데스크 앱</p>
+<h2 class="t">프런트데스크 · 방문객 접수</h2></div>
+<p class="msg ym zm">방문객과 직원 중 <b>하나를 골라 등록</b></p>
+<ul class="bul syl zl"><li class="b1 s1 z1">기능</li><li class="b2 s2 z2"><b>방문객</b> (I'm Visitor) · 방문 등록</li><li class="b2 s2 z2"><b>직원</b> (I'm Staff) · 직원 등록</li><li class="b2 s2 z2">5초 안에 끝나는 간단한 절차</li><li class="b1 s1 z1">쓰임</li><li class="b2 s2 z2">안내 직원 없이 방문객이 직접 접수</li></ul>
+<img class="syi yn-w" src="assets/4f77a9a6c22b23b6ae7f9881ed62ab87.png" alt="방문객과 직원 중 하나를 고르는 접수 화면">
+<p class="csrc">출처 · 구글 플레이 앱 화면 (2026.12.24 확인)</p>
+<p class="pgno">35 / 58</p>
+</section>
+<section id="yunige-fd2" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 프런트데스크 앱</p>
+<h2 class="t">프런트데스크 · 홈 화면</h2></div>
+<p class="msg ym zm">오늘 회의와 <b>자주 쓰는 메뉴</b>를 한 화면에</p>
+<ul class="bul syl zl"><li class="b1 s1 z1">기능</li><li class="b2 s2 z2"><b>출근 기록</b> (Check-in) · 시각 표시와 버튼</li><li class="b2 s2 z2"><b>오늘 회의</b> · 회의명, 시간, 만든 사람</li><li class="b1 s1 z1">바로 가기</li><li class="b2 s2 z2">전체 회의, 회의 만들기, 방문 기록</li><li class="b2 s2 z2">직원 정보, 공휴일, 회의실 상태</li></ul>
+<img class="syi yn-x" src="assets/f78d5999b63cd693fbedb37f14997b90.png" alt="출근 시각, 오늘 회의 목록, 바로 가기 여섯 개가 있는 홈 화면">
+<p class="csrc">출처 · 구글 플레이 앱 화면 (2026.12.24 확인)</p>
+<p class="pgno">36 / 58</p>
+</section>
+<section id="yunige-fd3" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 프런트데스크 앱</p>
+<h2 class="t">프런트데스크 · 회의 일정</h2></div>
+<p class="msg ym zm">달력에서 날짜별 <b>회의 확인과 등록</b></p>
+<ul class="bul syl zl"><li class="b1 s1 z1">기능</li><li class="b2 s2 z2">주 단위 달력에서 날짜 선택</li><li class="b2 s2 z2">회의실 종류별로 골라 보기</li><li class="b2 s2 z2">오른쪽 아래 + 버튼으로 회의 만들기</li><li class="b1 s1 z1">회의 정보</li><li class="b2 s2 z2">회의명, 시간, 만든 사람</li></ul>
+<img class="syi yn-y" src="assets/ab0d95adc5a6d248ec75c5f3186f8ada.png" alt="주간 달력과 오늘 회의 목록이 있는 화면">
+<p class="csrc">출처 · 구글 플레이 앱 화면 (2026.12.24 확인)</p>
+<p class="pgno">37 / 58</p>
+</section>
+<section id="yunige-fd4" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 프런트데스크 앱</p>
+<h2 class="t">프런트데스크 · 방문 요청 · 기록</h2></div>
+<p class="msg ym zm">방문 요청을 받고 <b>수락 여부를 바로 응답</b></p>
+<ul class="bul syl zl"><li class="b1 s1 z1">새 방문 요청</li><li class="b2 s2 z2">방문객 이름, 방문 이유, 만날 직원</li><li class="b2 s2 z2"><b>수락</b> (Accept) · <b>바쁨</b> (I'm busy) 선택</li><li class="b1 s1 z1">방문 기록</li><li class="b2 s2 z2">지난 방문객과 방문 이유, 담당 직원</li><li class="b2 s2 z2">경과 시간, 수락 상태 표시</li></ul>
+<img class="syi yn-x" src="assets/6c6d355055f1c58d63b9068e338d7a76.png" alt="새 방문 요청과 지난 방문 기록 목록 화면">
+<p class="csrc">출처 · 구글 플레이 앱 화면 (2026.12.24 확인)</p>
+<p class="pgno">38 / 58</p>
+</section>
+<section id="yunige-fd5" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 프런트데스크 앱</p>
+<h2 class="t">프런트데스크 · 공휴일</h2></div>
+<p class="msg ym zm">일본 <b>공휴일을 월별로 확인</b></p>
+<ul class="bul syl zl"><li class="b1 s1 z1">기능</li><li class="b2 s2 z2">공휴일 이름과 날짜</li><li class="b2 s2 z2">오늘 · 내일 · 남은 날짜 표시</li><li class="b1 s1 z1">쓰임</li><li class="b2 s2 z2">회의와 방문 일정 잡을 때 참고</li></ul>
+<img class="syi yn-x" src="assets/49db0b3a65e381cb10a224ebd86d1b23.png" alt="일본 공휴일 목록 화면">
+<p class="csrc">출처 · 구글 플레이 앱 화면 (2026.12.24 확인)</p>
+<p class="pgno">39 / 58</p>
+</section>
+<section id="yunige-oem0" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 본사 사업</p>
+<h2 class="t">OEM / ODM 쉽게 이해하기</h2></div>
+<div class="yn-ez"><p class="yn-e1">OEM</p><p class="yn-e2">내 레시피를 주고 <b>“이대로 만들어 주세요”</b></p><p class="yn-e3">공장은 만들기만 해요.</p></div>
+<div class="yn-ez"><p class="yn-e1 yn-eo">ODM</p><p class="yn-e2"><b class="yn-eo">“촉촉한 크림 하나 만들어 주세요”</b></p><p class="yn-e3">공장이 레시피까지 개발해서 만들어요.</p></div>
+<p class="pgno">40 / 58</p>
+</section>
+<section id="yunige-oem" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 본사 사업</p>
+<h2 class="t">OEM / ODM 차이</h2></div>
+<p class="msg ym">제품을 <b>누가 개발하느냐</b>의 차이</p>
+<table class="yn-od"><tr class="h0"><th class="o0">구분</th><th class="o1">OEM</th><th class="o2">ODM</th></tr><tr class="h1"><td class="o0">뜻</td><td class="o1">주문자 상표 부착 생산</td><td class="o2">제조자 개발 생산</td></tr><tr class="h2"><td class="o0">제품 개발 · 처방</td><td class="o1">주문한 회사</td><td class="o2">제조사</td></tr><tr class="h1"><td class="o0">생산</td><td class="o1">제조사</td><td class="o2">제조사</td></tr><tr class="h2"><td class="o0">판매 상표</td><td class="o1">주문한 회사</td><td class="o2">주문한 회사</td></tr></table>
+<ul class="bul syl yn-ol"><li class="b1 s1 z1">유니게 본사 · 화장품 OEM 진행</li>
+<li class="b2 s2 z2"><b>순서</b> · 제조사 선정 → 제조 흐름 · 예산 → 시제품 → 최종 견적 → 검품 · 출하 · 납품</li>
+<li class="b2 s2 z2"><b>역할</b> · 여러 제조 공장과 거래하며 고객사와 제조사 연결</li>
+<li class="b2 s2 z2"><b>범위</b> · 처방 개발, 포장 디자인, 판매 지원까지 묶어서 제안</li></ul>
+<p class="csrc">출처 · yunige.info 화장품 OEM 생산 안내 (2026.12.24 확인) · 처방 권리는 계약에 따라 다름</p>
+<p class="pgno">41 / 58</p>
+</section>
+<section id="yunige-pl0" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 물류</p>
+<h2 class="t">3PL / 4PL 쉽게 이해하기</h2></div>
+<div class="yn-ez"><p class="yn-e1">3PL · 이삿짐센터</p><p class="yn-e2"><b>“이 짐을 보관하고 옮겨 주세요”</b></p><p class="yn-e3">맡긴 짐을 직접 포장하고 옮겨요.</p></div>
+<div class="yn-ez"><p class="yn-e1 yn-eo">4PL · 이사 총괄 매니저</p><p class="yn-e2"><b class="yn-eo">“이사 전체를 알아서 맡아 주세요”</b></p><p class="yn-e3">이삿짐센터, 보관 창고, 청소 업체를 골라 일정과 비용까지 관리해요.</p></div>
+<p class="pgno">42 / 58</p>
+</section>
+<section id="yunige-pl12" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 물류</p>
+<h2 class="t">1PL / 2PL</h2></div>
+<div class="yn-pt yn-pa"><p class="yn-e1">1PL</p><p class="yn-pd">제조업체가<br>직접 배송</p></div>
+<div class="yn-pt yn-pb"><p class="yn-e1">2PL</p><p class="yn-pd">운송만<br>택배 회사에 맡김</p></div>
+<img class="syi yn-p1" src="assets/54594ad208c46f4841e09bedb6fa5693.png" alt="1PL. 제조업체에서 직접 배송으로 판매자에게 전달">
+<img class="syi yn-p2" src="assets/42a9b8f1de351cbaccc56e9250134fcd.png" alt="2PL. 제조업체에서 운송(택배서비스)을 거쳐 판매자에게 전달">
+<p class="pgno">43 / 58</p>
+</section>
+<section id="yunige-pl3" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 물류</p>
+<h2 class="t">3PL</h2></div>
+<p class="msg ym yn-pm">포장, 창고 · 재고 관리, 운송을<br><b>한 업체에 맡김</b></p>
+<ul class="bul syl yn-pu"><li class="b1 s1 z1">3PL 도입을 검토할 신호</li><li class="b2 s2 z2">물류 인력 부족, 채용 · 교육 비용 부담</li><li class="b2 s2 z2">차량 · 창고가 수요 변동을 감당하기 어려움</li><li class="b2 s2 z2">해외 운송 · 통관을 직접 처리하기 어려움</li><li class="b2 s2 z2">핵심 사업에 집중, 물류는 전문 업체에 위탁</li></ul>
+<img class="syi yn-p3" src="assets/a1b7622dba315f8ee0cd90c8c1164a55.png" alt="3PL. 제조업체와 판매자 사이에서 포장, 창고와 재고 관리, 운송을 한 업체가 맡는 그림">
+<p class="pgno">44 / 58</p>
+</section>
+<section id="yunige-pl4" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 물류</p>
+<h2 class="t">4PL</h2></div>
+<p class="msg ym yn-pm">3PL의 일에 <b>IT 기술과 컨설팅</b>까지<br>더해서 맡김</p>
+<ul class="bul syl yn-pu"><li class="b1 s1 z1">4PL을 선택할 경우</li><li class="b2 s2 z2">여러 나라에 걸친 공급망 전체의 기획 · 관리</li><li class="b2 s2 z2">IT 시스템 연계, 데이터 기반 현황 파악,<br>예측 · 최적화까지 통합</li><li class="b2 s2 z2">사업 전략과 공급망 설계를 함께 논의할<br>장기 파트너</li><li class="b2 s2 z2">복잡한 거래처 · 시장 · 규제 환경의<br>위험 감소</li></ul>
+<img class="syi yn-p3" src="assets/95abe735e75b6c2027aea3cd45776c70.png" alt="4PL. 제조업체와 판매자 사이에서 IT 기술, 컨설팅, 포장, 창고와 재고 관리, 운송을 모두 맡는 그림">
+<p class="pgno">45 / 58</p>
+</section>
+<section id="yunige-pl" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 물류</p>
+<h2 class="t">3PL / 4PL 차이</h2></div>
+<p class="msg ym">물류를 <b>직접 하느냐, 전체를 관리하느냐</b>의 차이</p>
+<table class="yn-od"><tr class="h0"><th class="o0">구분</th><th class="o1">3PL</th><th class="o2">4PL</th></tr><tr class="h1"><td class="o0">뜻</td><td class="o1">제3자 물류</td><td class="o2">제4자 물류</td></tr><tr class="h2"><td class="o0">하는 일</td><td class="o1">보관, 포장, 배송을 직접 수행</td><td class="o2">여러 물류 회사를 골라 묶고 전체 관리</td></tr><tr class="h1"><td class="o0">맡기는 범위</td><td class="o1">물류 작업</td><td class="o2">물류 계획 · 운영 · 정보 시스템</td></tr><tr class="h2"><td class="o0">창고 · 차량</td><td class="o1">직접 운영하는 경우가 많음</td><td class="o2">없어도 가능</td></tr></table>
+<ul class="bul syl yn-ol"><li class="b1 s1 z1">유니게에 대어 보면 (추정)</li>
+<li class="b2 s2 z2"><b>일본 본사</b> · 창고 입고, 검품, 보관, 출하 대행 → 3PL에 가까움</li>
+<li class="b2 s2 z2"><b>유니게코리아</b> · 고객사와 현지 협력사를 묶어 통합 관리 → 4PL에 가까움</li></ul>
+<p class="csrc">출처 · yunige.info, yunige.co.kr (2026.12.24 확인) · 유니게가 3PL / 4PL이라고 직접 밝힌 자료는 찾지 못함</p>
+<p class="pgno">46 / 58</p>
+</section>
+<section id="yunige-st1" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 발송 절차 1 / 4</p>
+<h2 class="t">인보이스 · 패킹리스트 준비</h2></div>
+<img class="syi" style="left:128px;top:268px;width:1629px;height:560px" src="assets/39929dd6119229d74671d61b4400e898.png" alt="유니게 발송 절차 안내 그림. 인보이스 · 패킹리스트 준비">
+<ul class="bul syl yn-sl"><li class="b2 s2 z2">성분 확인이 끝나면 유니게가 서식 전달</li><li class="b2 s2 z2">고객사가 노란색 칸을 채워 회신, 화물 수거 가능 날짜도 함께 전달</li></ul>
+<p class="pgno">47 / 58</p>
+</section>
+<section id="yunige-st2" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 발송 절차 2 / 4</p>
+<h2 class="t">서류 확인 · 페덱스 준비</h2></div>
+<img class="syi" style="left:128px;top:268px;width:1521px;height:560px" src="assets/bd77fce01f544979699e400e7cde3906.png" alt="유니게 발송 절차 안내 그림. 서류 확인 · 페덱스 준비">
+<ul class="bul syl yn-sl"><li class="b2 s2 z2">유니게가 서류에 빠진 내용이 없는지 확인</li><li class="b2 s2 z2">고객사가 정한 장소로 페덱스 수거 예약</li></ul>
+<p class="pgno">48 / 58</p>
+</section>
+<section id="yunige-st3" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 발송 절차 3 / 4</p>
+<h2 class="t">배송 라벨 공유</h2></div>
+<img class="syi" style="left:128px;top:268px;width:1555px;height:560px" src="assets/0f3336f96fbb677132db89c95cc15521.png" alt="유니게 발송 절차 안내 그림. 배송 라벨 공유">
+<ul class="bul syl yn-sl"><li class="b2 s2 z2">유니게가 배송비 안내와 페덱스 배송 라벨 전달</li><li class="b2 s2 z2">고객사가 라벨을 인쇄해 화물에 붙이고 수거 대기, 수거 연락은 페덱스가 직접</li></ul>
+<p class="pgno">49 / 58</p>
+</section>
+<section id="yunige-st4" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 발송 절차 4 / 4</p>
+<h2 class="t">창고에서 라벨 부착 · 큐텐으로 출하</h2></div>
+<img class="syi" style="left:128px;top:268px;width:1489px;height:560px" src="assets/bf713f9431afa7becbe22dd56578d7fc.png" alt="유니게 발송 절차 안내 그림. 창고에서 라벨 부착 · 큐텐으로 출하">
+<ul class="bul syl yn-sl"><li class="b2 s2 z2">유니게 창고 도착 후 상품에 일본어 표시 라벨 부착</li><li class="b2 s2 z2">고객사가 정한 장소(큐텐)로 출하, 출하 지시는 유니게 커넥트에서</li></ul>
+<p class="pgno">50 / 58</p>
+</section>
+<section id="yunige-wh" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게 물류</p>
+<h2 class="t">유니게 관서 물류센터</h2></div>
+<img class="syi" style="left:128px;top:268px;width:818px;height:500px" src="assets/f4685af7593b36d60c87e735fccb4f23.png" alt="오사카 난코 물류센터 건물 전경">
+<img class="syi" style="left:970px;top:268px;width:750px;height:500px" src="assets/ef161cd2668e50024c8bf8d0ee910a6b.webp" alt="상자가 쌓인 물류센터 내부">
+<ul class="bul syl yn-sl yn-wl"><li class="b2 s2 z2"><b>위치</b> · 오사카시 스미노에구 난코미나미 1-1-125, 부지 3,000평</li>
+<li class="b2 s2 z2"><b>한국 지사 사이트가 소개한 일</b> · <b>B2C 주문 출고</b>, 입고 · 보관, 재고 현황 공유, 반품 · 재포장 · 불량 처리</li>
+<li class="b2 s2 z2"><b>판매처 납품</b> · 아마존 · 라쿠텐 물류창고 입고, 오프라인 매장 등 기업 납품</li></ul>
+<p class="csrc">출처 · yunige.co.kr 일본 진출 서비스 (2026.12.24 확인)</p>
+<p class="pgno">51 / 58</p>
+</section>
+<section id="yunige-kr" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">한국 시장 진입</h2></div>
+<img class="syi" style="left:128px;top:268px;width:820px;height:649px" src="assets/abf11e657624361b1500339c3461ce92.png" alt="한국 시장 진입 안내 그림. 해외 브랜드가 한국 시장에 안정적으로 진입할 수 있도록 지원">
+<ul class="bul syl yn-kl"><li class="b1 s1 z1">해외 브랜드 → 한국</li>
+<li class="b2 s2 z2"><b>사전 검토</b> · 식약처 · 표시 기준 확인</li>
+<li class="b2 s2 z2"><b>국문 표시</b> · 한국어 라벨 준비</li>
+<li class="b2 s2 z2"><b>제품검사 · 통관</b> · 검사와 수입통관</li>
+<li class="b2 s2 z2"><b>국내 3PL</b> · 한국 안의 물류까지 연결</li></ul>
+<p class="csrc">출처 · yunige.co.kr 한국 진출 서비스 (2026.12.24 확인)</p>
+<p class="pgno">52 / 58</p>
+</section>
+<section id="yunige-chk" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아 요구사항</p>
+<h2 class="t">확인 필요 사항</h2></div>
+<p class="msg ym">A · B 택배사는 <b>한국 택배사인가, 일본 택배사인가</b></p>
+<table class="yn-od yn-ck"><tr class="h0"><th class="o0">구분</th><th class="o1">한국 국내 택배</th><th class="o2">일본 국내 택배</th></tr><tr class="h1"><td class="o0">맞는 점</td><td class="o1">요구사항을 준 곳이 한국 지사<br>국내 3PL까지 안내</td><td class="o2">오사카 창고에서 B2C 주문 출고<br>주력이 한국 → 일본</td></tr><tr class="h2"><td class="o0">걸리는 점</td><td class="o1">2026년 8월 이후 새로 생긴 서비스로 보임<br>실제 고객 사례와 국내 창고는 공개되지 않음</td><td class="o2">한국 지사가 일본 택배사 배정까지<br>직접 맡는지 알 수 없음</td></tr></table>
+<ul class="bul syl yn-ol"><li class="b1 s1 z1">회사에 물어볼 것</li>
+<li class="b2 s2 z2">300건이 몰리는 출고는 한국 창고인가, 일본 창고인가</li>
+<li class="b2 s2 z2">A · B 택배사 이름과 각각의 하루 한도</li></ul>
+<p class="csrc">출처 · yunige.co.kr (2026.12.24 확인) · 공개 자료로는 어느 쪽인지 확인되지 않음</p>
+<p class="pgno">53 / 58</p>
+</section>
+<section id="yunige-sys2" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">시스템 구조도 · PoC 구성</h2></div>
+<p class="msg ym">PoC 시스템 위의 에이전트, <b>어떤 일을 수행하게 할 것인가</b></p>
+<div class="ydg">
+<svg class="yds" width="1664" height="640" viewBox="0 0 1664 640" aria-label="유니게코리아 PoC 시스템을 바닥으로 두고 그 위에 할 일을 아직 정하지 않은 에이전트 세 개가 있으며, 가상화된 인터페이스를 거쳐 본사 더미 시스템과 연결되고 이후 실제 본사 시스템으로 바꾸는 구조도"><rect x="0" y="0" width="980" height="640" rx="16" fill="#0A1A33"/><path d="M96 380H884L956 520H24Z" fill="#23508A"/><path d="M24 520H956V600A12 12 0 0 1 944 612H36A12 12 0 0 1 24 600Z" fill="#7CC8F5"/><rect x="52" y="28" width="284" height="410" rx="14" fill="#10264A" stroke="#7CC8F5" stroke-width="4" stroke-dasharray="14 12"/><path d="M194 76V96" stroke="#7CC8F5" stroke-width="5"/><circle cx="194" cy="70" r="8" fill="#7CC8F5"/><rect x="148" y="96" width="92" height="68" rx="16" fill="#23508A" stroke="#7CC8F5" stroke-width="4"/><circle cx="175" cy="128" r="8" fill="#EEF5FB"/><circle cx="213" cy="128" r="8" fill="#EEF5FB"/><path d="M180 148H208" stroke="#EEF5FB" stroke-width="4"/><rect x="348" y="28" width="284" height="410" rx="14" fill="#10264A" stroke="#7CC8F5" stroke-width="4" stroke-dasharray="14 12"/><path d="M490 76V96" stroke="#7CC8F5" stroke-width="5"/><circle cx="490" cy="70" r="8" fill="#7CC8F5"/><rect x="444" y="96" width="92" height="68" rx="16" fill="#23508A" stroke="#7CC8F5" stroke-width="4"/><circle cx="471" cy="128" r="8" fill="#EEF5FB"/><circle cx="509" cy="128" r="8" fill="#EEF5FB"/><path d="M476 148H504" stroke="#EEF5FB" stroke-width="4"/><rect x="644" y="28" width="284" height="410" rx="14" fill="#10264A" stroke="#7CC8F5" stroke-width="4" stroke-dasharray="14 12"/><path d="M786 76V96" stroke="#7CC8F5" stroke-width="5"/><circle cx="786" cy="70" r="8" fill="#7CC8F5"/><rect x="740" y="96" width="92" height="68" rx="16" fill="#23508A" stroke="#7CC8F5" stroke-width="4"/><circle cx="767" cy="128" r="8" fill="#EEF5FB"/><circle cx="805" cy="128" r="8" fill="#EEF5FB"/><path d="M772 148H800" stroke="#EEF5FB" stroke-width="4"/><path d="M996 320H1034" stroke="#7CC8F5" stroke-width="5"/><path d="M998 308l-16 12l16 12z" fill="#7CC8F5"/><path d="M1032 308l16 12l-16 12z" fill="#7CC8F5"/><circle cx="1172" cy="320" r="122" fill="#23508A" stroke="#7CC8F5" stroke-width="5"/><circle cx="1172" cy="320" r="106" fill="none" stroke="#7CC8F5" stroke-width="2" stroke-dasharray="4 10"/><path d="M1312 320H1358" stroke="#9BE3A8" stroke-width="5"/><path d="M1314 308l-16 12l16 12z" fill="#9BE3A8"/><path d="M1356 308l16 12l-16 12z" fill="#9BE3A8"/><rect x="1376" y="124" width="285" height="392" rx="16" fill="#163261" stroke="#9BE3A8" stroke-width="4"/><rect x="1396" y="236" width="245" height="56" rx="10" fill="#0A1A33"/><rect x="1396" y="304" width="245" height="56" rx="10" fill="#0A1A33"/><rect x="1396" y="372" width="245" height="56" rx="10" fill="#0A1A33"/><rect x="1396" y="440" width="245" height="56" rx="10" fill="#0A1A33"/><path d="M1172 446V560A20 20 0 0 0 1192 580H1370" fill="none" stroke="#A9C3DC" stroke-width="5" stroke-dasharray="12 10"/><rect x="1376" y="540" width="285" height="97" rx="16" fill="#0A1A33" stroke="#A9C3DC" stroke-width="4" stroke-dasharray="14 12"/></svg>
+<p class="yd yn-sn c yn-ac" style="left:69px;top:178px;width:250px">에이전트 1</p>
+<p class="yd sq" style="left:69px;top:222px;width:250px">?</p>
+<p class="yd yt c" style="left:69px;top:366px;width:250px">어떤 일을 맡길까</p>
+<p class="yd yn-sn c yn-ac" style="left:365px;top:178px;width:250px">에이전트 2</p>
+<p class="yd sq" style="left:365px;top:222px;width:250px">?</p>
+<p class="yd yt c" style="left:365px;top:366px;width:250px">어떤 일을 맡길까</p>
+<p class="yd yn-sn c yn-ac" style="left:661px;top:178px;width:250px">에이전트 3</p>
+<p class="yd sq" style="left:661px;top:222px;width:250px">?</p>
+<p class="yd yt c" style="left:661px;top:366px;width:250px">어떤 일을 맡길까</p>
+<p class="yd yz yn-dk" style="left:52px;top:545px;width:480px">유니게코리아 PoC 시스템</p>
+<p class="yd yt yn-dk yn-sr" style="left:540px;top:548px;width:390px">처리 결과 · 이력 저장</p>
+<p class="yd yz c" style="left:1052px;top:262px;width:240px">가상화된<br>인터페이스</p>
+<p class="yd yt c s" style="left:1052px;top:350px;width:240px">같은 요청 · 응답</p>
+<p class="yd yt c g" style="left:1290px;top:270px;width:90px">현재</p>
+<p class="yd yz j" style="left:1396px;top:142px;width:250px">본사 더미 시스템</p>
+<p class="yd yt m" style="left:1396px;top:188px;width:256px">우리가 만든 정보</p>
+<p class="yd yt c" style="left:1396px;top:245px;width:245px">주문</p>
+<p class="yd yt c" style="left:1396px;top:313px;width:245px">재고</p>
+<p class="yd yt c" style="left:1396px;top:381px;width:245px">입고</p>
+<p class="yd yt c" style="left:1396px;top:449px;width:245px">제품 성분</p>
+<p class="yd yt b sg" style="left:1396px;top:552px;width:250px">유니게 본사 시스템</p>
+<p class="yd yt m" style="left:1396px;top:588px;width:256px">우리가 알 수 없음</p>
+<p class="yd yt m" style="left:1190px;top:538px;width:180px">이후</p>
+<p class="yd yt o b" style="left:1190px;top:594px;width:185px">연결 대상만 교체</p>
+</div>
+<p class="pgno">54 / 58</p>
+</section>
+<section id="yunige-job" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">채용 공고 · 일본 화장품 스페셜리스트</h2></div>
+<img class="syi" style="left:128px;top:268px;width:588px;height:680px" src="assets/8c6a60f241b4c6fd246cb1e3969a1099.png" alt="유니게코리아 일본 화장품 스페셜리스트 채용 공고 화면">
+<ul class="bul syl yn-jl"><li class="b1 s1 z1">담당 업무</li>
+<li class="b2 s2 z2">화장품 일본 후생성 인허가</li>
+<li class="b2 s2 z2"><b>한국 시장에 진출하는 해외 화장품 수입</b></li>
+<li class="b2 s2 z2">화장품 상품 기획 · 브랜딩</li>
+<li class="b2 s2 z2">화장품 수출입 통관 · 물류</li>
+<li class="b2 s2 z2">일본 본사와의 소통</li>
+<li class="b1 s1 z1 yn-kq">자격 · 우대</li>
+<li class="b2 s2 z2">4년제 대졸 · 졸업 예정, 신입 우대</li>
+<li class="b2 s2 z2">비즈니스 일본어, 영어 · 중국어 등 제2외국어</li>
+<li class="b1 s1 z1 yn-kq">모집</li>
+<li class="b2 s2 z2">정규직 2명, 2025.11.29 ~ 12.29 (마감)</li></ul>
+<img class="syi" style="left:1612px;top:768px;width:180px;height:180px" src="assets/69f3045bb8f2c1a0109036a6bf5e1be5.png" alt="잡코리아 채용 공고로 가는 QR 코드">
+<p class="yn-qc" style="top:898px">공고 원문</p>
+<p class="csrc">출처 · 잡코리아 유니게코리아 채용 공고 (2026.12.24 확인)</p>
+<p class="pgno">55 / 58</p>
+</section>
+<section id="yunige-flow" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">기본 뼈대 · 주문부터 정산까지</h2></div>
+<p class="msg ym"><b>재고 / 주문 / 배송 / 정산</b> 프로세스 관리</p>
+<div class="ydg">
+<svg class="yds" width="1664" height="640" viewBox="0 0 1664 640" aria-label="고객 주문이 들어오면 주문, 재고, 배송, 정산 네 단계를 차례로 거치고, 배송이 끝나면 고객이 상품을 받는 흐름도"><rect x="0" y="92" width="206" height="104" rx="52" fill="#9BE3A8"/><rect x="2" y="358" width="202" height="100" rx="50" fill="none" stroke="#9BE3A8" stroke-width="4"/><circle cx="103" cy="22" r="19" fill="#9BE3A8"/><path d="M65 78C65 40 141 40 141 78Z" fill="#9BE3A8"/><rect x="290" y="0" width="318" height="484" rx="16" fill="#0A1A33"/><rect x="310" y="92" width="278" height="104" rx="12" fill="#163261"/><path d="M449 197V210" stroke="#7CC8F5" stroke-width="5"/><path d="M438 208l11 14l11 -14z" fill="#7CC8F5"/><rect x="310" y="224" width="278" height="104" rx="12" fill="#163261"/><path d="M449 329V342" stroke="#7CC8F5" stroke-width="5"/><path d="M438 340l11 14l11 -14z" fill="#7CC8F5"/><rect x="310" y="356" width="278" height="104" rx="12" fill="#163261"/><rect x="642" y="0" width="318" height="484" rx="16" fill="#0A1A33"/><rect x="662" y="92" width="278" height="104" rx="12" fill="#163261" stroke="#FFB07A" stroke-width="3"/><path d="M801 197V210" stroke="#7CC8F5" stroke-width="5"/><path d="M790 208l11 14l11 -14z" fill="#7CC8F5"/><rect x="662" y="224" width="278" height="104" rx="12" fill="#163261"/><path d="M801 329V342" stroke="#7CC8F5" stroke-width="5"/><path d="M790 340l11 14l11 -14z" fill="#7CC8F5"/><rect x="662" y="356" width="278" height="104" rx="12" fill="#163261"/><rect x="994" y="0" width="318" height="484" rx="16" fill="#0A1A33"/><rect x="1014" y="92" width="278" height="104" rx="12" fill="#163261"/><path d="M1153 197V210" stroke="#7CC8F5" stroke-width="5"/><path d="M1142 208l11 14l11 -14z" fill="#7CC8F5"/><rect x="1014" y="224" width="278" height="104" rx="12" fill="#163261" stroke="#FFB07A" stroke-width="3"/><path d="M1153 329V342" stroke="#7CC8F5" stroke-width="5"/><path d="M1142 340l11 14l11 -14z" fill="#7CC8F5"/><rect x="1014" y="356" width="278" height="104" rx="12" fill="#163261"/><rect x="1346" y="0" width="318" height="484" rx="16" fill="#0A1A33"/><rect x="1366" y="92" width="278" height="104" rx="12" fill="#163261"/><path d="M1505 197V210" stroke="#7CC8F5" stroke-width="5"/><path d="M1494 208l11 14l11 -14z" fill="#7CC8F5"/><rect x="1366" y="224" width="278" height="104" rx="12" fill="#163261"/><path d="M1505 329V342" stroke="#7CC8F5" stroke-width="5"/><path d="M1494 340l11 14l11 -14z" fill="#7CC8F5"/><rect x="1366" y="356" width="278" height="104" rx="12" fill="#163261"/><path d="M590 408H625V144H646" fill="none" stroke="#7CC8F5" stroke-width="5" stroke-linejoin="round"/><path d="M644 132l16 12l-16 12z" fill="#7CC8F5"/><path d="M942 408H977V144H998" fill="none" stroke="#7CC8F5" stroke-width="5" stroke-linejoin="round"/><path d="M996 132l16 12l-16 12z" fill="#7CC8F5"/><path d="M1294 408H1329V144H1350" fill="none" stroke="#7CC8F5" stroke-width="5" stroke-linejoin="round"/><path d="M1348 132l16 12l-16 12z" fill="#7CC8F5"/><path d="M212 144H294" stroke="#9BE3A8" stroke-width="5"/><path d="M292 132l16 12l-16 12z" fill="#9BE3A8"/><path d="M1153 462V530A20 20 0 0 1 1133 550H123A20 20 0 0 1 103 530V480" fill="none" stroke="#9BE3A8" stroke-width="5" stroke-dasharray="12 10"/><path d="M91 482l12 -16l12 16z" fill="#9BE3A8"/><rect x="1190" y="566" width="30" height="30" rx="6" fill="#163261" stroke="#FFB07A" stroke-width="3"/></svg>
+<p class="yd yz c yn-dk" style="left:0px;top:123px;width:206px">고객 주문</p>
+<p class="yd yz c j" style="left:0px;top:387px;width:206px">상품 받음</p>
+<p class="yd yz k" style="left:312px;top:20px;width:270px">1. 주문</p>
+<p class="yd yh c" style="left:310px;top:104px;width:278px">주문 수집</p>
+<p class="yd yt c s" style="left:310px;top:144px;width:278px">여러 쇼핑몰 주문 모으기</p>
+<p class="yd yh c" style="left:310px;top:236px;width:278px">주문 확인</p>
+<p class="yd yt c s" style="left:310px;top:276px;width:278px">상품 · 수량 · 주소</p>
+<p class="yd yh c" style="left:310px;top:368px;width:278px">주문 확정</p>
+<p class="yd yt c s" style="left:310px;top:408px;width:278px">재고 확인 요청</p>
+<p class="yd yz k" style="left:664px;top:20px;width:270px">2. 재고</p>
+<p class="yd yh c" style="left:662px;top:104px;width:278px">재고 확인</p>
+<p class="yd yt c o b" style="left:662px;top:144px;width:278px">부족하면 입고 요청</p>
+<p class="yd yh c" style="left:662px;top:236px;width:278px">재고 예약</p>
+<p class="yd yt c s" style="left:662px;top:276px;width:278px">주문 수량만큼 확보</p>
+<p class="yd yh c" style="left:662px;top:368px;width:278px">출고 지시</p>
+<p class="yd yt c s" style="left:662px;top:408px;width:278px">창고에 작업 요청</p>
+<p class="yd yz k" style="left:1016px;top:20px;width:270px">3. 배송</p>
+<p class="yd yh c" style="left:1014px;top:104px;width:278px">검수 · 포장</p>
+<p class="yd yt c s" style="left:1014px;top:144px;width:278px">파손 · 오배송 확인</p>
+<p class="yd yh c" style="left:1014px;top:236px;width:278px">택배사 배정</p>
+<p class="yd yt c o b" style="left:1014px;top:276px;width:278px">한도 초과 시 B택배사</p>
+<p class="yd yh c" style="left:1014px;top:368px;width:278px">배송 추적</p>
+<p class="yd yt c s" style="left:1014px;top:408px;width:278px">송장번호로 확인</p>
+<p class="yd yz k" style="left:1368px;top:20px;width:270px">4. 정산</p>
+<p class="yd yh c" style="left:1366px;top:104px;width:278px">비용 집계</p>
+<p class="yd yt c s" style="left:1366px;top:144px;width:278px">보관 · 포장 · 배송비</p>
+<p class="yd yh c" style="left:1366px;top:236px;width:278px">대금 대조</p>
+<p class="yd yt c s" style="left:1366px;top:276px;width:278px">쇼핑몰 입금액과 비교</p>
+<p class="yd yh c" style="left:1366px;top:368px;width:278px">고객사 청구</p>
+<p class="yd yt c s" style="left:1366px;top:408px;width:278px">정산서 발행</p>
+<p class="yd yt c g" style="left:470px;top:562px;width:300px">배송 완료</p>
+<p class="yd yt o b" style="left:1234px;top:562px;width:430px">예외 처리가 필요한 단계</p>
+</div>
+<p class="pgno">56 / 58</p>
+</section>
+<section id="yunige-gb" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">화장품과 SNS 공동구매</h2></div>
+<p class="yn-gbn">34.4%</p>
+<p class="yn-gbt">공동구매 경험자가 가장 많이 산 품목 · <b>화장품</b><br><span>247명 중 85명 · 인플루언서 제품 구매자 대상, 2024년</span></p>
+<ul class="bul syl yn-gb yn-gb1"><li class="b2 s2 z2">중소 화장품 브랜드의 <b>주력 판매 경로</b>로 부상</li>
+<li class="b2 s2 z2">인플루언서 수수료 · 판매액의 <b>10~30%</b></li>
+<li class="b2 s2 z2">SNS 광고 · 공동구매 소비자 상담<br><b>1,621건 → 3,642건</b> (2024 → 2025년, 전 품목)</li>
+<li class="b2 s2 z2">공동구매만 따로 센 공식 거래액 · 확인 못 함</li></ul>
+<div class="yn-gpw"><svg class="yn-gps" data-alt="인스타그램 공동구매 게시물을 흉내 낸 그림" width="640" height="700" viewBox="0 0 640 700">
+<rect x="180" y="4" width="440" height="692" rx="44" fill="#0A1A33" stroke="#2A548C" stroke-width="4"/>
+<circle cx="236" cy="64" r="26" fill="#FFB07A"/><circle cx="236" cy="56" r="9" fill="#0A1A33"/><path d="M219 80a17 14 0 0 1 34 0z" fill="#0A1A33"/>
+<rect x="196" y="108" width="408" height="320" fill="#F6D9CF"/>
+<circle cx="490" cy="222" r="104" fill="#FBEAE3"/><rect x="196" y="370" width="408" height="58" fill="#E9BFB0"/>
+<rect x="352" y="226" width="96" height="164" rx="14" fill="#C9705A"/><rect x="376" y="188" width="48" height="42" rx="4" fill="#0F2547"/><rect x="390" y="146" width="20" height="46" rx="10" fill="#0F2547"/><rect x="366" y="278" width="68" height="66" rx="6" fill="#FBEAE3"/><path d="M400 290c12 16 16 22 16 30a16 16 0 0 1-32 0c0-8 4-14 16-30z" fill="#C9705A"/>
+<rect x="480" y="306" width="92" height="84" rx="12" fill="#FBEAE3"/><rect x="474" y="280" width="104" height="34" rx="8" fill="#0F2547"/>
+<rect x="244" y="250" width="66" height="140" rx="12" fill="#FFFFFF"/><rect x="256" y="222" width="42" height="32" rx="4" fill="#C9705A"/>
+<path d="M232 480c-20-15-24-26-14-33 7-4 12 0 14 5 2-5 7-9 14-5 10 7 6 18-14 33z" fill="#FFB07A"/>
+<path d="M270 448h30a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6h-16l-10 9v-9h-4a6 6 0 0 1-6-6v-16a6 6 0 0 1 6-6z" fill="none" stroke="#EEF5FB" stroke-width="3"/>
+<rect x="212" y="604" width="376" height="66" rx="14" fill="#7CC8F5"/>
+<rect x="0" y="190" width="210" height="64" rx="32" fill="#9BE3A8"/><rect x="24" y="284" width="210" height="64" rx="32" fill="#9BE3A8"/><rect x="0" y="378" width="210" height="64" rx="32" fill="#9BE3A8"/>
+</svg>
+<p class="yn-gp" style="left:276px;top:44px;width:320px;font-weight:700">뷰티 인플루언서</p>
+<p class="yn-gp" style="left:216px;top:500px;width:380px;font-weight:700;font-size:32px">세럼 공동구매 오픈</p>
+<p class="yn-gp" style="left:216px;top:548px;width:380px;color:#A9C3DC">7일 동안만 판매</p>
+<p class="yn-gp yn-gd" style="left:212px;top:618px;width:376px;font-size:28px">프로필 링크에서 주문</p>
+<p class="yn-gp yn-gd" style="left:0;top:203px;width:210px">주문했어요</p>
+<p class="yn-gp yn-gd" style="left:24px;top:297px;width:210px">2개 주문!</p>
+<p class="yn-gp yn-gd" style="left:0;top:391px;width:210px">저도 주문</p></div>
+<p class="yn-gpc">공동구매 게시물 예시 (직접 그린 가상 화면)</p>
+<p class="csrc">출처 · 패션비즈니스 29권 1호, 한국경제, 헤럴드경제</p>
+<p class="pgno">57 / 58</p>
+</section>
+<section id="yunige-gb2" lang="ko">
+<div class="head"><p class="eyebrow">FDE 특강 · 유니게코리아</p>
+<h2 class="t">주문이 한꺼번에 몰린 사례</h2></div>
+<p class="yn-gch">뷰티리 × 아이소이 · 인스타그램 공동구매 7일 판매량</p>
+<div class="yn-gbar"><p class="yn-gb-a"><b>약 440병</b><br>첫 12시간</p><p class="yn-gb-b"><b>약 930병</b><br>나머지 기간</p></div>
+<p class="yn-gcn">7일 1,368병 완판 중 <b>약 32%가 첫 12시간</b>에 판매 (회사 발표 기준 계산)</p>
+<ul class="bul syl yn-gb yn-gb3"><li class="b1 s1 z1">다른 사례</li>
+<li class="b2 s2 z2"><b>아누아</b> · 일본 큐텐 라이브 방송<br>1시간 주문 <b>11만 건</b>, 4시간 매출 9억 2,000만엔</li>
+<li class="b2 s2 z2"><b>파넬</b> · 유튜브 예능 할인 판매<br>주문이 몰려 <b>한 달 넘게</b> 배송 지연</li></ul>
+<ul class="bul syl yn-gb yn-gb4"><li class="b1 s1 z1">하루 처리량을 넘으면 (계산 예)</li>
+<li class="b2 s2 z2">라이브 주문 3,000건 ÷ 하루 포장 300건</li>
+<li class="b2 s2 z2">출고 완료까지 <b>10영업일</b></li></ul>
+<p class="csrc">출처 · 패션비즈, 더구루, 아시아투데이, 로우센츠</p>
+<p class="pgno">58 / 58</p>
+</section>
+</div>
+<div id="bar"><span id="num"></span><button id="prev" aria-label="이전">◀</button><button id="next" aria-label="다음">▶</button><button id="fs" aria-label="전체화면">⛶</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.transformOrigin='0 0';st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='center center'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('num').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')document.documentElement.requestFullscreen?.()});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));tx=null});
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+<script>addEventListener('keydown',()=>document.querySelectorAll('video').forEach(v=>{if(!v.closest('.on'))v.pause()}));document.getElementById('bar').addEventListener('click',()=>document.querySelectorAll('video').forEach(v=>{if(!v.closest('.on'))v.pause()}))</script></body></html>
