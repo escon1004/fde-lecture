@@ -34,21 +34,21 @@ async def connect(http, url, config):
 
 
 async def main():
-    config = ClientConfig(streaming=False)
-    async with httpx.AsyncClient(timeout=120) as http:
+    async with httpx.AsyncClient(timeout=120) as http:   # 답이 늦어도 120초까지 기다리기
+        config = ClientConfig(streaming=False, httpx_client=http)
         planner = await connect(http, AGENT1_URL, config)
         developer = await connect(http, AGENT2_URL, config)
 
-    ctx1, ctx2 = str(uuid.uuid4()), str(uuid.uuid4())   # Agent별 대화 ID
-    print(f"\n🎯 주제: {TOPIC}\n")
+        ctx1, ctx2 = str(uuid.uuid4()), str(uuid.uuid4())   # Agent별 대화 ID
+        print(f"\n🎯 주제: {TOPIC}\n")
 
-    text = await ask(planner, TOPIC, ctx1)
-    print(f"🧑‍💼 기획자 → 개발자: {text}\n")
-    for _ in range(TURNS):
-        text = await ask(developer, text, ctx2)
-        print(f"👩‍💻 개발자 → 기획자: {text}\n")
-        text = await ask(planner, text, ctx1)
+        text = await ask(planner, TOPIC, ctx1)
         print(f"🧑‍💼 기획자 → 개발자: {text}\n")
+        for _ in range(TURNS):
+            text = await ask(developer, text, ctx2)
+            print(f"👩‍💻 개발자 → 기획자: {text}\n")
+            text = await ask(planner, text, ctx1)
+            print(f"🧑‍💼 기획자 → 개발자: {text}\n")
 
 
 if __name__ == "__main__":

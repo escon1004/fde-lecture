@@ -1,6 +1,7 @@
 # FDE 특강 3강 Part 1 — FDE와 AX
 
 ## 슬라이드
+- 21기 1주차 (Agent 활용과 A2A · 201장): https://escon1004.github.io/fde-lecture/slides/new/
 - 파이널 프로젝트 (기업 선정부터 제안 설계까지 · 61장): https://escon1004.github.io/fde-lecture/slides/proposal/
 - 방향키(← →) 또는 스페이스로 넘기기 · `f` 전체화면 · URL 끝 `#번호`로 해당 장 바로 열기
 

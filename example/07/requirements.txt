@@ -1,6 +1,6 @@
-a2a-sdk[http-server]
-langchain
-langchain-openai
-python-dotenv
-uvicorn
-httpx
+a2a-sdk[http-server]==1.4.0
+langchain==1.5.2
+langchain-openai==1.8.7
+python-dotenv==1.2.4
+uvicorn==0.55.0
+httpx==0.29.0
